@@ -1,4 +1,21 @@
 {
+ "1.5.0": {
+  "tr": [
+   "Kırmızı hatlı belgede her başlığı ayrı ayrı onaylarsınız: işaretlediğiniz başlığın içeriği maskelense de Claude'a gider; işaretlenmemiş başlık kaldıkça belge Claude'a verilmez.",
+   "Belgenin kendi esas ve karar numarası, mahkeme adıyla aynı satırda yazılsa da maskelenir; emsal kararların numaraları okunur kalır.",
+   "Kimseye sorulamayan yollarda (komut satırı, UYAP köprüsü) emin olunamayan adaylar da maskelenir; hangilerinin maskelendiğini bilgisayarınızdaki rapordan görürsünüz."
+  ],
+  "az": [
+   "Qırmızı xətt olan sənəddə hər başlığı ayrıca təsdiqləyirsiniz: işarələdiyiniz başlığın məzmunu maskalansa da Claude-a gedir; işarələnməmiş başlıq qaldıqca sənəd Claude-a verilmir.",
+   "Sənədin öz əsas və qərar nömrəsi məhkəmə adı ilə eyni sətirdə yazılsa da maskalanır; presedent qərarların nömrələri oxunaqlı qalır.",
+   "Heç kimə sual verilə bilməyən yollarda (komanda sətri, UYAP körpüsü) əmin olunmayan namizədlər də maskalanır; hansıların maskalandığını kompüterinizdəki hesabatda görürsünüz."
+  ],
+  "en": [
+   "In a document with a red line you approve each heading separately: content you tick goes to Claude even though it is masked; while a heading is left unticked, the document is not given to Claude.",
+   "The document's own case and decision numbers are masked even when written on the same line as the court's name; numbers of cited precedents stay readable.",
+   "Where nobody can be asked (the command line, the UYAP bridge), uncertain candidates are masked too; the report on your computer shows which ones."
+  ]
+ },
  "1.4.2": {
   "tr": [
    "Claude Desktop'ın yeni Windows sürümünde ArthurMask yeniden Claude'a bağlanır: kurulum, Claude'un okuduğu ayar dosyasını bulur."
