@@ -112,6 +112,13 @@ arthur-mask geri-ac claude-cevabi.txt --kasa dosya-2026-014.kasa --bicim udf   #
 
 Profiller: `standart` (varsayılan) ve `siki` (+ mahkeme adı, yer adları).
 
+Emin olunamayan adaylar (ör. ilk satırların dışındaki "dosyamız 2023/4567 E." gibi kendi dosya işareti): arayüz
+avukata sorar, varsayılan cevap "Maskele". Kimseye sorulamayan yollarda, yani `arthur-mask maskele` komutunda ve
+`servis.maskele_belge` ile çalışan UYAP köprüsünde (arthur-uyap), bu adayların hepsi maskelenir; komut kaç tanesinin
+maskelendiğini söyler, değerler yalnız yerel raporda ve kasada durur. Emin olunamayanlara girmeyen yayımlanmış içtihat
+atıfları okunur kalır; okunur kalması gereken bir adayı, raporda göründüğü biçimiyle (ör. `2023/4567 E.`) sözlüğe
+`maskeleme:` altında ekleyin.
+
 Kırmızı hat uyarısında maskeli çıktı yazılmaz (çıkış kodu 3); komut bulunan başlıkları numaralı listeler.
 Devam için gerekçe ve her başlık ayrı ayrı verilir: `--kirmizi-hat-onayi "gerekçe" --baslik 1 --baslik 4`;
 gerekçe ve onaylanan başlıklar rapora işlenir.

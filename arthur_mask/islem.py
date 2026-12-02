@@ -149,7 +149,8 @@ class Islem:
             with self.depo.kasa(klasor) as kasa:
                 motor = self.motor()
                 motor.sozluk = self.depo.sozluk(klasor)
-                sonuc = maskele_belge(belge, motor, kasa)
+                # Arayüz avukata sorar ("Emin olunamayanlar", varsayılan "Maskele"): burada adaylar maskelenmez.
+                sonuc = maskele_belge(belge, motor, kasa, supheliyi_maskele=False)
             kopya = self.depo.maskeli_kopya_yolu(klasor, belge_id, belge.cikti_uzantisi)
             belge.yaz(sonuc.degisiklikler, kopya)
             # Onay sonrası yeniden yazım için belge yazıcısı ayrıştırılmış hâlde bellekte kalır;

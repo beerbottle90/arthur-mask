@@ -27,6 +27,7 @@ def olustur(
     kirmizi: Sequence[KirmiziHatUyarisi],
     artik: Sequence[Tuple[int, str]],
     belge_uyarilari: Sequence[str] = (),
+    supheli_maskelendi: bool = False,
 ) -> str:
     s: List[str] = []
     s.append(f"# Maskeleme raporu — {kaynak_ad}")
@@ -71,11 +72,19 @@ def olustur(
         s.append(f"| {_satir(ozgun_metin, b.bas)} | `{etiket}` | {b.varlik} | {b.skor:.2f} | {b.kaynak} |")
     s.append("")
 
-    s.append("## ⚠️ Gözden geçirilecek şüpheli adaylar (maskelenmedi)")
-    s.append("")
-    if supheli:
+    if supheli_maskelendi:
+        s.append("## ⚠️ Emin olunamayan adaylar (maskelendi)")
+        s.append("")
+        s.append("Kimseye sorulamayan yolda (CLI ya da UYAP köprüsü) emin olunamayan adayların hepsi maskelendi. "
+                 "Okunur kalması gerekeni (ör. yayımlanmış bir atıf) tablodaki biçimiyle sözlüğe `maskeleme:` altında ekleyin.")
+        s.append("")
+    else:
+        s.append("## ⚠️ Gözden geçirilecek şüpheli adaylar (maskelenmedi)")
+        s.append("")
+    if supheli and not supheli_maskelendi:
         s.append("Eşiğin altında kaldıkları için maskelenmediler. Hassassa sözlüğe `maskele:` altında ekleyin.")
         s.append("")
+    if supheli:
         s.append("| Satır | Tür | Skor | İfade |")
         s.append("|---|---|---|---|")
         for b in supheli:

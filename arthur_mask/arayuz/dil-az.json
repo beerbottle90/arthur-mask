@@ -165,6 +165,7 @@
  "Her başlığı ayrı ayrı işaretleyin: işaretlediğiniz içerik maskelense de Claude'a gider.": "Hər başlığı ayrıca işarələyin: işarələdiyiniz məzmun maskalansa da Claude-a gedir.",
  "{0} (satır {1})": "{0} (sətir {1})",
  "Emin olunamayanlar ({0}) — maskelensin mi?": "Əmin olunmayanlar ({0}) — maskalansın?",
+ "Emin olunamayan {0} aday da maskelendi; rapordan gözden geçirin.": "Əmin olunmayan {0} namizəd də maskalandı; hesabatda yoxlayın.",
  "Maskele": "Maskala",
  "Açık bırak": "Açıq saxla",
  "Maskeli sayfaları kontrol et (PDF)": "Maskalanmış səhifələri yoxla (PDF)",
