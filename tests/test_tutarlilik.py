@@ -170,7 +170,8 @@ def test_word_sozlesmesi_maskeli_rapor_claudea_tam_rapor_avukata(yerel):  # noqa
     klasor = islem.depo.aktif_dosya
     kayit = islem.arayuz_belge_isle(klasor, "hizmet sozlesmesi.docx", _sozlesme())
     if kayit["durum"] != "hazir":
-        kayit = islem.arayuz_belge_onayla(klasor, kayit["id"], [], [], "Test onayı")
+        kayit = islem.arayuz_belge_onayla(klasor, kayit["id"], [], [], "Test onayı",
+                                           [k["kategori"] for k in kayit["kirmizi_hat"]])
     assert kayit["durum"] == "hazir"
 
     # Claude: MCP protokolü üzerinden maskeli rapor; gerçek değer yok.

@@ -66,12 +66,32 @@ def test_kirmizi_hat_gerekcesiz_claudea_verilemez(islem):
     assert kayit["durum"] == "kirmizi_hat"
     assert "hata" in _mcp_cagir(islem, "arthur_mask_belge_getir", {"kimlik": kayit["id"]})
 
+    kategoriler = [k["kategori"] for k in kayit["kirmizi_hat"]]
     with pytest.raises(Exception, match="gerekçe"):
-        islem.arayuz_belge_onayla(klasor, kayit["id"], [], [], "")
-    onayli = islem.arayuz_belge_onayla(klasor, kayit["id"], [], [], "Ortak onayı, 13.09.2026")
+        islem.arayuz_belge_onayla(klasor, kayit["id"], [], [], "", kategoriler)
+    onayli = islem.arayuz_belge_onayla(klasor, kayit["id"], [], [], "Ortak onayı, 13.09.2026", kategoriler)
     assert onayli["durum"] == "hazir"
     satir = (islem.depo.dosya_yolu(klasor) / "kirmizi-hat.jsonl").read_text(encoding="utf-8")
     assert "Ortak onayı" in satir and ISARETLI[0] not in satir
+
+
+def test_kirmizi_hat_her_baslik_ayri_onaylanmadan_claudea_verilemez(islem):
+    klasor = islem.depo.aktif_dosya
+    metin = BELGE + "Savunma stratejisi: tanık beyanlarındaki çelişki öne çıkarılacak.\nSağlık raporu ektedir.\n"
+    kayit = islem.arayuz_belge_isle(klasor, "not.txt", metin.encode("utf-8"))
+    kategoriler = [k["kategori"] for k in kayit["kirmizi_hat"]]
+    assert len(kategoriler) == 2
+
+    # Gerekçe tek başına yetmez; her başlık ayrı işaretlenmeli. Bilinmeyen başlık eksik olanın yerini tutmaz.
+    for eksik in ([], kategoriler[:1], kategoriler[:1] + ["Uydurma başlık"]):
+        with pytest.raises(Exception, match="her başlık"):
+            islem.arayuz_belge_onayla(klasor, kayit["id"], [], [], "deneme", eksik)
+        assert islem.depo.belge_oku(klasor, kayit["id"])["durum"] == "kirmizi_hat"
+
+    onayli = islem.arayuz_belge_onayla(klasor, kayit["id"], [], [], "Ortak onayı", kategoriler)
+    assert onayli["durum"] == "hazir"
+    kayit_satiri = json.loads((islem.depo.dosya_yolu(klasor) / "kirmizi-hat.jsonl").read_text(encoding="utf-8").splitlines()[-1])
+    assert set(kayit_satiri["onaylanan_kategoriler"]) == set(kategoriler)
 
 
 def test_supheli_aday_onayla_maskelenir_ve_sozluge_yazilir(islem):

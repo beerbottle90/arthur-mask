@@ -209,10 +209,15 @@ class Islem:
         return [self._arayuz_belge(klasor, k) for k in self.depo.belgeler(klasor)]
 
     def arayuz_belge_onayla(self, klasor: str, belge_id: str, maskelenecek: List[int],
-                            birakilacak: List[int], gerekce: str = "") -> Dict:
+                            birakilacak: List[int], gerekce: str = "",
+                            kategoriler: Optional[List[str]] = None) -> Dict:
         kayit = self.depo.belge_oku(klasor, belge_id)
         if kayit["kirmizi_hat"] and not gerekce.strip():
             raise IslemHatasi(cevN("Kırmızı hat içeren belge gerekçe yazılmadan Claude'a verilemez."))
+        # Tek gerekçe bütün başlıkları geçirmez: avukat her kırmızı hat başlığını ayrı ayrı işaretler.
+        onaylanan = {k for k in (kategoriler or []) if isinstance(k, str)}
+        if any(k["kategori"] not in onaylanan for k in kayit["kirmizi_hat"]):
+            raise IslemHatasi(cevN("Kırmızı hat içeren belgede her başlık ayrı ayrı onaylanmadan Claude'a verilemez."))
         bekleyen = self._bekleyen.get((klasor, belge_id))
         # Şüpheli adaylar yalnız bellekte durur; uygulama yeniden başladıysa avukat onları görmeden onaylayamaz,
         # yoksa incelenmemiş adlar maskesiz Claude'a gider.
@@ -247,6 +252,7 @@ class Islem:
             self.depo.kirmizi_hat_kaydet(klasor, {
                 "belge": belge_id, "ozet": kayit["ozet"],
                 "kategoriler": [k["kategori"] for k in kayit["kirmizi_hat"]], "gerekce": gerekce.strip(),
+                "onaylanan_kategoriler": [k["kategori"] for k in kayit["kirmizi_hat"] if k["kategori"] in onaylanan],
             })
         kayit["durum"] = DURUM_HAZIR
         kayit["onay_zamani"] = simdi()
