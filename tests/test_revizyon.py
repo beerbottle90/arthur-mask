@@ -43,7 +43,8 @@ def test_cift_sutunlu_sozlesme_yapisi_ve_izli_revizyon(islem):  # noqa: F811
     klasor = islem.depo.aktif_dosya
     kayit = islem.arayuz_belge_isle(klasor, "nda.docx", _iki_sutunlu_docx())
     if kayit["durum"] != "hazir":
-        kayit = islem.arayuz_belge_onayla(klasor, kayit["id"], [], [], "Test onayı")
+        kayit = islem.arayuz_belge_onayla(klasor, kayit["id"], [], [], "Test onayı",
+                                           [k["kategori"] for k in kayit["kirmizi_hat"]])
     assert kayit["durum"] == "hazir", kayit
 
     getir = islem.mcp_belge_getir(kayit["id"])

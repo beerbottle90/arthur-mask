@@ -112,8 +112,9 @@ arthur-mask geri-ac claude-cevabi.txt --kasa dosya-2026-014.kasa --bicim udf   #
 
 Profiller: `standart` (varsayılan) ve `siki` (+ mahkeme adı, yer adları).
 
-Kırmızı hat uyarısında maskeli çıktı yazılmaz (çıkış kodu 3). Gerekçeyle devam:
-`--kirmizi-hat-onayi "gerekçe"`; gerekçe rapora işlenir.
+Kırmızı hat uyarısında maskeli çıktı yazılmaz (çıkış kodu 3); komut bulunan başlıkları numaralı listeler.
+Devam için gerekçe ve her başlık ayrı ayrı verilir: `--kirmizi-hat-onayi "gerekçe" --baslik 1 --baslik 4`;
+gerekçe ve onaylanan başlıklar rapora işlenir.
 
 ## Ölçüm
 

@@ -176,7 +176,7 @@ class _Isleyici(BaseHTTPRequestHandler):
                     govde = self._govde_json()
                     return self._json(200, islem.arayuz_belge_onayla(
                         klasor, parcalar[3], govde.get("maskelenecek", []), govde.get("birakilacak", []),
-                        govde.get("gerekce", ""),
+                        govde.get("gerekce", ""), govde.get("kategoriler", []),
                     ))
                 if kaynak == "belgeler" and len(parcalar) == 5 and parcalar[4] == "tutarlilik" and yontem == "GET":
                     return self._json(200, islem.arayuz_tutarlilik(klasor, parcalar[3]))

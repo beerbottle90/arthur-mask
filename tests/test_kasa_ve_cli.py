@@ -49,8 +49,37 @@ def test_cli_kirmizi_hatta_durur(tmp_path, monkeypatch):
     girdi.write_text("DAVACI: Ayşe KARA — savunma stratejisi notları", encoding="utf-8")
     assert cli.main(["maskele", str(girdi)]) == cli.CIKIS_KIRMIZI_HAT
     assert not (tmp_path / "not.maskeli.txt").exists()
-    assert cli.main(["maskele", str(girdi), "--kirmizi-hat-onayi", "Ortak onayı 13.09"]) == 0
+    # Gerekçe tek başına yetmez; başlık numarası da verilir.
+    assert cli.main(["maskele", str(girdi), "--kirmizi-hat-onayi", "Ortak onayı 13.09"]) == cli.CIKIS_KIRMIZI_HAT
+    assert not (tmp_path / "not.maskeli.txt").exists()
+    assert cli.main(["maskele", str(girdi), "--kirmizi-hat-onayi", "Ortak onayı 13.09", "--baslik", "1"]) == 0
     assert (tmp_path / "not.maskeli.txt").exists()
+
+
+def test_cli_kirmizi_hatta_her_baslik_ayri_onaylanir(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv(PAROLA_DEGISKENI, "test")
+    girdi = tmp_path / "not.txt"
+    girdi.write_text("DAVACI: Ayşe KARA — savunma stratejisi notları. Sağlık raporu ektedir.", encoding="utf-8")
+    sira = list(kirmizi_hat.KATEGORILER)
+    savunma = sira.index("Ceza savunma stratejisi / müvekkil beyanı") + 1
+    saglik = sira.index("Özel nitelikli kişisel veri (KVKK m.6)") + 1
+
+    assert cli.main(["maskele", str(girdi)]) == cli.CIKIS_KIRMIZI_HAT
+    cikti = capsys.readouterr().out
+    assert f"{savunma}) Ceza savunma stratejisi" in cikti and f"{saglik}) Özel nitelikli kişisel veri" in cikti
+
+    gerekce = ["--kirmizi-hat-onayi", "Ortak onayı"]
+    for eksik in ([], ["--baslik", str(savunma)], ["--baslik", str(savunma), "--baslik", "99"]):
+        assert cli.main(["maskele", str(girdi), *gerekce, *eksik]) == cli.CIKIS_KIRMIZI_HAT
+        assert not (tmp_path / "not.maskeli.txt").exists()
+    # Başlıklar onaylansa da boş gerekçe geçmez.
+    assert cli.main(["maskele", str(girdi), "--kirmizi-hat-onayi", "  ", "--baslik", str(savunma),
+                     "--baslik", str(saglik)]) == cli.CIKIS_KIRMIZI_HAT
+
+    assert cli.main(["maskele", str(girdi), *gerekce, "--baslik", str(savunma), "--baslik", str(saglik)]) == 0
+    assert (tmp_path / "not.maskeli.txt").exists()
+    rapor = (tmp_path / "not.maske-raporu.md").read_text(encoding="utf-8")
+    assert "Onaylanan kırmızı hat başlıkları" in rapor and "Özel nitelikli kişisel veri" in rapor
 
 
 def test_bozulmus_etiket_bicimleri_bulunur():

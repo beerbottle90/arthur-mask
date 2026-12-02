@@ -267,6 +267,10 @@ button.tam { width: 100%; margin-top: 8px; }
 .inceleme h3 { font-size: 14px; color: var(--metin); margin: 16px 0 8px; }
 .kirmizi-kutu { border-radius: var(--k-alan); padding: 12px 14px; background: var(--kirmizi-zemin); color: var(--kirmizi-metin); }
 .kirmizi-kutu ul { margin: 6px 0 10px 18px; padding: 0; }
+.kirmizi-kutu p { margin: 6px 0 0; }
+.kirmizi-kutu ul.kirmizi-onaylar { list-style: none; margin: 6px 0 10px; }
+.kirmizi-onay { display: flex; gap: 8px; align-items: flex-start; padding: 3px 0; cursor: pointer; }
+.kirmizi-onay input { margin-top: 3px; accent-color: currentColor; }
 .aday { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; padding: 10px 0; border-bottom: 0.5px solid var(--cizgi); }
 .aday .baglam { grid-column: 2; font-size: 12px; color: var(--ikincil); overflow-wrap: anywhere; }
 .aday mark, .denetim mark { background: var(--altin); color: #0d1826; border-radius: 4px; padding: 0 3px; }

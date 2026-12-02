@@ -233,7 +233,8 @@ def test_arayuz_karsilastirma_izli_word_yerelde_ozet_maskeli(islem):  # noqa: F8
     sonuc = islem.arayuz_karsilastir(klasor, "kira v1.docx", eski, "kira v2 karsi taraf.docx", yeni)
     for anahtar in ("ozgun", "yeni"):
         if sonuc[anahtar]["durum"] != "hazir":
-            islem.arayuz_belge_onayla(klasor, sonuc[anahtar]["id"], [], [], "Test onayı")
+            islem.arayuz_belge_onayla(klasor, sonuc[anahtar]["id"], [], [], "Test onayı",
+                                       [k["kategori"] for k in sonuc[anahtar]["kirmizi_hat"]])
     ozgun, yeni_id = sonuc["ozgun"]["id"], sonuc["yeni"]["id"]
     assert sonuc["cevap"]["tur"] == "karsilastirma" and sonuc["cevap"]["izli"]
 

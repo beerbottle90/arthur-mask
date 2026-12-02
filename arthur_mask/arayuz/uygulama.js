@@ -855,11 +855,20 @@ function incelemeyiCiz() {
   }
 
   let gerekce = null;
+  const kategoriKutulari = [];
   if (bekliyor && belge.kirmizi_hat.length) {
     gerekce = el("textarea", { rows: "2", placeholder: cev("Neden yine de gönderiyorsunuz? (kayda geçer)"), "aria-label": cev("Kırmızı hat gerekçesi") });
+    // Tek gerekçe bütün başlıkları geçirmez: her başlık ayrı işaretlenir (sunucu da denetler).
+    const satirlar = belge.kirmizi_hat.map((k) => {
+      const kutu = el("input", { type: "checkbox", value: k.kategori });
+      kategoriKutulari.push(kutu);
+      return el("li", {}, el("label", { sinif: "kirmizi-onay" }, kutu,
+        cev("{0} (satır {1})", cevS(k.kategori), k.satirlar.slice(0, 8).join(", "))));
+    });
     bolumler.push(el("div", { sinif: "kirmizi-kutu" },
       el("strong", {}, cev("Kırmızı hat — maskelense de içerik gizlenmez")),
-      el("ul", {}, belge.kirmizi_hat.map((k) => el("li", {}, cev("{0} (satır {1})", cevS(k.kategori), k.satirlar.slice(0, 8).join(", "))))),
+      el("p", {}, cev("Her başlığı ayrı ayrı işaretleyin: işaretlediğiniz içerik maskelense de Claude'a gider.")),
+      el("ul", { sinif: "kirmizi-onaylar" }, satirlar),
       gerekce));
   }
 
@@ -900,6 +909,7 @@ function incelemeyiCiz() {
             maskelenecek: secimler.filter((s) => s.maskele.checked).map((s) => s.sira),
             birakilacak: secimler.filter((s) => !s.maskele.checked).map((s) => s.sira),
             gerekce: gerekce ? gerekce.value : "",
+            kategoriler: kategoriKutulari.filter((k) => k.checked).map((k) => k.value),
           });
           await calismayiYenile();
         } catch (h) {

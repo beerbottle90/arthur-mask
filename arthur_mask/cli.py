@@ -57,14 +57,22 @@ def komut_maskele(args) -> int:
     sonuc = maskele_belge(belge, _motor(args, sozluk), kasa)
     rapor_yolu = varsayilan_cikti(girdi, "maske-raporu", ".md")
     rapor_metni = sonuc.rapor
-    if sonuc.kirmizi and args.kirmizi_hat_onayi:
-        rapor_metni += f"\nKırmızı hat onayı gerekçesi: {args.kirmizi_hat_onayi}\n"
+    # Tek gerekçe bütün başlıkları geçirmez: her kırmızı hat başlığı numarasıyla ayrı onaylanır (arayüzdeki kural).
+    numaralar = {k: i for i, k in enumerate(kirmizi_hat.KATEGORILER, 1)}
+    gerekce = (args.kirmizi_hat_onayi or "").strip()
+    eksik = [u for u in sonuc.kirmizi if numaralar[u.kategori] not in set(args.baslik or [])]
+    if sonuc.kirmizi and gerekce and not eksik:
+        rapor_metni += f"\nKırmızı hat onayı gerekçesi: {gerekce}\n"
+        rapor_metni += f"Onaylanan kırmızı hat başlıkları: {'; '.join(u.kategori for u in sonuc.kirmizi)}\n"
     rapor_yolu.write_text(rapor_metni, encoding="utf-8")
 
-    if sonuc.kirmizi and not args.kirmizi_hat_onayi:
-        print(f"⛔ Kırmızı hat: {', '.join(u.kategori for u in sonuc.kirmizi)}")
+    if sonuc.kirmizi and (not gerekce or eksik):
+        print("⛔ Kırmızı hat (maskelense de içerik gizlenmez):")
+        for u in sonuc.kirmizi:
+            print(f"  {numaralar[u.kategori]}) {u.kategori} (satır {', '.join(map(str, u.satirlar[:8]))})")
         print(f"Maskeli çıktı YAZILMADI. Rapor: {rapor_yolu}")
-        print('Ortak onayıyla devam için: --kirmizi-hat-onayi "gerekçe"')
+        ornek = " ".join(f"--baslik {numaralar[u.kategori]}" for u in sonuc.kirmizi)
+        print(f'Ortak onayıyla devam için her başlığı ayrı onaylayın: --kirmizi-hat-onayi "gerekçe" {ornek}')
         return CIKIS_KIRMIZI_HAT
 
     cikti = Path(args.cikti) if args.cikti else varsayilan_cikti(girdi, "maskeli", belge.cikti_uzantisi)
@@ -141,7 +149,9 @@ def main(argv=None) -> int:
     p.add_argument("--kasa", help="dosya kasası (varsayılan: girdinin yanında dosya.kasa)")
     p.add_argument("--cikti")
     p.add_argument("--kirmizi-hat-onayi", metavar="GEREKÇE",
-                   help="kırmızı hat uyarısına rağmen yazmak için ortak onay gerekçesi")
+                   help="kırmızı hat uyarısına rağmen yazmak için ortak onay gerekçesi (--baslik ile birlikte)")
+    p.add_argument("--baslik", type=int, action="append", metavar="NO",
+                   help="onaylanan kırmızı hat başlığının numarası; her başlık için ayrı ayrı verilir")
     p.set_defaults(islev=komut_maskele)
 
     p = alt.add_parser("geri-ac", help="maskeli metni/belgeyi kasa ile geri aç")
