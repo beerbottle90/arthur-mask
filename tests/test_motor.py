@@ -35,6 +35,74 @@ def test_ictihat_korumasi_kapatilabilir():
     assert {"2019/1234 E.", "2020/567 K."} <= _metinler(bulgular)
 
 
+# Belgenin kendi esas/karar numarası, başlık mahkeme adıyla aynı satırda olsa da içtihat sayılmaz.
+_DOLGU = "Taraflar arasındaki uyuşmazlığın esasına ilişkin açıklamalar. " * 30
+
+
+def test_karar_basligi_tek_satirda_kendi_numaralari_maskelenir(motor):
+    metin = (
+        "T.C. YARGITAY 3. HUKUK DAİRESİ ESAS NO : 2023/4567 KARAR NO : 2024/1234 "
+        "İNCELENEN KARARIN MAHKEMESİ : İstanbul Bölge Adliye Mahkemesi 12. Hukuk Dairesi "
+        "NUMARASI : 2021/123 Esas DAVA TÜRÜ : Alacak\n"
+    )
+    bulunan = _metinler(motor.analiz(metin)[0])
+    for numara in ("2023/4567", "2024/1234", "2021/123"):
+        assert any(numara in m for m in bulunan), numara
+
+
+def test_bam_basligi_ayni_satirda_kendi_numaralari_maskelenir(motor):
+    metin = "İstanbul Bölge Adliye Mahkemesi 12. Hukuk Dairesi Esas No: 2023/4567 Karar No: 2024/1234\n"
+    bulunan = _metinler(motor.analiz(metin)[0])
+    assert {"2023/4567", "2024/1234"} <= bulunan
+
+
+def test_kendi_numarasi_govdedeki_atifta_da_maskelenir_emsal_acik_kalir(motor):
+    metin = (
+        "T.C. YARGITAY 3. HUKUK DAİRESİ ESAS NO : 2023/4567 KARAR NO : 2024/1234\n"
+        + _DOLGU
+        + "\nYargıtay 3. HD'nin 2023/4567 E. sayılı dosyasında, Yargıtay 3. HD, 2019/1234 E., 2020/567 K. "
+        "sayılı kararı gözetilmiştir.\n"
+    )
+    kesin, supheli = motor.analiz(metin)
+    govde = metin.index("Yargıtay 3. HD'nin")
+    assert any(b.bas >= govde and "2023/4567" in b.metin for b in kesin)
+    assert not any("2019/1234" in b.metin or "2020/567" in b.metin for b in kesin + supheli)
+
+
+def test_kendi_numarasinin_ciplak_gecisi_de_maskelenir(motor):
+    metin = "ESAS NO : 2023/4567\n" + _DOLGU + "\nYargıtay 3. HD 2023/4567 sayılı ilamında da belirtildiği üzere.\n"
+    kesin, _ = motor.analiz(metin)
+    govde = metin.index("Yargıtay 3. HD")
+    assert any(b.bas >= govde and b.metin == "2023/4567" for b in kesin)
+
+
+def test_kendi_dosya_isareti_olan_atif_avukata_sorulur(motor):
+    metin = _DOLGU + (
+        "\nYargıtay 3. HD'nin dosyamız 2023/4567 E. hakkındaki kararı ile Yargıtay 3. Hukuk Dairesi'nin "
+        "Dairenizin 2022/88 E. sayılı ilamı incelenmelidir.\n"
+    )
+    kesin, supheli = motor.analiz(metin)
+    for numara in ("2023/4567", "2022/88"):
+        assert not any(numara in b.metin for b in kesin), numara
+        assert any(numara in b.metin for b in supheli), numara
+
+
+def test_kendi_dosya_sozcugu_emsal_atfi_avukata_tasimaz(motor):
+    metin = _DOLGU + (
+        "\nDairenizin 2023/4567 E. sayılı dosyası ile Yargıtay 3. HD, 2019/1234 E., 2020/567 K. "
+        "sayılı kararı aynı yöndedir.\n"
+    )
+    kesin, supheli = motor.analiz(metin)
+    assert any("2023/4567" in b.metin for b in kesin)
+    assert not any("2019/1234" in b.metin or "2020/567" in b.metin for b in kesin + supheli)
+
+
+def test_govdede_alintilanan_karar_basligi_emsal_sayilir(motor):
+    metin = _DOLGU + "\nAlıntılanan karar: YARGITAY 9. HUKUK DAİRESİ ESAS NO : 2019/1234 KARAR NO : 2020/567\n"
+    kesin, supheli = motor.analiz(metin)
+    assert not any("2019/1234" in b.metin or "2020/567" in b.metin for b in kesin + supheli)
+
+
 def test_hukuk_ifadeleri_kisi_sanilmaz(motor):
     metin = "Sayın Mahkeme'ye arz olunur. Yargıtay HGK ve İstanbul BAM kararları, TBK m. 125 ile Türk Borçlar KANUNU."
     bulgular, _ = motor.analiz(metin)
