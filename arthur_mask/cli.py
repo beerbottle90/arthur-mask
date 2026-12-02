@@ -10,6 +10,7 @@ from . import belgeler, kirmizi_hat
 from .kasa import PAROLA_DEGISKENI, Kasa, KasaHatasi
 from .motor import PROFILLER, MaskeMotoru
 from .servis import geri_ac_metin, maskele_belge, varsayilan_cikti
+from .dil import cevN
 from .sozluk import Sozluk
 
 CIKIS_KIRMIZI_HAT = 3
@@ -82,8 +83,9 @@ def komut_maskele(args) -> int:
     print(f"  Kasa: {kasa_yolu}  ·  Rapor (yerel): {rapor_yolu}")
     for uyari in belge.uyarilar:
         print(f"  ⚠ {uyari}")
-    if sonuc.supheli:
-        print(f"  ⚠ {len(sonuc.supheli)} şüpheli aday maskelenmedi; rapordan gözden geçirin.")
+    if sonuc.supheli_maskelenen:
+        print("  ⚠ " + cevN("Emin olunamayan {0} aday da maskelendi; rapordan gözden geçirin.").format(
+            sonuc.supheli_maskelenen))
     if sonuc.artik:
         print(f"  ⚠ Artık taramada {len(sonuc.artik)} iz var; rapora bakın.")
     return 0

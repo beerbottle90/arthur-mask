@@ -165,6 +165,7 @@
  "Her başlığı ayrı ayrı işaretleyin: işaretlediğiniz içerik maskelense de Claude'a gider.": "Tick each heading separately: the content you tick goes to Claude even though it is masked.",
  "{0} (satır {1})": "{0} (line {1})",
  "Emin olunamayanlar ({0}) — maskelensin mi?": "Uncertain items ({0}) — mask them?",
+ "Emin olunamayan {0} aday da maskelendi; rapordan gözden geçirin.": "{0} uncertain items were masked too; review them in the report.",
  "Maskele": "Mask",
  "Açık bırak": "Leave unmasked",
  "Maskeli sayfaları kontrol et (PDF)": "Check the masked pages (PDF)",
