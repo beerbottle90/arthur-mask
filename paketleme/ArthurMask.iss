@@ -52,15 +52,29 @@ Type: filesandordirs; Name: "{app}\app"
 ; 1.1.3: ürün adı bitişik yazılır; eski adlı kısayollar yeni adlılarla değiştirilir.
 Type: files; Name: "{userprograms}\Arthur Mask.lnk"
 Type: files; Name: "{userprograms}\Arthur Mask Kullanım Notları.lnk"
-Type: files; Name: "{userdesktop}\Arthur Mask.lnk"; Tasks: masaustu
+; T049: kısayollar sürüm taşır ("ArthurMask <sürüm>", ArthurLegal'in kısayolları gibi). Yeni adlar yazılmadan önce
+; sürümsüz ve sürümlü (önceki ya da aynı) adlar silinir, güncellemeden eski bir kısayol kalmaz. Inno yalnız * ve ?
+; jokerlerini tanır: "?.*" ve "??.*" sürüm numarasıyla başlayan adları seçer, "ArthurMask Kullanım Notları"nı değil.
+; Masaüstünde görev seçilmemiş olsa da silinir: ArthurLegal kurulumunun koyduğu sürümlü kopya da eskimiş olur.
+Type: files; Name: "{userprograms}\ArthurMask.lnk"
+Type: files; Name: "{userprograms}\ArthurMask ?.*.lnk"
+Type: files; Name: "{userprograms}\ArthurMask ??.*.lnk"
+Type: files; Name: "{userprograms}\ArthurMask Kullanım Notları.lnk"
+Type: files; Name: "{userprograms}\ArthurMask Kullanım Notları ?.*.lnk"
+Type: files; Name: "{userprograms}\ArthurMask Kullanım Notları ??.*.lnk"
+Type: files; Name: "{userdesktop}\Arthur Mask.lnk"
+Type: files; Name: "{userdesktop}\ArthurMask.lnk"
+Type: files; Name: "{userdesktop}\ArthurMask ?.*.lnk"
+Type: files; Name: "{userdesktop}\ArthurMask ??.*.lnk"
 
 [Files]
 Source: "{#Kaynak}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{userprograms}\ArthurMask"; Filename: "{app}\runtime\pythonw.exe"; Parameters: "-c ""import sys; from arthur_mask.baslat import main; sys.exit(main())"""; WorkingDir: "{app}"; IconFilename: "{app}\ArthurMask.ico"; Comment: "Belgeleri Claude'a göndermeden önce bu bilgisayarda maskeler"
-Name: "{userdesktop}\ArthurMask"; Filename: "{app}\runtime\pythonw.exe"; Parameters: "-c ""import sys; from arthur_mask.baslat import main; sys.exit(main())"""; WorkingDir: "{app}"; IconFilename: "{app}\ArthurMask.ico"; Tasks: masaustu
-Name: "{userprograms}\ArthurMask Kullanım Notları"; Filename: "{app}\belgeler\BENIOKU.md"
+; Her ad {#Surum} taşır (kural 10.11; tests/test_paketleme.py denetler). Kaldırıcı bu kısayolları kendisi siler.
+Name: "{userprograms}\ArthurMask {#Surum}"; Filename: "{app}\runtime\pythonw.exe"; Parameters: "-c ""import sys; from arthur_mask.baslat import main; sys.exit(main())"""; WorkingDir: "{app}"; IconFilename: "{app}\ArthurMask.ico"; Comment: "Belgeleri Claude'a göndermeden önce bu bilgisayarda maskeler"
+Name: "{userdesktop}\ArthurMask {#Surum}"; Filename: "{app}\runtime\pythonw.exe"; Parameters: "-c ""import sys; from arthur_mask.baslat import main; sys.exit(main())"""; WorkingDir: "{app}"; IconFilename: "{app}\ArthurMask.ico"; Tasks: masaustu
+Name: "{userprograms}\ArthurMask Kullanım Notları {#Surum}"; Filename: "{app}\belgeler\BENIOKU.md"
 
 [Run]
 Filename: "{app}\runtime\python.exe"; Parameters: "-c ""import sys; from arthur_mask.claude_ayari import main; sys.exit(main(['kaydet']))"""; WorkingDir: "{app}"; StatusMsg: "Claude Desktop bağlantısı kaydediliyor..."; Flags: runhidden waituntilterminated
