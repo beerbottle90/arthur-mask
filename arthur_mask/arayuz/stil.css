@@ -265,6 +265,7 @@ button.tam { width: 100%; margin-top: 8px; }
 /* ---- İnceleme ---- */
 .inceleme { border-color: var(--altin); }
 .inceleme h3 { font-size: 14px; color: var(--metin); margin: 16px 0 8px; }
+.tbb-bilgi { margin: 0 0 10px; }
 .kirmizi-kutu { border-radius: var(--k-alan); padding: 12px 14px; background: var(--kirmizi-zemin); color: var(--kirmizi-metin); }
 .kirmizi-kutu ul { margin: 6px 0 10px 18px; padding: 0; }
 .kirmizi-kutu p { margin: 6px 0 0; }
