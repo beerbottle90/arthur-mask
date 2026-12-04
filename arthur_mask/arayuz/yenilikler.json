@@ -1,4 +1,21 @@
 {
+ "1.5.1": {
+  "tr": [
+   "İnceleme penceresinde TBB yapay zekâ rehberinden sabit bir bilgi satırı görürsünüz: dava ve icra evrakı incelemesi özel güvenceye bağlıdır; bireysel Claude ya da ChatGPT planı kapalı sistem sayılmayabilir. Satır yalnız bilgi verir, onayı durdurmaz.",
+   "Başlat menüsündeki ve masaüstündeki ArthurMask simgeleri sürüm numarasını taşır (örneğin \"ArthurMask 1.5.1\"); güncellemede eski simgeler kaldırılır.",
+   "ArthurMask yeni \"Arthur\" logosuyla açılır; kurulum ve kısayol simgeleri de yenilendi."
+  ],
+  "az": [
+   "Baxış pəncərəsində TBB süni intellekt bələdçisindən sabit məlumat sətri görürsünüz: məhkəmə işi və icra sənədlərinin araşdırılması xüsusi təminata bağlıdır; fərdi Claude və ya ChatGPT planı qapalı sistem sayılmaya bilər. Sətir yalnız məlumat verir, təsdiqi dayandırmır.",
+   "Başlat menyusunda və iş masasında ArthurMask nişanları versiya nömrəsini daşıyır (məsələn, \"ArthurMask 1.5.1\"); yeniləmədə köhnə nişanlar silinir.",
+   "ArthurMask yeni \"Arthur\" loqosu ilə açılır; quraşdırma və qısayol nişanları da yeniləndi."
+  ],
+  "en": [
+   "The review window shows a fixed information line from the TBB AI guide: reviewing case and enforcement documents requires special safeguards; an individual Claude or ChatGPT plan may not count as a closed system. The line only informs and never stops approval.",
+   "ArthurMask icons in the Start menu and on the desktop carry the version number (for example \"ArthurMask 1.5.1\"); an update removes the old icons.",
+   "ArthurMask opens with the new \"Arthur\" logo; the setup and shortcut icons are renewed too."
+  ]
+ },
  "1.5.0": {
   "tr": [
    "Kırmızı hatlı belgede her başlığı ayrı ayrı onaylarsınız: işaretlediğiniz başlığın içeriği maskelense de Claude'a gider; işaretlenmemiş başlık kaldıkça belge Claude'a verilmez.",
