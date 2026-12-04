@@ -323,5 +323,6 @@
  "{0} atfı yapılmış ama belgede bu alt madde, fıkra ya da bent yok.": "{0} istinadı verilib, lakin sənəddə belə yarımmaddə, hissə və ya bənd yoxdur.",
  "{0} içinde {1} yok.": "{0} daxilində {1} yoxdur.",
  "{0}: <content> bölümü bulunamadı.": "{0}: <content> bölməsi tapılmadı.",
- "{0} geçerli bir UDF (ZIP) değil.": "{0} etibarlı UDF (ZIP) deyil."
+ "{0} geçerli bir UDF (ZIP) değil.": "{0} etibarlı UDF (ZIP) deyil.",
+ "TBB rehberine göre dava ve icra evrakı incelemesi özel güvenceye bağlıdır (s. 15); bireysel Claude ya da ChatGPT planı kapalı sistem sayılmayabilir. Büronuzun politikasına göre devam edin.": "TBB bələdçisinə görə məhkəmə işi və icra sənədlərinin araşdırılması xüsusi təminata bağlıdır (s. 15); fərdi Claude və ya ChatGPT planı qapalı sistem sayılmaya bilər. Büronuzun siyasətinə uyğun davam edin."
 }

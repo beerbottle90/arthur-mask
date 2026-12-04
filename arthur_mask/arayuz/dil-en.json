@@ -323,5 +323,6 @@
  "{0} atfı yapılmış ama belgede bu alt madde, fıkra ya da bent yok.": "{0} is referred to, but the document has no such sub-clause, paragraph or item.",
  "{0} içinde {1} yok.": "{1} is missing from {0}.",
  "{0}: <content> bölümü bulunamadı.": "{0}: the <content> section was not found.",
- "{0} geçerli bir UDF (ZIP) değil.": "{0} is not a valid UDF (ZIP)."
+ "{0} geçerli bir UDF (ZIP) değil.": "{0} is not a valid UDF (ZIP).",
+ "TBB rehberine göre dava ve icra evrakı incelemesi özel güvenceye bağlıdır (s. 15); bireysel Claude ya da ChatGPT planı kapalı sistem sayılmayabilir. Büronuzun politikasına göre devam edin.": "Under the TBB guide, reviewing case and enforcement documents requires special safeguards (p. 15); an individual Claude or ChatGPT plan may not count as a closed system. Continue according to your office's policy."
 }
