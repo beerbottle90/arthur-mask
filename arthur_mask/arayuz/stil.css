@@ -106,7 +106,7 @@ a { color: var(--altin-metin); font-weight: 600; text-underline-offset: 3px; }
 
 /* ---- Kimlik ---- */
 .serit-kimlik { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.arma { flex: none; width: 30px; height: 30px; border-radius: 8px; display: block; box-shadow: 0 0 0 0.5px var(--cizgi); }
+.arma { flex: none; width: 30px; height: 30px; display: block; }   /* logo kendi çerçevesini taşır (04.12.2026) */
 .marka { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; white-space: nowrap; color: var(--metin); }
 .marka span { color: var(--altin-metin); }
 .serit-kimlik .ayrac { width: 1px; height: 16px; background: var(--cizgi); flex: none; }
@@ -202,7 +202,7 @@ button.tam { width: 100%; margin-top: 8px; }
   transition: background-color 120ms ease, border-color 120ms ease;
 }
 .birak:hover { border-color: var(--altin); }
-.birak-arma { width: 40px; height: 40px; border-radius: 10px; margin-bottom: 4px; }
+.birak-arma { width: 40px; height: 40px; margin-bottom: 4px; }
 .birak strong { font-family: var(--yazi-baslik); font-size: 17px; font-weight: 650; color: var(--metin); }
 .birak span { color: var(--ikincil); font-size: 13px; }
 .birak.uzerinde { background: var(--secili); border-color: var(--altin); }
