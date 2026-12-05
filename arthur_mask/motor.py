@@ -61,10 +61,20 @@ ATIF_PENCERESI = 90
 # ("T.C. YARGITAY 3. HUKUK DAİRESİ ESAS NO : 2023/4567 KARAR NO : 2024/1234") belgenin başındaki
 # etiketli numara bu dosyanındır; belgenin geri kalanında geçtiği her yerde maskelenir.
 KENDI_NO_BOLGESI = 1500
+# "ESAS NO : ", "Esas No.: ", "Sayı: " ve UYAP'ın kısa etiketleri "E: 2023/4567 K: 2024/1", "Esas: 2023/4567".
 KENDI_NO_ETIKETI = re.compile(
-    r"(?i)(?:\b(?:esas|karar|dosya)[ \t]*(?:no|numaras[ıi])|\bsay[ıi]|\bnumaras[ıi])[ \t]*[:.]?[ \t]*$"
+    r"(?i)(?:(?:\b(?:esas|karar|dosya)[ \t]*(?:no|numaras[ıi])|\bsay[ıi]|\bnumaras[ıi])[ \t]*[:.]{0,2}"
+    r"|\b(?:e|k|esas|karar)[ \t]*:)[ \t]*$"
 )
 _YIL_SIRA_PARCA = re.compile(r"((?:19|20)\d{2})[ \t]*/[ \t]*(\d{1,7})")
+_KENDI_NO_ADAYI = re.compile(r"(?<![\d/])((?:19|20)\d{2})[ \t]*/[ \t]*(\d{1,7})(?![\d/])")
+# Noktalı kısa etiket ("E. 2023/4567 K. 2024/1") belgenin başında hem kendi başlığı hem emsal atfı
+# ("(Yargıtay 4. HD, E. 2021/1234, K. 2022/567)") olabilir: ayırt edilemez, avukata sorulur.
+# "2019/1234 E. 2020/567 K." gibi numaradan sonra gelen "E." etiket sayılmaz.
+_YS = r"(?:19|20)\d{2}[ \t]*/[ \t]*\d{1,7}"
+KISA_NOKTALI_ETIKET = re.compile(
+    rf"(?<![\w.])(?<!\d[ \t])(?:E|K)\.[ \t]*({_YS})(?![\d/])(?:[ \t]*,?[ \t]*K\.[ \t]*({_YS})(?![\d/]))?"
+)
 
 # İçtihat bağlamında olsa da kendi dosyayı işaret eden ifadenin yanındaki numara açık bırakılmaz,
 # avukata sorulur ("Yargıtay 3. HD'nin dosyamız 2023/4567 E.", "… Hukuk Dairesi'ne … Dairenizin 2022/88 E.").
@@ -72,8 +82,14 @@ KENDI_DOSYA_IZI = re.compile(
     r"(?i)\bdaireniz|\bmahkemeniz|dosyam[ıi]z|davam[ıi]z|işbu[ \t]+(?:dosya|dava)"
     r"|(?:istinaf|temyiz)[ \t]+(?:incelemesine[ \t]+)?konu|incelemeye[ \t]+konu"
     r"|(?:istinaf|temyiz|itiraz)[ \t]+edilen|incelenen[ \t]+karar"
+    r"|yukar[ıi]da[ \t]+(?:(?:esas|dosya|karar)[ \t]+)?numaras[ıi][ \t]+(?:yaz[ıi]l[ıi]|belirtilen)"
 )
-KENDI_DOSYA_SAG = re.compile(r"(?i)[ \t.,]*(?:sayılı[ \t]+)?(?:dosyam[ıi]z|dosyan[ıi]z|davam[ıi]z)")
+# Numaradan sonra gelen işaret: "2023/4567 E. sayılı dosyamız", "… işbu dava dosyasında",
+# "… sayılı kararıyla dosyamızda".
+KENDI_DOSYA_SAG = re.compile(
+    r"(?i)[ \t.,]*(?:sayılı[ \t]+)?(?:(?:karar|ilam)(?:ıyla|iyle|[ıi][ \t]+ile)[ \t]+)?"
+    r"(?:dosyam[ıi]z|dosyan[ıi]z|davam[ıi]z|işbu[ \t]+(?:dava[ \t]+)?dosya)"
+)
 KENDI_DOSYA_SKORU = 0.45  # ALT_ESIK ile varsayılan eşik arasında: "Emin olunamayanlar" listesine düşer.
 
 # Yayımlanmış İngiliz/ABD/AB içtihat atıfları: "Smith v Jones [2019] EWHC 1234 (Comm)",
@@ -249,18 +265,24 @@ class MaskeMotoru:
         if terimler:
             adaylar = [b for b in adaylar if not _tanim_terimi_mi(b, terimler)]
         if self.ictihat_koruma:
-            kendi = self._kendi_numaralari(metin, adaylar)
+            kendi = self._kendi_numaralari(metin)
+            belirsiz = self._kisa_etiketli_numaralar(metin) - kendi
             atiflar = [m.span() for m in YABANCI_ATIF_DESENI.finditer(metin)]
             kalan = []
             for b in adaylar:
                 if b.kaynak != "sözlük" and any(a <= b.bas and b.son <= z for a, z in atiflar):
                     continue
                 if self._ictihat_atfi_mi(metin, b) and _yil_sira(b.metin) not in kendi:
+                    if _yil_sira(b.metin) in belirsiz:
+                        continue  # aşağıda yalın numara olarak avukata sorulur; "K." etiketi metinde kalır
                     if self._kendi_dosya_isareti_mi(metin, b):
                         kalan.append(replace(b, skor=min(b.skor, KENDI_DOSYA_SKORU), kaynak="kendi dosya işareti"))
                     continue
                 kalan.append(b)
             adaylar = kalan + self._kendi_numara_yayilimi(metin, kendi, kalan)
+            adaylar += self._kendi_numara_yayilimi(
+                metin, belirsiz, adaylar, skor=KENDI_DOSYA_SKORU, kaynak="kısa etiket (E./K.)"
+            )
 
         # Sızıntıya öncelik: semantik katmanın bulguları daha düşük eşikle maskelenir.
         kesin = [b for b in adaylar if b.skor >= self.esik or (b.kaynak == "GLiNER" and b.skor >= SEMANTIK_ESIK)]
@@ -385,16 +407,30 @@ class MaskeMotoru:
         return bool(ICTIHAT_ATIF_IZI.search(sol))
 
     @staticmethod
-    def _kendi_numaralari(metin: str, adaylar: List[Bulgu]) -> set:
-        """Belgenin başında etiketle yazılmış dosya numaraları ("ESAS NO : 2023/4567")."""
+    def _kendi_numaralari(metin: str) -> set:
+        """Belgenin başında etiketle yazılmış dosya numaraları ("ESAS NO : 2023/4567", "E: 2023/4567").
+
+        Metinden okunur: "ESAS NO.: 2023/4567" ya da satır sonundaki "K: 2024/1" gibi aday olarak
+        yakalanmayan numaralar da kendi numarasıdır; geçişleri `_kendi_numara_yayilimi` ile maskelenir.
+        """
         kendi = set()
-        for b in adaylar:
-            if b.varlik != "TR_DOSYA_NO" or b.bas >= KENDI_NO_BOLGESI:
-                continue
-            sol = metin[max(0, b.bas - 30):b.bas].rsplit("\n", 1)[-1]
-            if KENDI_NO_ETIKETI.search(sol) and _yil_sira(b.metin):
-                kendi.add(_yil_sira(b.metin))
+        for m in _KENDI_NO_ADAYI.finditer(metin):
+            if m.start() >= KENDI_NO_BOLGESI:
+                break
+            sol = metin[max(0, m.start() - 30):m.start()].rsplit("\n", 1)[-1]
+            if KENDI_NO_ETIKETI.search(sol):
+                kendi.add(f"{m.group(1)}/{int(m.group(2))}")
         return kendi
+
+    @staticmethod
+    def _kisa_etiketli_numaralar(metin: str) -> set:
+        """Belgenin başında noktalı kısa etiketle yazılmış numaralar ("E. 2023/4567 K. 2024/1")."""
+        sonuc = set()
+        for m in KISA_NOKTALI_ETIKET.finditer(metin):
+            if m.start() >= KENDI_NO_BOLGESI:
+                break
+            sonuc.update(_yil_sira(g) for g in m.groups() if g)
+        return sonuc
 
     @staticmethod
     def _kendi_dosya_isareti_mi(metin: str, bulgu: Bulgu) -> bool:
@@ -408,7 +444,9 @@ class MaskeMotoru:
         return bool(KENDI_DOSYA_IZI.search(sol) or KENDI_DOSYA_SAG.match(metin, bulgu.son))
 
     @staticmethod
-    def _kendi_numara_yayilimi(metin: str, kendi: set, adaylar: List[Bulgu]) -> List[Bulgu]:
+    def _kendi_numara_yayilimi(
+        metin: str, kendi: set, adaylar: List[Bulgu], skor: float = 0.85, kaynak: str = "kendi dosya numarası"
+    ) -> List[Bulgu]:
         """Kendi numaranın aday olarak yakalanmayan geçişleri ("… 2023/4567 sayılı ilamı")."""
         ek: List[Bulgu] = []
         kapsanan = [(b.bas, b.son) for b in adaylar if b.varlik == "TR_DOSYA_NO"]
@@ -418,8 +456,8 @@ class MaskeMotoru:
                 if any(_ortusur(m.span(), k) for k in kapsanan):
                     continue
                 kapsanan.append(m.span())
-                ek.append(Bulgu(m.start(), m.end(), "TR_DOSYA_NO", TUR_ADLARI["TR_DOSYA_NO"], 0.85, m.group(),
-                                kanonik_deger("TR_DOSYA_NO", m.group()), "kendi dosya numarası"))
+                ek.append(Bulgu(m.start(), m.end(), "TR_DOSYA_NO", TUR_ADLARI["TR_DOSYA_NO"], skor, m.group(),
+                                kanonik_deger("TR_DOSYA_NO", m.group()), kaynak))
         return ek
 
     def _yayilim(self, metin: str, kesin: List[Bulgu]) -> List[Bulgu]:
