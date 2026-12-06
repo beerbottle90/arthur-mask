@@ -62,6 +62,37 @@ def test_docx_bolunmus_run_ve_ustbilgi(tmp_path, motor):
     assert "Ayşe KARA" in docx_kutuphanesi.Document(acik_yol).paragraphs[0].text
 
 
+@pytest.mark.parametrize("bosluk", [" ", " "])
+def test_docx_bolunmez_bosluklu_kendi_numara_maskelenir(tmp_path, motor, bosluk):
+    # Word'de Ctrl+Shift+Boşluk ile yazılan etiket (T083 B1); numara gövdede de tekrar eder.
+    kaynak = tmp_path / "karar.docx"
+    belge = docx_kutuphanesi.Document()
+    belge.add_paragraph("T.C.")
+    belge.add_paragraph("ANKARA 3. İŞ MAHKEMESİ")
+    belge.add_paragraph(f"ESAS{bosluk}NO{bosluk}:{bosluk}2023/4567")
+    belge.add_paragraph(f"KARAR{bosluk}NO{bosluk}:{bosluk}2024/1234")
+    belge.add_paragraph("DAVACI: Ayşe KARA")
+    belge.add_paragraph("Bu bir sentetik deneme metnidir. " * 60)
+    belge.add_paragraph(
+        f"Dava 2023/4567{bosluk}E. sayılı dosyada görülmüş; Yargıtay 3. HD, 2019/1234 E., 2020/5678 K. "
+        "sayılı kararı bu yöndedir."
+    )
+    belge.save(kaynak)
+
+    acilan = belgeler.ac(kaynak)
+    kasa = Kasa()
+    sonuc = maskele_belge(acilan, motor, kasa)
+    hedef = tmp_path / "karar.maskeli.docx"
+    acilan.yaz(sonuc.degisiklikler, hedef)
+
+    govde = "\n".join(p.text for p in docx_kutuphanesi.Document(hedef).paragraphs)
+    assert "2023/4567" not in govde and "2024/1234" not in govde, govde
+    assert f"ESAS{bosluk}NO{bosluk}:{bosluk}{{{{DOSYA_NO-01}}}}" in govde  # etiket ve boşluk korunur
+    assert "2019/1234 E., 2020/5678 K." in govde  # emsal okunur
+    with zipfile.ZipFile(hedef) as zf:
+        assert all(b"2023/4567" not in zf.read(ad) for ad in zf.namelist())
+
+
 def test_alisilmadik_onekli_docx_islenmez(tmp_path):
     """Maskeleyicinin göremediği metni Claude görünümü görecekse belge işlenmez (aksi hâlde maskesiz giderdi)."""
     from arthur_mask import docx as docx_modulu

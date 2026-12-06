@@ -141,8 +141,9 @@ eşik, sözlük veya model değiştiğinde ölçüm tekrarlanır.
   bir ad için güvence tespit katmanı ve avukat incelemesidir. Sohbete doğrudan yazılan ya da Claude'a
   ayrıca eklenen belgeler ArthurMask'ten geçmez.
 - Takma adlandırma kimliği gizler, içeriği gizlemez: benzersiz olay örgüsü kişiyi ele verebilir.
-- Belgenin kendi dosya numarası yalnız ilk 1500 karakterdeki etiketli başlıktan tanınır (etiket ve numara ayrı
-  satırda olsa da); daha sonra gelen başlık ve hiçbir işaret taşımayan çıplak numara ("İstanbul BAM 12. HD
+- Belgenin kendi dosya numarası yalnız ilk 1500 karakterdeki etiketli başlıktan tanınır. Etiket ve numara ayrı
+  satırdaysa numaranın en çok 4 üst satırına bakılır (boş satırlar ve sütundaki öteki numaralar dahil); daha
+  uzaktaki etiket tanınmaz. Bölünmez boşluklar düz boşluk sayılır. Daha sonra gelen başlık ve hiçbir işaret taşımayan çıplak numara ("İstanbul BAM 12. HD
   2023/4567 E. sayılı kararı") yayımlanmış emsal atfından ayırt edilemez, bu yüzden açık kalabilir. Tasarım
   sınırıdır; avukat maskeli çıktıyı okurken bu numaralara bakar.
 - Kural katmanı tek başına bağlamsız yabancı adları ve lakapları kaçırabilir; bunları yerel

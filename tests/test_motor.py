@@ -228,6 +228,36 @@ def test_cizgili_ve_kucuk_harfli_emsal_govdede_okunur(motor):
     assert not any(n in b.metin for b in kesin + supheli for n in emsal)
 
 
+def test_bolunmez_bosluklu_etiket_maskelenir_bulgu_ozgun_metni_tasir(motor):
+    for bosluk in (" ", " ", " "):
+        metin = (
+            f"T.C.\nANKARA 3. İŞ MAHKEMESİ\nESAS{bosluk}NO{bosluk}:{bosluk}2023/4567\n"
+            f"KARAR{bosluk}NO{bosluk}:\n2024/1234\nE:{bosluk}2023/9999\n\nDAVACI : Örnek Kişi\n"
+            + _DOLGU + f"\nDava 2023/4567{bosluk}E. dosyasında; Yargıtay 3. HD, 2019/1234{bosluk}E., 2020/5678 K.\n"
+        )
+        kesin, supheli = motor.analiz(metin)
+        bulunan = _metinler(kesin)
+        assert {"2023/4567", "2024/1234", "2023/9999"} <= {
+            n for m in bulunan for n in ("2023/4567", "2024/1234", "2023/9999") if n in m
+        }, repr(bosluk)
+        assert all(metin[b.bas:b.son] == b.metin for b in kesin + supheli)
+        assert not any("2019/1234" in b.metin or "2020/5678" in b.metin for b in kesin + supheli)
+
+
+def test_iki_etiket_bir_satirda_iki_numara_altta(motor):
+    metin = "T.C.\nANKARA 3. İŞ MAHKEMESİ\nESAS NO :      KARAR NO :\n2023/4567      2024/1234\n\nDAVACI : Örnek Kişi\n"
+    assert {"2023/4567", "2024/1234"} <= _metinler(motor.analiz(metin)[0])
+    tek = "T.C.\nANKARA 3. İŞ MAHKEMESİ\nESAS NO :\n2023/4567      2024/1234\n"
+    assert "2024/1234" not in _metinler(motor.analiz(tek)[0])  # tek etiket ikinci numarayı kapsamaz
+
+
+def test_ayri_satirdaki_noktali_kisa_etiket_avukata_sorulur(motor):
+    for baslik in ("E.\n2023/4567\nK.\n2024/1\n", "e.\n  2023/4567\n"):
+        kesin, supheli = motor.analiz("T.C.\nYARGITAY 3. HUKUK DAİRESİ\n" + baslik + "\nDAVACI : Örnek Kişi\n")
+        assert "2023/4567" in _metinler(supheli), baslik
+        assert "2023/4567" not in _metinler(kesin), baslik
+
+
 def test_govdede_alintilanan_karar_basligi_emsal_sayilir(motor):
     metin = _DOLGU + "\nAlıntılanan karar: YARGITAY 9. HUKUK DAİRESİ ESAS NO : 2019/1234 KARAR NO : 2020/567\n"
     kesin, supheli = motor.analiz(metin)

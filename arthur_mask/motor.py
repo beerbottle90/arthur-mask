@@ -75,7 +75,17 @@ _KENDI_NO_ADAYI = re.compile(r"(?<![\d/])((?:19|20)\d{2})[ \t]*/[ \t]*(\d{1,7})(
 # yazılmış öteki numaralar atlanır.
 _ARA_ISARET_SATIRI = re.compile(r"[:.\-–—]+")
 _YALIN_NUMARA_SATIRI = re.compile(r"(?:19|20)\d{2}[ \t]*/[ \t]*\d{1,7}")
+_YALNIZ_NUMARALAR = re.compile(r"[ \t]*(?:(?:19|20)\d{2}[ \t]*/[ \t]*\d{1,7}[ \t]*)*")
+# Bir satırdaki etiket sayısı: "ESAS NO : KARAR NO :" iki etikettir.
+_ETIKET_SAYACI = re.compile(
+    r"(?i)(?:\b(?:esas|karar|dosya)[ \t]*(?:no|numaras[ıi])\b|\bsay[ıi]\b|\b(?:e|k|esas|karar)\b[ \t]*[:\-–—])"
+)
+# Ayrı satırdaki noktalı kısa etiket: "E." ⏎ "2023/4567" (büyük ya da küçük harf).
+_KISA_NOKTALI_SATIR = re.compile(r"(?:^|[ \t])[EeKk]\.$")
 AYRI_SATIR_GERI = 4  # en çok bu kadar üst satıra bakılır
+# Bölünmez boşluk (U+00A0), dar bölünmez boşluk (U+202F) ve tipografik boşluklar (U+2000 ile U+200A):
+# desenler yalnız boşluk ve sekme tanır; tespitten önce düz boşluğa çevrilir (bkz. `MaskeMotoru.analiz`).
+_BOSLUK_ESLEME = {k: " " for k in (0x00A0, 0x202F, 0x205F, *range(0x2000, 0x200B))}
 # Noktalı kısa etiket ("E. 2023/4567 K. 2024/1") belgenin başında hem kendi başlığı hem emsal atfı
 # ("(Yargıtay 4. HD, E. 2021/1234, K. 2022/567)") olabilir: ayırt edilemez, avukata sorulur.
 # "2019/1234 E. 2020/567 K." gibi numaradan sonra gelen "E." etiket sayılmaz. Küçük harfli başlık
@@ -267,7 +277,21 @@ class MaskeMotoru:
 
     # -- ana giriş ---------------------------------------------------------------
     def analiz(self, metin: str) -> Tuple[List[Bulgu], List[Bulgu]]:
-        """(maskelenecek bulgular, eşik altında kalan şüpheli adaylar)."""
+        """(maskelenecek bulgular, eşik altında kalan şüpheli adaylar).
+
+        Bölünmez ve dar boşluklar ("ESAS NO : 2023/4567" Word'de Ctrl+Shift+Boşluk, PDF ve UDF
+        dönüşümleri) tespitten önce düz boşluğa çevrilir. Çeviri karakter başına olduğu için konumlar
+        değişmez; bulgunun metni özgün belgeden alınır, böylece maskeleme ve kasa özgün değeri görür.
+        """
+        duz = metin.translate(_BOSLUK_ESLEME)
+        if duz == metin:
+            return self._analiz(metin)
+        kesin, supheli = self._analiz(duz)
+        def ozgun(b: Bulgu) -> Bulgu:
+            return replace(b, metin=metin[b.bas:b.son])
+        return [ozgun(b) for b in kesin], [ozgun(b) for b in supheli]
+
+    def _analiz(self, metin: str) -> Tuple[List[Bulgu], List[Bulgu]]:
         adaylar = self._presidio(metin) + self._sozluk_bulgulari(metin)
         adaylar = self._izin_listesi_uygula(metin, adaylar)
         terimler = tanim_terimleri(metin)
@@ -427,20 +451,34 @@ class MaskeMotoru:
             if m.start() >= KENDI_NO_BOLGESI:
                 break
             sol = metin[max(0, m.start() - 30):m.start()].rsplit("\n", 1)[-1]
-            if KENDI_NO_ETIKETI.search(sol) or (
-                not sol.strip() and MaskeMotoru._ust_satir_etiketi_mi(metin, m.start())
+            if KENDI_NO_ETIKETI.search(sol):
+                kendi.add(f"{m.group(1)}/{int(m.group(2))}")
+                continue
+            # Satırda bu numaradan önce yalnız başka numaralar varsa etiket üst satırdadır; iki etiket bir
+            # satırda, iki numara altta ise ikinci numara ikinci etikete düşer ("ESAS NO : KARAR NO :").
+            satir_solu = metin[metin.rfind("\n", 0, m.start()) + 1:m.start()]
+            if not _YALNIZ_NUMARALAR.fullmatch(satir_solu):
+                continue
+            etiket = MaskeMotoru._ust_satir_etiketi(metin, m.start())
+            sira = len(_KENDI_NO_ADAYI.findall(satir_solu))
+            if etiket and KENDI_NO_ETIKETI.search(etiket[-40:]) and (
+                sira == 0 or len(_ETIKET_SAYACI.findall(etiket)) > sira
             ):
                 kendi.add(f"{m.group(1)}/{int(m.group(2))}")
         return kendi
 
     @staticmethod
-    def _ust_satir_etiketi_mi(metin: str, bas: int) -> bool:
-        """Satırın başındaki numaranın etiketi üst satırda mı ("ESAS NO :" ⏎ "2023/4567")."""
+    def _ust_satir_etiketi(metin: str, bas: int) -> Optional[str]:
+        """Satırın başındaki numaranın üst satırdaki etiketi ("ESAS NO :" ⏎ "2023/4567"), yoksa None.
+
+        En çok `AYRI_SATIR_GERI` üst satıra bakılır; boş satır ve sütunda alt alta yazılmış öteki
+        numaralar atlanır, tek başına iki nokta ya da çizgi satırı etikete eklenir.
+        """
         parcalar: List[str] = []
         son = metin.rfind("\n", 0, bas)
         for _ in range(AYRI_SATIR_GERI):
             if son < 0:
-                return False
+                return None
             satir_basi = metin.rfind("\n", 0, son) + 1
             satir = metin[satir_basi:son].strip()
             son = satir_basi - 1
@@ -448,17 +486,28 @@ class MaskeMotoru:
                 continue
             parcalar.insert(0, satir)
             if not _ARA_ISARET_SATIRI.fullmatch(satir):
-                return bool(KENDI_NO_ETIKETI.search(" ".join(parcalar)[-40:]))
-        return False
+                return " ".join(parcalar)
+        return None
 
     @staticmethod
     def _kisa_etiketli_numaralar(metin: str) -> set:
-        """Belgenin başında noktalı kısa etiketle yazılmış numaralar ("E. 2023/4567 K. 2024/1")."""
+        """Belgenin başında noktalı kısa etiketle yazılmış numaralar ("E. 2023/4567 K. 2024/1").
+
+        Etiket ayrı satırda olsa da ("E." ⏎ "2023/4567") aynı biçimde avukata sorulur.
+        """
         sonuc = set()
         for m in KISA_NOKTALI_ETIKET.finditer(metin):
             if m.start() >= KENDI_NO_BOLGESI:
                 break
             sonuc.update(_yil_sira(g) for g in m.groups() if g)
+        for m in _KENDI_NO_ADAYI.finditer(metin):
+            if m.start() >= KENDI_NO_BOLGESI:
+                break
+            if metin[metin.rfind("\n", 0, m.start()) + 1:m.start()].strip():
+                continue
+            etiket = MaskeMotoru._ust_satir_etiketi(metin, m.start())
+            if etiket and _KISA_NOKTALI_SATIR.search(etiket):
+                sonuc.add(f"{m.group(1)}/{int(m.group(2))}")
         return sonuc
 
     @staticmethod
