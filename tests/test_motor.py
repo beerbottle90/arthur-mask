@@ -165,6 +165,99 @@ def test_noktali_kisa_etiketli_emsal_basta_sorulur_sonra_acik_kalir(motor):
     assert not any(n in b.metin for b in kesin + supheli for n in ("2021/1234", "2022/567", "2019/1234", "2020/567"))
 
 
+# PDF ve tablo çıkarımında etiket ile numara ayrı satıra düşer (T083).
+def test_ayri_satirdaki_etiketli_kendi_numaralar_maskelenir(motor):
+    for baslik in (
+        "ESAS NO :\n2023/4567\nKARAR NO :\n2024/1234\n",
+        "ESAS NO\n:\n2023/4567\nKARAR NO\n:\n2024/1234\n",
+        "ESAS NO\t:\t\n  2023/4567\nKARAR NO\t:\t\n  2024/1234\n",
+        "ESAS NO :\n\n2023/4567\n\nKARAR NO :\n\n2024/1234\n",
+        "Esas No\n2023/4567\nKarar No\n2024/1234\n",
+        "ESAS NO :\nKARAR NO :\n2023/4567\n2024/1234\n",
+    ):
+        metin = "T.C.\nİSTANBUL 5. ASLİYE HUKUK MAHKEMESİ\n" + baslik + "\nDAVACI : Örnek Kişi\n"
+        metin += _DOLGU + "\nDava 2023/4567 sayılı dosyada görülmüştür.\n"
+        kesin, _ = motor.analiz(metin)
+        assert {"2023/4567", "2024/1234"} <= _metinler(kesin), baslik
+        govde = metin.index("Dava 2023/4567")
+        assert any(b.bas >= govde and "2023/4567" in b.metin for b in kesin), baslik
+
+
+def test_ayri_satirdaki_etiket_ilk_bolum_disinda_emsal_kalir(motor):
+    metin = (
+        "T.C.\nANKARA 3. İŞ MAHKEMESİ\nESAS NO : 2023/4567\n" + _DOLGU
+        + "\nEmsal karar künyesi:\nYargıtay 3. HD\nEsas No :\n2019/1234\n"
+        + "\nTARİH :\n2019/04\n"
+    )
+    kesin, supheli = motor.analiz(metin)
+    assert "2023/4567" in _metinler(kesin)
+    assert not any("2019/1234" in b.metin for b in kesin + supheli)
+
+
+def test_kucuk_harfli_noktali_baslik_avukata_sorulur(motor):
+    for metin in ("t.c. yargıtay 3. hukuk dairesi\ne. 2023/4567 k. 2024/1\n", "e. 2023/4567\n"):
+        kesin, supheli = motor.analiz(metin + "DAVACI : Örnek Kişi\n")
+        assert "2023/4567" in _metinler(kesin) | _metinler(supheli), metin
+
+
+def test_cok_isaretli_ve_cizgili_kendi_etiketleri_maskelenir(motor):
+    for baslik in (
+        "Esas No..: 2023/4567\nKarar No..: 2024/1\n",
+        "Esas No...: 2023/4567\nKarar No . : 2024/1\n",
+        "E - 2023/4567\nK - 2024/1\n",
+        "E-2023/4567 K-2024/1\n",
+        "Esas - 2023/4567\nKarar - 2024/1\n",
+        "E \u2013 2023/4567\nK \u2014 2024/1\n",
+    ):
+        kesin, _ = motor.analiz("T.C.\nANKARA 3. İŞ MAHKEMESİ\n" + baslik + "\nDAVACI : Örnek Kişi\n")
+        assert {"2023/4567", "2024/1"} <= {
+            n for b in kesin for n in ("2023/4567", "2024/1") if n in b.metin
+        }, baslik
+    govde = _DOLGU + "\nİcra dosyası Dosya No..: 2025/321 olarak kayıtlıdır.\n"
+    assert "2025/321" in _metinler(motor.analiz(govde)[0])
+
+
+def test_cizgili_ve_kucuk_harfli_emsal_govdede_okunur(motor):
+    metin = (
+        "T.C.\nANKARA 3. İŞ MAHKEMESİ\nESAS NO : 2023/4567\n" + _DOLGU
+        + "\nYargıtay 9. HD E - 2018/7777 K - 2019/8888 ile yargıtay 9. hd e. 2017/1212 k. 2018/3434 "
+        "kararları ve Yargıtay 3. HD, 2019/1234 E., 2020/5678 K. sayılı kararı bu yöndedir.\n"
+    )
+    kesin, supheli = motor.analiz(metin)
+    emsal = ("2018/7777", "2019/8888", "2017/1212", "2018/3434", "2019/1234", "2020/5678")
+    assert not any(n in b.metin for b in kesin + supheli for n in emsal)
+
+
+def test_bolunmez_bosluklu_etiket_maskelenir_bulgu_ozgun_metni_tasir(motor):
+    for bosluk in (" ", " ", " "):
+        metin = (
+            f"T.C.\nANKARA 3. İŞ MAHKEMESİ\nESAS{bosluk}NO{bosluk}:{bosluk}2023/4567\n"
+            f"KARAR{bosluk}NO{bosluk}:\n2024/1234\nE:{bosluk}2023/9999\n\nDAVACI : Örnek Kişi\n"
+            + _DOLGU + f"\nDava 2023/4567{bosluk}E. dosyasında; Yargıtay 3. HD, 2019/1234{bosluk}E., 2020/5678 K.\n"
+        )
+        kesin, supheli = motor.analiz(metin)
+        bulunan = _metinler(kesin)
+        assert {"2023/4567", "2024/1234", "2023/9999"} <= {
+            n for m in bulunan for n in ("2023/4567", "2024/1234", "2023/9999") if n in m
+        }, repr(bosluk)
+        assert all(metin[b.bas:b.son] == b.metin for b in kesin + supheli)
+        assert not any("2019/1234" in b.metin or "2020/5678" in b.metin for b in kesin + supheli)
+
+
+def test_iki_etiket_bir_satirda_iki_numara_altta(motor):
+    metin = "T.C.\nANKARA 3. İŞ MAHKEMESİ\nESAS NO :      KARAR NO :\n2023/4567      2024/1234\n\nDAVACI : Örnek Kişi\n"
+    assert {"2023/4567", "2024/1234"} <= _metinler(motor.analiz(metin)[0])
+    tek = "T.C.\nANKARA 3. İŞ MAHKEMESİ\nESAS NO :\n2023/4567      2024/1234\n"
+    assert "2024/1234" not in _metinler(motor.analiz(tek)[0])  # tek etiket ikinci numarayı kapsamaz
+
+
+def test_ayri_satirdaki_noktali_kisa_etiket_avukata_sorulur(motor):
+    for baslik in ("E.\n2023/4567\nK.\n2024/1\n", "e.\n  2023/4567\n"):
+        kesin, supheli = motor.analiz("T.C.\nYARGITAY 3. HUKUK DAİRESİ\n" + baslik + "\nDAVACI : Örnek Kişi\n")
+        assert "2023/4567" in _metinler(supheli), baslik
+        assert "2023/4567" not in _metinler(kesin), baslik
+
+
 def test_govdede_alintilanan_karar_basligi_emsal_sayilir(motor):
     metin = _DOLGU + "\nAlıntılanan karar: YARGITAY 9. HUKUK DAİRESİ ESAS NO : 2019/1234 KARAR NO : 2020/567\n"
     kesin, supheli = motor.analiz(metin)

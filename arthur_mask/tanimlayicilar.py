@@ -712,7 +712,7 @@ class DosyaNoTanimlayici(KuralTanimlayici):
             re.compile(
                 r"(?i:dosya|esas|karar|soru[şs]turma|haz[ıi]rl[ıi]k|[iİ]cra|talimat|ba[şs]vuru|b[üu]ro|arabuluculuk"
                 r"|[iİ]ddianame|takip)"
-                r"[ \t]*(?i:no|numaras[ıi]|nosu|say[ıi]s[ıi])[ \t]*[:.]{0,2}[ \t]*"
+                r"[ \t]*(?i:no|numaras[ıi]|nosu|say[ıi]s[ıi])(?:[ \t]*[:.]){0,4}[ \t]*"
                 rf"({_YIL_SIRA}(?:[ \t]*(?i:e|k|esas|karar)\b\.?(?![ \t]*(?:(?i:no\b|numaras|say[ıi]s)|:)))?)"
             ),
             0.85,

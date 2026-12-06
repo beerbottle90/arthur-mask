@@ -1,4 +1,24 @@
 {
+ "1.5.2": {
+  "tr": [
+   "Başlıkta etiketle yazılan dosya numaraları artık daha çok biçimde tanınır ve maskelenir: etiket ile numaranın ayrı satıra düştüğü PDF ve tablo başlıkları (\"ESAS NO :\" altında \"2023/4567\"), \"ESAS NO.:\", \"Esas No..:\", UYAP'ın kısa etiketleri (\"E: 2023/4567 K: 2024/1\", \"Esas: 2023/4567\") ve çizgili yazım (\"E - 2023/4567\").",
+   "Belgenin başında noktalı kısa etiketle yazılan numara (\"E. 2023/4567 K. 2024/1\", küçük harfle de) emsal atfı da olabileceği için \"Emin olunamayanlar\" listesinde size sorulur; \"yukarıda numarası yazılı\", \"işbu dava dosyasında\" gibi kendi dosyanızı işaret eden numaralar da sorulur.",
+   "Gövdedeki yayımlanmış emsal künyeleri (\"Yargıtay 3. HD, 2019/1234 E., 2020/5678 K.\") okunur kalır.",
+   "Lisans metninde ve açıklamalarda ArthurMask \"açık kaynak, ticari değil\" diye anlatılır; bağlayıcı metin yine lisanstır."
+  ],
+  "az": [
+   "Başlıqda etiketlə yazılan iş nömrələri artıq daha çox formada tanınır və maskalanır: etiketlə nömrənin ayrı sətrə düşdüyü PDF və cədvəl başlıqları (\"ESAS NO :\" altında \"2023/4567\"), \"ESAS NO.:\", \"Esas No..:\", UYAP-ın qısa etiketləri (\"E: 2023/4567 K: 2024/1\", \"Esas: 2023/4567\") və xətli yazılış (\"E - 2023/4567\").",
+   "Sənədin əvvəlində nöqtəli qısa etiketlə yazılan nömrə (\"E. 2023/4567 K. 2024/1\", kiçik hərflə də) presedent istinadı da ola biləcəyi üçün \"Əmin olunmayanlar\" siyahısında sizdən soruşulur; \"yuxarıda nömrəsi yazılı\", \"işbu iş materialında\" kimi öz işinizi göstərən nömrələr də soruşulur.",
+   "Mətndəki dərc olunmuş presedent rekvizitləri (\"Yargıtay 3. HD, 2019/1234 E., 2020/5678 K.\") oxunaqlı qalır.",
+   "Lisenziya mətnində və izahlarda ArthurMask \"açıq mənbə, kommersiya deyil\" kimi təsvir olunur; məcburi mətn yenə lisenziyadır."
+  ],
+  "en": [
+   "Case numbers written with a label in the header are now recognised and masked in more forms: PDF and table headers where label and number fall on separate lines (\"ESAS NO :\" with \"2023/4567\" below), \"ESAS NO.:\", \"Esas No..:\", UYAP's short labels (\"E: 2023/4567 K: 2024/1\", \"Esas: 2023/4567\") and the dashed form (\"E - 2023/4567\").",
+   "A number written with a dotted short label at the start of the document (\"E. 2023/4567 K. 2024/1\", lower case too) may also be a precedent citation, so it is asked in the \"Uncertain items\" list; numbers pointing to your own file (\"number written above\", \"in this case file\") are asked too.",
+   "Published precedent citations in the body (\"Yargıtay 3. HD, 2019/1234 E., 2020/5678 K.\") stay readable.",
+   "The licence text and descriptions call ArthurMask \"open source, not commercial\"; the licence remains the binding text."
+  ]
+ },
  "1.5.1": {
   "tr": [
    "İnceleme penceresinde TBB yapay zekâ rehberinden sabit bir bilgi satırı görürsünüz: dava ve icra evrakı incelemesi özel güvenceye bağlıdır; bireysel Claude ya da ChatGPT planı kapalı sistem sayılmayabilir. Satır yalnız bilgi verir, onayı durdurmaz.",

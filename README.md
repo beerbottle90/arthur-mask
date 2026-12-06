@@ -51,8 +51,8 @@ uv pip install --python .venv/Scripts/python.exe -e ".[test]"
 
 ## Son kullanıcı dağıtımı
 
-Kaynak kod bu depoda herkese açık olarak incelenebilir; lisansı ticari olmayan kullanım lisansıdır, açık kaynak
-lisansı değildir (`LICENSE`). Kurulum paketlerinde kaynak kod yoktur (Nuitka). Dağıtım, herkese açık ArthurLegal
+Kaynak kod bu depoda herkese açıktır. ArthurMask açık kaynak, ticari değil; kullanım ticari olmayan kullanımla
+sınırlıdır, bağlayıcı metin `LICENSE`. Kurulum paketlerinde kaynak kod yoktur (Nuitka). Dağıtım, herkese açık ArthurLegal
 deposunun sürüm sayfasındaki kurulum dosyalarıdır: `arthur-mask` etiketli sürümdeki `ArthurMask-Kurulum.exe` ve `ArthurMask-Kurulum.dmg` (kalıcı doğrudan bağlantı
 `https://github.com/beerbottle90/ArthurLegal/releases/download/arthur-mask/ArthurMask-Kurulum.exe`; yeni sürümde dosya
 `gh release upload arthur-mask ... --clobber` ile değiştirilir, sürüm başlığı "ArthurMask X.Y.Z" güncellenir). Kullanım rehberi ArthurLegal paketlerindeki
@@ -141,6 +141,11 @@ eşik, sözlük veya model değiştiğinde ölçüm tekrarlanır.
   bir ad için güvence tespit katmanı ve avukat incelemesidir. Sohbete doğrudan yazılan ya da Claude'a
   ayrıca eklenen belgeler ArthurMask'ten geçmez.
 - Takma adlandırma kimliği gizler, içeriği gizlemez: benzersiz olay örgüsü kişiyi ele verebilir.
+- Belgenin kendi dosya numarası yalnız ilk 1500 karakterdeki etiketli başlıktan tanınır. Etiket ve numara ayrı
+  satırdaysa numaranın en çok 4 üst satırına bakılır (boş satırlar ve sütundaki öteki numaralar dahil); daha
+  uzaktaki etiket tanınmaz. Bölünmez boşluklar düz boşluk sayılır. Daha sonra gelen başlık ve hiçbir işaret taşımayan çıplak numara ("İstanbul BAM 12. HD
+  2023/4567 E. sayılı kararı") yayımlanmış emsal atfından ayırt edilemez, bu yüzden açık kalabilir. Tasarım
+  sınırıdır; avukat maskeli çıktıyı okurken bu numaralara bakar.
 - Kural katmanı tek başına bağlamsız yabancı adları ve lakapları kaçırabilir; bunları yerel
   semantik katman (`arthur-mask[semantik]`, GLiNER PII) yakalar. Ölçümler: docs/faz-1-sartname.md.
 - UDF biçimi açık bir şartnameye değil gözlemlenen dosyalara dayanır; üretilen dosyalar
