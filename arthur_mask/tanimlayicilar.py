@@ -712,10 +712,17 @@ class DosyaNoTanimlayici(KuralTanimlayici):
             re.compile(
                 r"(?i:dosya|esas|karar|soru[şs]turma|haz[ıi]rl[ıi]k|[iİ]cra|talimat|ba[şs]vuru|b[üu]ro|arabuluculuk"
                 r"|[iİ]ddianame|takip)"
-                r"[ \t]*(?i:no|numaras[ıi]|nosu|say[ıi]s[ıi])[ \t]*[:.]?[ \t]*"
-                rf"({_YIL_SIRA}(?:[ \t]*(?i:e|k|esas|karar)\b\.?(?![ \t]*(?i:no\b|numaras|say[ıi]s)))?)"
+                r"[ \t]*(?i:no|numaras[ıi]|nosu|say[ıi]s[ıi])[ \t]*[:.]{0,2}[ \t]*"
+                rf"({_YIL_SIRA}(?:[ \t]*(?i:e|k|esas|karar)\b\.?(?![ \t]*(?:(?i:no\b|numaras|say[ıi]s)|:)))?)"
             ),
             0.85,
+            grup=1,
+        ),
+        Desen(
+            "kısa etiketli (UYAP)",
+            # "E: 2023/4567 K: 2024/1", "Esas: 2023/4567"
+            re.compile(rf"(?<![\w.])(?:E|K|Esas|Karar|ESAS|KARAR)[ \t]*:[ \t]*({_YIL_SIRA})(?![\d/])"),
+            0.8,
             grup=1,
         ),
         Desen(
@@ -730,7 +737,7 @@ class DosyaNoTanimlayici(KuralTanimlayici):
                 rf"(?<![\d/])({_YIL_SIRA}[ \t]*"
                 r"(?:Esas|Karar|ESAS|KARAR|esas|karar|E\.|K\.|E\b|K\b|D\.[ \t]?İş|Değişik[ \t]+İş|Talimat|Tal\.|Soruşturma"
                 r"|Sor\.|Hazırlık|Müt\.|Tlmt\.|sayılı[ \t]+dosya|dosyası|dosyasında|dosyasından)"
-                r"(?![ \t]*(?i:no\b|numaras|say[ıi]s)))"
+                r"(?![ \t]*(?:(?i:no\b|numaras|say[ıi]s)|:)))"
             ),
             0.75,
             grup=1,
