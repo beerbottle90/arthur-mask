@@ -53,7 +53,7 @@ def test_guncelleme_eski_kisayol_birakmaz():
 
 
 def test_yazilan_kisayollar_sonraki_guncellemede_silinir():
-    yeni = [a.replace("{#Surum}", "1.5.1") + ".lnk" for a in _adlar("Icons")]
+    yeni = [a.replace("{#Surum}", "1.5.2") + ".lnk" for a in _adlar("Icons")]
     assert _silinenler(yeni) == set(yeni)
 
 

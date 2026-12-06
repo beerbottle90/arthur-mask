@@ -40,5 +40,5 @@ Belgeleriniz (`~/ArthurMask`) ve Anahtar Zinciri'ndeki anahtar kendiliğinden si
 
 Ayrıntılı kullanım rehberi ArthurLegal paketlerindeki `ARTHUR-MASK.md` dosyasındadır.
 
-Lisans: ArthurLegal Proprietary Non-Commercial (`LICENSE.txt`). Üçüncü taraf bileşenler:
+Lisans: açık kaynak, ticari değil; bağlayıcı metin ArthurLegal Proprietary Non-Commercial (`LICENSE.txt`). Üçüncü taraf bileşenler:
 `ATTRIBUTION.md` ve `ucuncu-taraf-lisanslari` klasörü.

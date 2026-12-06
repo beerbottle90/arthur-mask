@@ -61,19 +61,28 @@ ATIF_PENCERESI = 90
 # ("T.C. YARGITAY 3. HUKUK DAİRESİ ESAS NO : 2023/4567 KARAR NO : 2024/1234") belgenin başındaki
 # etiketli numara bu dosyanındır; belgenin geri kalanında geçtiği her yerde maskelenir.
 KENDI_NO_BOLGESI = 1500
-# "ESAS NO : ", "Esas No.: ", "Sayı: " ve UYAP'ın kısa etiketleri "E: 2023/4567 K: 2024/1", "Esas: 2023/4567".
+# "ESAS NO : ", "Esas No.: ", "Esas No..: ", "Sayı: ", UYAP'ın kısa etiketleri "E: 2023/4567 K: 2024/1",
+# "Esas: 2023/4567" ve çizgili yazım "E - 2023/4567", "Esas – 2023/4567".
 KENDI_NO_ETIKETI = re.compile(
-    r"(?i)(?:(?:\b(?:esas|karar|dosya)[ \t]*(?:no|numaras[ıi])|\bsay[ıi]|\bnumaras[ıi])[ \t]*[:.]{0,2}"
-    r"|\b(?:e|k|esas|karar)[ \t]*:)[ \t]*$"
+    r"(?i)(?:(?:\b(?:esas|karar|dosya)[ \t]*(?:no|numaras[ıi])|\bsay[ıi]|\bnumaras[ıi])(?:[ \t]*[:.\-–—]){0,4}"
+    r"|\b(?:e|k|esas|karar)[ \t]*[:\-–—])[ \t]*$"
 )
 _YIL_SIRA_PARCA = re.compile(r"((?:19|20)\d{2})[ \t]*/[ \t]*(\d{1,7})")
 _KENDI_NO_ADAYI = re.compile(r"(?<![\d/])((?:19|20)\d{2})[ \t]*/[ \t]*(\d{1,7})(?![\d/])")
+# PDF ve tablo çıkarımında etiket ile numara ayrı satıra düşer ("ESAS NO :" ⏎ "2023/4567"; sütunlu
+# tabloda "ESAS NO" ⏎ ":" ⏎ "2023/4567"). Numaranın satırı yalnız numarayla başlıyorsa üstteki satırlara
+# bakılır: boş satır ve tek başına iki nokta ya da çizgi atlanmadan birleştirilir, sütunda alt alta
+# yazılmış öteki numaralar atlanır.
+_ARA_ISARET_SATIRI = re.compile(r"[:.\-–—]+")
+_YALIN_NUMARA_SATIRI = re.compile(r"(?:19|20)\d{2}[ \t]*/[ \t]*\d{1,7}")
+AYRI_SATIR_GERI = 4  # en çok bu kadar üst satıra bakılır
 # Noktalı kısa etiket ("E. 2023/4567 K. 2024/1") belgenin başında hem kendi başlığı hem emsal atfı
 # ("(Yargıtay 4. HD, E. 2021/1234, K. 2022/567)") olabilir: ayırt edilemez, avukata sorulur.
-# "2019/1234 E. 2020/567 K." gibi numaradan sonra gelen "E." etiket sayılmaz.
+# "2019/1234 E. 2020/567 K." gibi numaradan sonra gelen "E." etiket sayılmaz. Küçük harfli başlık
+# ("e. 2023/4567 k. 2024/1") da aynı biçimde sorulur.
 _YS = r"(?:19|20)\d{2}[ \t]*/[ \t]*\d{1,7}"
 KISA_NOKTALI_ETIKET = re.compile(
-    rf"(?<![\w.])(?<!\d[ \t])(?:E|K)\.[ \t]*({_YS})(?![\d/])(?:[ \t]*,?[ \t]*K\.[ \t]*({_YS})(?![\d/]))?"
+    rf"(?<![\w.])(?<!\d[ \t])[EeKk]\.[ \t]*({_YS})(?![\d/])(?:[ \t]*,?[ \t]*[Kk]\.[ \t]*({_YS})(?![\d/]))?"
 )
 
 # İçtihat bağlamında olsa da kendi dosyayı işaret eden ifadenin yanındaki numara açık bırakılmaz,
@@ -418,9 +427,29 @@ class MaskeMotoru:
             if m.start() >= KENDI_NO_BOLGESI:
                 break
             sol = metin[max(0, m.start() - 30):m.start()].rsplit("\n", 1)[-1]
-            if KENDI_NO_ETIKETI.search(sol):
+            if KENDI_NO_ETIKETI.search(sol) or (
+                not sol.strip() and MaskeMotoru._ust_satir_etiketi_mi(metin, m.start())
+            ):
                 kendi.add(f"{m.group(1)}/{int(m.group(2))}")
         return kendi
+
+    @staticmethod
+    def _ust_satir_etiketi_mi(metin: str, bas: int) -> bool:
+        """Satırın başındaki numaranın etiketi üst satırda mı ("ESAS NO :" ⏎ "2023/4567")."""
+        parcalar: List[str] = []
+        son = metin.rfind("\n", 0, bas)
+        for _ in range(AYRI_SATIR_GERI):
+            if son < 0:
+                return False
+            satir_basi = metin.rfind("\n", 0, son) + 1
+            satir = metin[satir_basi:son].strip()
+            son = satir_basi - 1
+            if not satir or _YALIN_NUMARA_SATIRI.fullmatch(satir):
+                continue
+            parcalar.insert(0, satir)
+            if not _ARA_ISARET_SATIRI.fullmatch(satir):
+                return bool(KENDI_NO_ETIKETI.search(" ".join(parcalar)[-40:]))
+        return False
 
     @staticmethod
     def _kisa_etiketli_numaralar(metin: str) -> set:
