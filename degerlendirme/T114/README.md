@@ -56,3 +56,29 @@ Güvenlik kapıları:
 Depodaki regresyon testleri: `tests/test_temizlik.py` (F1, F2 ve QA'nın denemediği dış ilişki türleri, F3, tırnak eşitleme, bağımsız tarama, G1 maskeli kopya) ve `tests/test_temizlik_qa.py` (Kalite'nin üreticisi `tests/qa_t114_belge.py` ile dört QA dosyası, QA'nın tarama yöntemiyle; MCP; G1). Yeni 17 testin hepsi r1 kodunda (`62fefb9`) başarısız, r2'de geçer.
 
 Maskeli kopyada bilinçli davranış değişikliği (G1): ortak `_Ustveri` kodu maskeli kopyada da `HLinks` listesini siler ve köprü olmayan dış ilişkilerin adresini (şablon, bağlı görsel, OLE, çerçeve, alt belge, video; `https` dahil) maskelenen bir değer taşımasa da `maskeli.invalid` yapar; `dc:publisher` ve `dc:contributor` de boşaltılır. Gövde köprüleri önceki gibidir (web adresi yalnız maskelenen değer taşıyorsa değişir).
+
+## r3 (Kalite r2 bulguları F5, F6, F7, F8)
+
+Kod `36fc32f`. Bütün dosyalar sentetiktir (Kalite'nin üreticileri ve testlerin kendi parçaları); gerçek belge yoktur.
+
+| Dosya | Ne gösterir |
+|---|---|
+| `qa-r3-r1-tara-cikti.txt`, `qa-r3-r1-sonuc.json` | Kalite r1 betikleri (`qa_uret.py`, `qa_tara.py`, değiştirilmeden) r3 kodu üzerinde: r2 ile aynı; dört dosyada kalan `ZZQ` yalnız tasarım gereği olanlar, rsid 0, görünen metin farkı yok, özgün SHA-256 aynı, Claude raporunda `ZZQ` yok |
+| `qa-r3-r1-mcp-http.txt` | Kalite r1 `test_qa_t114.py` (MCP protokolü, gerçek portta HTTP): 5 passed |
+| `qa-r3-r2-tara-cikti.txt`, `qa-r3-r2-sonuc.json` | Kalite r2 betikleri (`qa_r2_uret.py`, `qa_r2_tara.py`, değiştirilmeden): `ZZQ_VIDEO_HTML_USER` (F5), `ZZQ_WEBEXT_*` (F8), `ZZQ_APP_CDATA_COMPANY`, `ZZQ_APP_MANAGER_SPLIT`, `ZZQ_APP_PREFIX_*` (F7) artık hiçbir kopyada yok ve özgünün raporunda var; hücre ekleme dosyası (F6) izli sayılıyor, onaysız yazılmıyor. `r2-kapi-core-cdata` artık reddedilmiyor, temizleniyor (CDATA düz metne çevrildi); `r2-kapi-core-onek` (önekli Dublin Core) önceki gibi reddediliyor. Kalanlar Kalite r2'nin tasarım gereği ya da gözlem dediği işaretler (alan kodu, içerik denetimi takma adı ve etiketi, adres mektup birleştirme, gömülü dosya, yapı taşı, imza, XML yorumu, uzantısız görsel adı). 11 yazılan kopyada rsid 0, görünen metin farkı yok, XML hatası yok; Claude raporlarında `ZZQ` yok |
+| `qa-r3-r2-izli-normal.txt` | `qa_r2_izli_ek.py`: sekiz tek tür izli değişikliğin hepsi sayılıyor (hücre ekleme, silme, birleştirme dahil), onaysız yazılmıyor, işaret kopyada duruyor, yazar `Yazar 1`. `qa_r2_normal.py`: python-docx ve macOS `textutil` dosyaları ikinci taramadan geçiyor, kopya "bulgu yok" |
+| `qa-r3-r2-mcp.txt` | Kalite r2 `test_qa_r2_mcp.py`: 4 passed |
+| `qa-r3-r2-g1.txt` | Maskeli kopya yolu (`qa_r2_g1.py`): `a810092` çıktısıyla karşılaştırıldı, yalnız `word/document.xml` farklı ve fark yalnız `embeddedHtml` özniteliğinin silinmesi |
+| `arayuz-r3-1440-acik-tr.jpg`, `arayuz-r3-800-koyu-en.jpg` | Mask penceresi, sentetik `r3-pencere.docx` (video ve eklenti parçaları): "Çevrim içi video adresi" satırı ve "Office eklentisi ayarları: 2 (wa000000000)"; AZ metinleri sayfada okundu ("Onlayn videonun ünvanı", "Office əlavələrinin ayarları"). Pencerenin indirdiği kopya sayfa içinde açıldı: 13 parça, `ZZQ` yok, `embeddedHtml` yok, `we:property` yok |
+
+Depodaki regresyon testleri: `tests/test_temizlik_r3.py` (22 test), Kalite r2 üreticisi `tests/qa_t114_r2_belge.py` (kod değiştirilmeden). 22 testin 21'i `a810092` kodunda başarısız, `36fc32f`'de geçer; geçen tek test `numberingChange` kapsam denetimidir (r2'de zaten sayılıyordu).
+
+Ne değişti:
+
+* F5: Word çevrim içi videoyu bir `video` ilişkisi ve `wp15:webVideoPr embeddedHtml` içindeki `<iframe src=...>` olarak yazar. Ortak `_Ustveri` kodu artık `embeddedHtml` özniteliğini siler (öğe ve `a:videoFile` kalır); adres raporda "Çevrim içi video adresi" olarak görünür. Ayrıca temiz kopyada, değiştirilen bir dış adresi yineleyen her öznitelik (ör. çizim köprüsünün ipucu) `maskeli.invalid` olur; alan kodu (`w:instr`) içeriktir, kalır. Videonun yeri ve kapak görseli belgede durur, video oynatılamaz (adresi yok).
+* F6: `w:cellIns`, `w:cellDel`, `w:cellMerge`, `w:tblPrExChange` ve `w:customXmlInsRangeStart`, `w:customXmlDelRangeStart`, `w:customXmlMoveFromRangeStart`, `w:customXmlMoveToRangeStart` izli değişiklik sayılır. `w:moveFromRangeStart` ve `w:moveToRangeStart` bir taşımanın sınırıdır (taşıma `w:moveFrom` / `w:moveTo` olarak sayılır); yazarları rapora alınır.
+* F7: `docProps/` parçalarında CDATA kaçışlı düz metne çevrilir, XML yorumu silinir; `Company`, `Manager`, `Template`, `HyperlinkBase`, `TitlesOfParts`, `TotalTime` önekle de tanınır (ortak `_APP_TEMIZLE`, `_APP_BASLIKLAR`, `_VT_METIN`).
+* F8: `word/webextensions/webextension*.xml` içindeki `we:property` öğeleri (ad ve değer) silinir; eklentinin kendisi (`we:reference`, görev bölmesi) kalır. Avukatın raporunda "Office eklentisi ayarları: <sayı> (<eklenti kimliği>)", Claude'a giden raporda yalnız alan adı ve sayı.
+* İkinci tarama (ElementTree, önek, CDATA ve yorumdan bağımsız): `app.xml` içinde izinli alanlar (sayılar, uygulama adı ve sürümü, belge güvenliği, başlık çiftleri, `TotalTime` 0) dışında değer kalırsa; `embeddedHtml` kalırsa; eklenti ayarı kalırsa; özgünün temizlenmesi gereken bir dış adresi bir öznitelikte geçerse; bir izli değişiklikte tarih (`w:date`, `w16du:dateUtc`) kalırsa kopya yazılmaz.
+
+Maskeli kopya yolunda değişen tek şey video gömme kodunun silinmesidir (F5 ortak koddadır). `_APP_TEMIZLE` önek tanıdığı için maskeli kopya önekli `app.xml` alanlarını da boşaltır; Word bu biçimi yazmadığı için Word dosyalarında fark yoktur.

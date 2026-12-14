@@ -1,0 +1,83 @@
+# QA r2 betikleri, T114 r3 kodu (36fc32f) üzerinde (2026-12-14 17:20 +0300); betikler: departments/quality-support/kanit/T114/r2/betik (değiştirilmeden)
+$ python r2/betik/qa_r2_uret.py <klasör>
+yazildi: ['r2-dis-iliski.docx', 'r2-izli-bicim.docx', 'r2-izli-hucre.docx', 'r2-izli-satir.docx', 'r2-izli-tasima.docx', 'r2-kapi-app-cdata.docx', 'r2-kapi-app-onek.docx', 'r2-kapi-core-cdata.docx', 'r2-kapi-core-onek.docx', 'r2-kapi-gizli-cdata.docx', 'r2-kapi-yorum-cdata.docx', 'r2-karisik-tirnak.docx']
+$ python r2/betik/qa_r2_tara.py <worktree> <klasör> qa-r3-r2-sonuc.json
+== r2-dis-iliski.docx: sha_esit=True izli=0 yazim=yazildi (izli birakmadan)
+   kalan_ZZQ: {'word/document.xml': ['ZZQ_INCPIC_SITE', 'ZZQ_SDT_ALIAS', 'ZZQ_SDT_TAG'], 'word/settings.xml': ['ZZQ_MM_CONN_USER', 'ZZQ_MM_QUERY_USER', 'ZZQ_SCHEMA_URI', 'ZZQ_UDL_USER'], 'word/embeddings/Microsoft_Excel_Worksheet1.xlsx!/docProps/core.xml': ['ZZQ_EMB_CREATOR', 'ZZQ_EMB_LASTMOD'], 'word/glossary/document.xml': ['ZZQ_GLOSS_CLIENT', 'ZZQ_GLOSS_NAME', 'ZZQ_GLOSS_TEXT'], '_xmlsignatures/sig1.xml': ['ZZQ_SIGNER_COMMENT', 'ZZQ_SIGNER_NAME', 'ZZQ_SIGNER_ORG']}
+   kalan raporda var mi: {'ZZQ_EMB_CREATOR': False, 'ZZQ_EMB_LASTMOD': False, 'ZZQ_GLOSS_CLIENT': False, 'ZZQ_GLOSS_NAME': False, 'ZZQ_GLOSS_TEXT': False, 'ZZQ_INCPIC_SITE': False, 'ZZQ_MM_CONN_USER': False, 'ZZQ_MM_QUERY_USER': False, 'ZZQ_SCHEMA_URI': False, 'ZZQ_SDT_ALIAS': False, 'ZZQ_SDT_TAG': False, 'ZZQ_SIGNER_COMMENT': False, 'ZZQ_SIGNER_NAME': False, 'ZZQ_SIGNER_ORG': False, 'ZZQ_UDL_USER': False}
+   KEEP once/sonra: ['KEEP_HTTPS_LINK', 'KEEP_MAIL'] ['KEEP_HTTPS_LINK', 'KEEP_MAIL']
+   rsid: {} kayip_GORUNUR: [] gorunur_fark: [] xml_hata: [] iliski_eksik: [] override_eksik: []
+   dis iliskiler (temiz): ['https://zzqkeep.example.com/KEEP_HTTPS_LINK', 'mailto:KEEP_MAIL@zzqkeep.example', 'maskeli.invalid'] medya ayni: {'word/media/image1.png': True, 'word/media/image2.png': True}
+   maskeli_rapor_ZZQ: [] | ilk uyari: Belge bir adres mektup birleştirme belgesi; veri kaynağının bağlantı bilgisi ve sorgusu te
+== r2-izli-bicim.docx: sha_esit=True izli=4 yazim=REDDEDILDI: Belgede kabul edilmemiş izli değişiklik var. Önce Word'de kabul edin ya da reddedin; değişiklikleri bilerek bırakacaksanız bunu onaylayın. | izli birakarak: yazildi
+   kalan_ZZQ: {}
+   kalan raporda var mi: {}
+   KEEP once/sonra: [] []
+   rsid: {} kayip_GORUNUR: [] gorunur_fark: [] xml_hata: [] iliski_eksik: [] override_eksik: []
+   dis iliskiler (temiz): [] medya ayni: {}
+   maskeli_rapor_ZZQ: [] | ilk uyari: Belgede kabul edilmemiş 4 izli değişiklik var: karşı taraf silinen ve eklenen metni görür.
+== r2-izli-hucre.docx: sha_esit=True izli=1 yazim=REDDEDILDI: Belgede kabul edilmemiş izli değişiklik var. Önce Word'de kabul edin ya da reddedin; değişiklikleri bilerek bırakacaksanız bunu onaylayın. | izli birakarak: yazildi
+   kalan_ZZQ: {}
+   kalan raporda var mi: {}
+   KEEP once/sonra: [] []
+   rsid: {} kayip_GORUNUR: [] gorunur_fark: [] xml_hata: [] iliski_eksik: [] override_eksik: []
+   dis iliskiler (temiz): [] medya ayni: {}
+   maskeli_rapor_ZZQ: [] | ilk uyari: Belgede kabul edilmemiş 1 izli değişiklik var: karşı taraf silinen ve eklenen metni görür.
+== r2-izli-satir.docx: sha_esit=True izli=1 yazim=REDDEDILDI: Belgede kabul edilmemiş izli değişiklik var. Önce Word'de kabul edin ya da reddedin; değişiklikleri bilerek bırakacaksanız bunu onaylayın. | izli birakarak: yazildi
+   kalan_ZZQ: {}
+   kalan raporda var mi: {}
+   KEEP once/sonra: [] []
+   rsid: {} kayip_GORUNUR: [] gorunur_fark: [] xml_hata: [] iliski_eksik: [] override_eksik: []
+   dis iliskiler (temiz): [] medya ayni: {}
+   maskeli_rapor_ZZQ: [] | ilk uyari: Belgede kabul edilmemiş 1 izli değişiklik var: karşı taraf silinen ve eklenen metni görür.
+== r2-izli-tasima.docx: sha_esit=True izli=2 yazim=REDDEDILDI: Belgede kabul edilmemiş izli değişiklik var. Önce Word'de kabul edin ya da reddedin; değişiklikleri bilerek bırakacaksanız bunu onaylayın. | izli birakarak: yazildi
+   kalan_ZZQ: {}
+   kalan raporda var mi: {}
+   KEEP once/sonra: [] []
+   rsid: {} kayip_GORUNUR: [] gorunur_fark: [] xml_hata: [] iliski_eksik: [] override_eksik: []
+   dis iliskiler (temiz): [] medya ayni: {}
+   maskeli_rapor_ZZQ: [] | ilk uyari: Belgede kabul edilmemiş 2 izli değişiklik var: karşı taraf silinen ve eklenen metni görür.
+== r2-kapi-app-cdata.docx: sha_esit=True izli=0 yazim=yazildi (izli birakmadan)
+   kalan_ZZQ: {}
+   kalan raporda var mi: {}
+   KEEP once/sonra: [] []
+   rsid: {} kayip_GORUNUR: [] gorunur_fark: [] xml_hata: [] iliski_eksik: [] override_eksik: []
+   dis iliskiler (temiz): [] medya ayni: {}
+   maskeli_rapor_ZZQ: [] | ilk uyari: 
+== r2-kapi-app-onek.docx: sha_esit=True izli=0 yazim=yazildi (izli birakmadan)
+   kalan_ZZQ: {}
+   kalan raporda var mi: {}
+   KEEP once/sonra: [] []
+   rsid: {} kayip_GORUNUR: [] gorunur_fark: [] xml_hata: [] iliski_eksik: [] override_eksik: []
+   dis iliskiler (temiz): [] medya ayni: {}
+   maskeli_rapor_ZZQ: [] | ilk uyari: 
+== r2-kapi-core-cdata.docx: sha_esit=True izli=0 yazim=yazildi (izli birakmadan)
+   kalan_ZZQ: {}
+   kalan raporda var mi: {}
+   KEEP once/sonra: [] []
+   rsid: {} kayip_GORUNUR: [] gorunur_fark: [] xml_hata: [] iliski_eksik: [] override_eksik: []
+   dis iliskiler (temiz): [] medya ayni: {}
+   maskeli_rapor_ZZQ: [] | ilk uyari: 
+== r2-kapi-core-onek.docx: sha_esit=True izli=0 yazim=REDDEDILDI: Temiz kopya doğrulanamadı, yazılmadı (core:creator, core:title). Özgün dosyanız değişmedi.
+   maskeli_rapor_ZZQ: [] | ilk uyari: 
+== r2-kapi-gizli-cdata.docx: sha_esit=True izli=0 yazim=yazildi (izli birakmadan)
+   kalan_ZZQ: {}
+   kalan raporda var mi: {}
+   KEEP once/sonra: [] []
+   rsid: {} kayip_GORUNUR: [] gorunur_fark: [] xml_hata: [] iliski_eksik: [] override_eksik: []
+   dis iliskiler (temiz): [] medya ayni: {}
+   maskeli_rapor_ZZQ: [] | ilk uyari: 
+== r2-kapi-yorum-cdata.docx: sha_esit=True izli=0 yazim=yazildi (izli birakmadan)
+   kalan_ZZQ: {}
+   kalan raporda var mi: {}
+   KEEP once/sonra: [] []
+   rsid: {} kayip_GORUNUR: [] gorunur_fark: [] xml_hata: [] iliski_eksik: [] override_eksik: []
+   dis iliskiler (temiz): [] medya ayni: {}
+   maskeli_rapor_ZZQ: [] | ilk uyari: 
+== r2-karisik-tirnak.docx: sha_esit=True izli=0 yazim=yazildi (izli birakmadan)
+   kalan_ZZQ: {'word/document.xml': ['ZZQ_IN_XML_COMMENT', 'ZZQ_SQ_CNVPR', 'ZZQ_SQ_DOCPR_NAME', 'ZZQ_XML_COMMENT']}
+   kalan raporda var mi: {'ZZQ_IN_XML_COMMENT': False, 'ZZQ_SQ_CNVPR': False, 'ZZQ_SQ_DOCPR_NAME': False, 'ZZQ_XML_COMMENT': False}
+   KEEP once/sonra: ['KEEP_SQ_WEB'] ['KEEP_SQ_WEB']
+   rsid: {} kayip_GORUNUR: [] gorunur_fark: [] xml_hata: [] iliski_eksik: [] override_eksik: []
+   dis iliskiler (temiz): ['https://zzqkeep.example.com/KEEP_SQ_WEB', 'maskeli.invalid'] medya ayni: {}
+   maskeli_rapor_ZZQ: [] | ilk uyari: 
