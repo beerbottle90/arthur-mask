@@ -23,7 +23,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib import resources
 from pathlib import Path
 from typing import Optional
-from urllib.parse import parse_qs, unquote, urlparse
+from urllib.parse import parse_qs, quote, unquote, urlparse
 
 from . import __version__, guncelleme, serit
 from .anahtar import ozel_yaz, uygulama_klasoru
@@ -35,6 +35,7 @@ gunluk = logging.getLogger("arthur_mask.sunucu")
 VARSAYILAN_PORT = 47831
 AZAMI_YUKLEME = 60 * 2**20
 BELIRTEC_BASLIGI = "X-Arthur-Mask"
+DOCX_TURU = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
 
 class _TekSunucu(ThreadingHTTPServer):
@@ -147,6 +148,11 @@ class _Isleyici(BaseHTTPRequestHandler):
         try:
             if yontem == "GET" and parcalar == ["durum"]:
                 return self._json(200, self.uygulama.durum())
+            if yontem == "POST" and parcalar == ["temizlik", "rapor"]:
+                return self._json(200, islem.arayuz_temizlik_raporu(*self._tek_belge()))
+            if yontem == "POST" and parcalar == ["temizlik", "kopya"]:
+                cikti, ad = islem.arayuz_temiz_kopya(*self._tek_belge(), self.headers.get("X-Izli-Birak") == "1")
+                return self._gonder(200, cikti, DOCX_TURU, {"Content-Disposition": self._ek_adi(ad)})
             if parcalar[:1] == ["serit"]:
                 return self._serit(yontem, parcalar[1:])
             if yontem == "GET" and parcalar == ["dosyalar"]:
@@ -238,6 +244,18 @@ class _Isleyici(BaseHTTPRequestHandler):
             except ValueError:
                 raise IslemHatasi(cevN("Geçersiz tercih.")) from None
         return self._json(HTTPStatus.NOT_FOUND, {"hata": cevN("Bulunamadı")})
+
+    def _tek_belge(self) -> tuple:
+        """Gövde: tek belgenin baytları; adı X-Dosya-Adi başlığında. Belge diske yazılmaz."""
+        uzunluk = int(self.headers.get("Content-Length") or 0)
+        if not 0 < uzunluk <= AZAMI_YUKLEME:
+            raise IslemHatasi(cevN("Belge boş ya da 60 MB'tan büyük."))
+        return unquote(self.headers.get("X-Dosya-Adi", "belge.docx")), self.rfile.read(uzunluk)
+
+    @staticmethod
+    def _ek_adi(ad: str) -> str:
+        guvenli = ad.encode("ascii", "ignore").decode().replace('"', "") or "belge-temiz.docx"
+        return f"attachment; filename=\"{guvenli}\"; filename*=UTF-8''{quote(ad)}"
 
     def _karsilastir(self, klasor: str) -> dict:
         """Gövde: özgün belgenin baytları ardından yeni sürümün baytları; ilkinin boyu X-Boyut-1 başlığında."""

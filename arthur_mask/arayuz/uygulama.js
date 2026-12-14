@@ -1065,6 +1065,7 @@ async function cevapAc(cevap, klasorde) {
 const ARAC_ADI = {
   mcp_belgeler: cevN("Belge listesi"), mcp_belge_getir: cevN("Belge metni"), mcp_revize: cevN("Revizyon sonucu"),
   mcp_teslim: cevN("Teslim sonucu"), mcp_surum_karsilastir: cevN("Sürüm karşılaştırma özeti"), mcp_tutarlilik: cevN("Tutarlılık raporu"),
+  mcp_temizle: cevN("Göndermeden önce temizlik"),
 };
 
 function gidenleriCiz() {
@@ -1228,12 +1229,152 @@ $("karsilastir-basla").addEventListener("click", async (o) => {
   }
 });
 
+// -- göndermeden önce temizle --------------------------------------------------------------------------
+// Rapor gerçek değerlerle yalnız bu ekranda görünür; dosya diske yazılmaz. Tarayıcı özgün dosyanın klasörünü bilmediği
+// için temiz kopya indirilir; Claude'dan istenirse (arthur_mask_gondermeden_once_temizle) özgünün yanına yazılır.
+const temiz = { dosya: null, rapor: null, mesgul: false, durum: null };
+
+// Durum satırı işlevle tutulur: dil değişince seçili dilde yeniden yazılır.
+function temizleDurumu(uret, hata = false) {
+  temiz.durum = uret ? { uret, hata } : null;
+  const d = $("temizle-durum");
+  d.textContent = uret ? uret() : "";
+  d.classList.toggle("hata-mesaji", hata);
+}
+
+function temizYuvasiniCiz() {
+  $("yuva-temizle").classList.toggle("dolu", !!temiz.dosya);
+  $("yuva-temizle-ad").textContent = temiz.dosya ? temiz.dosya.name : cev("Bırakın ya da seçin");
+}
+
+function temizRaporunuCiz() {
+  const kutu = $("temizle-rapor");
+  const r = temiz.rapor;
+  kutu.hidden = !r;
+  if (!r) { kutu.replaceChildren(); return; }
+  const yok = () => el("p", { sinif: "not ust-bosluksuz" }, cev("Bulunmadı"));
+  const grup = (baslik, ...icerik) => el("div", { sinif: "temizle-grup" }, el("h3", {}, baslik), ...icerik);
+  const liste = (ogeler) => el("ul", { sinif: "temizle-liste" }, ogeler.map((o) => el("li", {}, o)));
+  const yazarlar = (y) => (y.length ? y.join(", ") : "—");
+  const gruplar = [
+    grup(cev("Belge özellikleri"), r.ozellikler.length
+      ? liste(r.ozellikler.map((o) => `${cevS(o.alan)}: ${o.deger}`)) : yok()),
+    grup(cev("Yorumlar"), r.yorumlar.sayi
+      ? el("p", { sinif: "ust-bosluksuz" }, cev("{0} yorum; yazarlar: {1}. Temiz kopyada yorumlar silinir.", r.yorumlar.sayi, yazarlar(r.yorumlar.yazarlar)))
+      : yok()),
+    grup(cev("Kabul edilmemiş izli değişiklikler"), r.izli.sayi
+      ? el("p", { sinif: "ust-bosluksuz" }, cev("{0} değişiklik; yazarlar: {1}.", r.izli.sayi, yazarlar(r.izli.yazarlar)))
+      : yok()),
+    grup(cev("Düzeltme kimlikleri (rsid)"), r.rsid.sayi ? el("p", { sinif: "ust-bosluksuz" }, cev("{0} kimlik", r.rsid.sayi)) : yok()),
+    grup(cev("Gizli metin"), r.gizli_metin.sayi
+      ? [el("p", { sinif: "ust-bosluksuz" }, cev("{0} gizli metin parçası, {1} karakter", r.gizli_metin.sayi, r.gizli_metin.karakter)),
+        liste(r.gizli_metin.ornekler.map((o) => `“${o}”`))]
+      : yok()),
+    grup(cev("Özel XML verisi"), r.ozel_xml.sayi ? el("p", { sinif: "ust-bosluksuz" }, cev("{0} parça", r.ozel_xml.sayi)) : yok()),
+    grup(cev("Şablon ve dış yollar"), r.yollar.length ? liste(r.yollar.map((y) => `${cevS(y.tur)}: ${y.deger}`)) : yok()),
+    grup(cev("Diğer"), r.diger.length ? liste(r.diger.map((d) => `${cevS(d.alan)}: ${d.sayi}`)) : yok()),
+  ];
+  const uyarilar = r.uyarilar.map((u) => el("p", { sinif: "uyari" }, `⚠ ${cevS(u)}`));
+  const dugme = el("button", { type: "button", id: "temizle-indir" }, cev("Temiz kopyayı indir"));
+  const satir = el("div", { sinif: "eylem-satiri sol" });
+  if (r.izli.sayi) {
+    const kutucuk = el("input", { type: "checkbox", id: "temizle-izli" });
+    kutucuk.addEventListener("change", () => { dugme.disabled = !kutucuk.checked || temiz.mesgul; });
+    dugme.disabled = true;
+    satir.append(el("label", { sinif: "temizle-onay" }, kutucuk,
+      cev("İzli değişiklikleri bilerek bırakıyorum (kabul edilmez; yazar adları ve tarihler silinir)")));
+  }
+  dugme.addEventListener("click", temizKopyayiIndir);
+  satir.append(dugme);
+  const bilgi = r.bulgu_var ? null : el("p", { sinif: "not" }, cev("Bu dosyada temizlenecek gizli bilgi bulunmadı."));
+  kutu.replaceChildren(...uyarilar, ...gruplar, ...(bilgi ? [bilgi] : []), satir);
+}
+
+async function temizlenecekDosya(dosyalar) {
+  const dosya = dosyalar.find((d) => /\.docx$/i.test(d.name));
+  temiz.rapor = null;
+  temizRaporunuCiz();
+  if (!dosya) {
+    if (dosyalar.length) temizleDurumu(() => cev("Göndermeden önce temizlik yalnız Word (.docx) dosyalarında yapılır."), true);
+    return;
+  }
+  temiz.dosya = dosya;
+  temizYuvasiniCiz();
+  temizleDurumu(() => cev("Dosya inceleniyor…"));
+  try {
+    temiz.rapor = await api("POST", "/api/temizlik/rapor", dosya, { "X-Dosya-Adi": encodeURIComponent(dosya.name) });
+    temizleDurumu(temiz.rapor.bulgu_var ? () => cev("Dosyada bulunan gizli bilgiler aşağıda. Özgün dosyanız değişmedi.") : null);
+  } catch (hata) {
+    temizleDurumu(() => cev("Olmadı: {0}", hata.message), true);
+  }
+  temizRaporunuCiz();
+}
+
+async function temizKopyayiIndir() {
+  if (!temiz.dosya || !temiz.rapor || temiz.mesgul) return;
+  const dugme = $("temizle-indir");
+  temiz.mesgul = true;
+  dugme.disabled = true;
+  temizleDurumu(() => cev("Temiz kopya hazırlanıyor…"));
+  try {
+    const yanit = await fetch("/api/temizlik/kopya", {
+      method: "POST",
+      body: temiz.dosya,
+      headers: {
+        "X-Arthur-Mask": BELIRTEC,
+        "X-Dosya-Adi": encodeURIComponent(temiz.dosya.name),
+        "X-Izli-Birak": $("temizle-izli") && $("temizle-izli").checked ? "1" : "0",
+      },
+    });
+    if (yanit.status === 401) kisayoldanAcUyarisi();
+    if (!yanit.ok) {
+      const veri = await yanit.json().catch(() => ({}));
+      throw new Error(veri.hata ? cevS(veri.hata) : cev("İstek başarısız ({0})", yanit.status));
+    }
+    const adres = URL.createObjectURL(await yanit.blob());
+    const bag = el("a", { href: adres, download: temiz.rapor.temiz_ad, hidden: "" });
+    document.body.append(bag);
+    bag.click();
+    bag.remove();
+    setTimeout(() => URL.revokeObjectURL(adres), 60_000);
+    const ad = temiz.rapor.temiz_ad;
+    temizleDurumu(() => cev("Temiz kopya indirildi: {0}. Özgün dosyanız değişmedi; göndermeden önce Word'de açıp bakın.", ad));
+  } catch (hata) {
+    temizleDurumu(() => cev("Olmadı: {0}", hata.message), true);
+  } finally {
+    temiz.mesgul = false;
+    const kutucuk = $("temizle-izli");
+    dugme.disabled = !!kutucuk && !kutucuk.checked;
+  }
+}
+
+{
+  const yuva = $("yuva-temizle");
+  const sec = () => $("temizle-sec").click();
+  yuva.addEventListener("click", sec);
+  yuva.addEventListener("keydown", (o) => { if (o.key === "Enter" || o.key === " ") { o.preventDefault(); sec(); } });
+  yuva.addEventListener("dragover", (o) => { o.preventDefault(); yuva.classList.add("uzerinde"); });
+  yuva.addEventListener("dragleave", () => yuva.classList.remove("uzerinde"));
+  yuva.addEventListener("drop", (o) => {
+    o.preventDefault();
+    o.stopPropagation();
+    yuva.classList.remove("uzerinde");
+    temizlenecekDosya([...o.dataTransfer.files]);
+  });
+  $("temizle").addEventListener("dragover", (o) => o.preventDefault());
+  $("temizle").addEventListener("drop", (o) => { o.preventDefault(); temizlenecekDosya([...o.dataTransfer.files]); });
+  $("temizle-sec").addEventListener("change", (o) => { temizlenecekDosya([...o.target.files]); o.target.value = ""; });
+}
+
 // -- dil değişince ekran seçili dilde yeniden çizilir ----------------------------------------------------
 function yenidenCiz() {
   durum.belgeImza = durum.cevapImza = durum.incelemeImza = durum.gidenImza = undefined;
   if (!$("denetle").disabled) $("denetle").textContent = cev("Sızıntı denetimi yap");
   birakAlaniniGuncelle();
   yuvalariCiz();
+  temizYuvasiniCiz();
+  temizRaporunuCiz();
+  if (temiz.durum) temizleDurumu(temiz.durum.uret, temiz.durum.hata);
   seritCiz();
   durumuYenile();
   dosyalariYukle().catch(() => {});
@@ -1257,6 +1398,7 @@ if (hashBelge) durum.acikInceleme = hashBelge;
   $("denetle").textContent = cev("Sızıntı denetimi yap");
   birakAlaniniGuncelle();
   yuvalariCiz();
+  temizYuvasiniCiz();
   seritCiz();
   durumuYenile();
   dosyalariYukle().catch(() => {});

@@ -134,6 +134,20 @@
       </div>
     </section>
 
+    <section id="temizle" class="kutu temizle" aria-labelledby="temizle-baslik">
+      <div class="baslik-satiri">
+        <h2 id="temizle-baslik" data-cev>Göndermeden önce temizle</h2>
+        <span class="not ust-bosluksuz">Word (.docx)</span>
+      </div>
+      <p class="not ust-bosluksuz" data-cev>Karşı tarafa göndereceğiniz Word dosyasını bırakın. Dosyada görünmeyen bilgiler (yazar, yorumlar, izli değişiklikler, gizli metin, şablon yolu) listelenir; onaylarsanız temiz bir kopya indirilir. Özgün dosyanız değişmez; içerik maskelenmez.</p>
+      <div class="yuva" id="yuva-temizle" tabindex="0" role="button" aria-describedby="yuva-temizle-ad">
+        <strong data-cev>Gönderilecek dosya</strong><span id="yuva-temizle-ad"></span>
+      </div>
+      <input id="temizle-sec" type="file" accept=".docx" hidden>
+      <p id="temizle-durum" class="not" role="status" aria-live="polite"></p>
+      <div id="temizle-rapor" class="temizle-rapor" hidden></div>
+    </section>
+
     <div id="calisma" hidden>
       <section class="kutu" aria-labelledby="belgeler-baslik">
         <h2 id="belgeler-baslik" data-cev>Belgeler</h2>

@@ -39,7 +39,11 @@ TALIMAT = (
     "avukatın ekranındadır. Risk yorumunu ve karşı öneriyi bu özete göre yaz; karşı öneriyi yeni sürüme izli değişiklik "
     "olarak işlemek için arthur_mask_belgeyi_revize_et'i yeni sürümün kimliğiyle kullan.\n"
     "9) Sözleşmenin iç tutarlılığı (tanımlı terimler, iç atıflar, taraf unvanları, çift dilli sütun farkları) için "
-    "arthur_mask_tutarlilik_denetimi kullan; bulgular kurallarla bulunur, önceliklendir ve belge metniyle teyit et."
+    "arthur_mask_tutarlilik_denetimi kullan; bulgular kurallarla bulunur, önceliklendir ve belge metniyle teyit et.\n"
+    "10) Avukat bir Word dosyasını karşı tarafa göndermeden önce gizli bilgiden (belge özellikleri, yorumlar, izli "
+    "değişiklik yazarları, gizli metin, şablon yolu) temizlemek isterse arthur_mask_gondermeden_once_temizle kullan: önce "
+    "yaz=false ile raporu al ve avukata göster; kabul edilmemiş izli değişiklik varsa avukattan Word'de kabul ya da "
+    "reddetmesini iste; avukat açıkça onaylarsa yaz=true ile çağır. Bu araç içeriği maskelemez."
 )
 
 
@@ -128,6 +132,24 @@ def sunucu_olustur(islem: Islem) -> MCPServer:
     )
     def arthur_mask_tutarlilik_denetimi(kimlik: str, parca: int = 1) -> dict:
         return _hata_sar(islem.mcp_tutarlilik, kimlik, parca)
+
+    @mcp.tool(
+        name="arthur_mask_gondermeden_once_temizle",
+        title="Göndermeden önce gizli bilgiyi temizle (maskeleme yapmaz)",
+        description=(
+            "Avukatın karşı tarafa göndereceği kendi Word (.docx) dosyasındaki gizli bilgiyi raporlar ve, yaz=true ise, "
+            "özgünün yanına '<ad>-temiz.docx' kopyasını yazar; özgün dosya değişmez. İÇERİĞİ MASKELEMEZ: görünen metin "
+            "aynen kalır, yalnız belge özellikleri (yazar, şirket, şablon, tarihler, özel özellikler), yorumlar, izli "
+            "değişikliklerin yazar ve tarihi, düzeltme kimlikleri (rsid), gizli metin, özel XML verisi, yerel ve şablon "
+            "yolları temizlenir. dosya: etkin dosyadaki bir cevabın adı (arthur_mask_teslim / belgeyi_revize_et "
+            "yanıtındaki 'dosya') ya da Word dosyasının tam yolu. Önce yaz=false ile raporu al ve avukata göster; "
+            "yaz=true yalnız avukat açıkça onaylarsa. Kabul edilmemiş izli değişiklik varsa araç yazmaz: avukat Word'de "
+            "kabul ya da reddeder; bilerek bırakmak isterse izli_degisiklikleri_birak=true. Yanıtta yalnız alan adları ve "
+            "sayılar vardır; yazar adı, yol ve gizli metin bulunmaz."
+        ),
+    )
+    def arthur_mask_gondermeden_once_temizle(dosya: str, yaz: bool = False, izli_degisiklikleri_birak: bool = False) -> dict:
+        return _hata_sar(islem.mcp_temizle, dosya, yaz, izli_degisiklikleri_birak)
 
     return mcp
 

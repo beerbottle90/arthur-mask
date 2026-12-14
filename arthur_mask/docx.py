@@ -23,7 +23,7 @@ import zipfile
 from bisect import bisect_right
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 from urllib.parse import unquote
 
 from .dil import cevN
@@ -180,9 +180,13 @@ def _xml_space_ekle(xml: str, metin_bas: int) -> str:
 
 class _Ustveri:
     """Maskeli kopyanın gövde dışı temizliği. `degisiklikler`deki gerçek değer → etiket eşlemesi, gövde dışında
-    kalan metne de uygulanır."""
+    kalan metne de uygulanır.
 
-    def __init__(self, belge: DocxBelge, degisiklikler: Sequence[Degisiklik]):
+    Göndermeden önce temizlikte (temizlik.py) değişiklik yoktur ve `mailto_koru` açıktır: e-posta bağlantısı karşı
+    tarafa giden belgenin içeriğidir, yalnız maskeli kopyada değiştirilir."""
+
+    def __init__(self, belge: Optional[DocxBelge], degisiklikler: Sequence[Degisiklik], mailto_koru: bool = False):
+        self.mailto_koru = mailto_koru
         ciftler: Dict[str, str] = {}
         for bas, son, etiket in degisiklikler:
             deger = belge.metin[bas:son]
@@ -233,6 +237,8 @@ class _Ustveri:
             return etiket
         url = html.unescape(hedef.group(2))
         if url.lower().startswith("mailto:"):
+            if self.mailto_koru:
+                return etiket
             yeni = "mailto:maskeli@example.invalid"
         elif 'TargetMode="External"' not in etiket:
             return etiket
