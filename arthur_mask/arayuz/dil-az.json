@@ -394,5 +394,9 @@
  "Görsel dosya adları": "Şəkil fayl adları",
  "Düzenleme izinleri (kullanıcı adı)": "Redaktə icazələri (istifadəçi adı)",
  "Yazıcı ayarları (yazıcı adı)": "Printer ayarları (printer adı)",
- "Belge bir adres mektup birleştirme belgesi; veri kaynağının bağlantı bilgisi ve sorgusu temizlenmez. Göndermeden önce Word'de birleştirmeyi normal belgeye çevirin.": "Sənəd kütləvi məktub birləşdirmə sənədidir; məlumat mənbəyinin qoşulma məlumatı və sorğusu təmizlənmir. Göndərməzdən əvvəl Word-də birləşdirməni adi sənədə çevirin."
+ "Belge bir adres mektup birleştirme belgesi; veri kaynağının bağlantı bilgisi ve sorgusu temizlenmez. Göndermeden önce Word'de birleştirmeyi normal belgeye çevirin.": "Sənəd kütləvi məktub birləşdirmə sənədidir; məlumat mənbəyinin qoşulma məlumatı və sorğusu təmizlənmir. Göndərməzdən əvvəl Word-də birləşdirməni adi sənədə çevirin.",
+ "Yayımcı": "Naşir",
+ "Katkıda bulunan": "Töhfə verən",
+ "Köprü adres listesi": "Keçid ünvanlarının siyahısı",
+ "Öteki belge özelliği: {0}": "Digər sənəd xüsusiyyəti: {0}"
 }

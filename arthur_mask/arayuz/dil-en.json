@@ -394,5 +394,9 @@
  "Görsel dosya adları": "Image file names",
  "Düzenleme izinleri (kullanıcı adı)": "Editing permissions (user name)",
  "Yazıcı ayarları (yazıcı adı)": "Printer settings (printer name)",
- "Belge bir adres mektup birleştirme belgesi; veri kaynağının bağlantı bilgisi ve sorgusu temizlenmez. Göndermeden önce Word'de birleştirmeyi normal belgeye çevirin.": "The document is a mail merge document; the data source's connection details and query are not cleaned. Convert the merge to a normal document in Word before sending."
+ "Belge bir adres mektup birleştirme belgesi; veri kaynağının bağlantı bilgisi ve sorgusu temizlenmez. Göndermeden önce Word'de birleştirmeyi normal belgeye çevirin.": "The document is a mail merge document; the data source's connection details and query are not cleaned. Convert the merge to a normal document in Word before sending.",
+ "Yayımcı": "Publisher",
+ "Katkıda bulunan": "Contributor",
+ "Köprü adres listesi": "Hyperlink address list",
+ "Öteki belge özelliği: {0}": "Other document property: {0}"
 }

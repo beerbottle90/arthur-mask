@@ -4,6 +4,7 @@
 """
 
 import hashlib
+import html
 import io
 import struct
 import zlib
@@ -408,3 +409,199 @@ def test_yerel_arayuz_rapor_ve_indirilen_temiz_kopya(yerel):  # noqa: F811
     assert _istek(yerel, "POST", "/api/temizlik/rapor", veri, belirtec=None)[0] == 401
     durum, govde = _istek(yerel, "POST", "/api/temizlik/rapor", veri, basliklar={"X-Dosya-Adi": "a.pdf"})
     assert durum == 422
+
+
+# -- QA r1 bulguları (F1, F2, F3, G1): her bulgu bir regresyon testi -----------------------------------------------------
+_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+HLINKS_YOLU = "file:///C:\\Users\\deneme.hlinks\\Dava\\ic-not.docx"
+SP_SABLON = "https://denemeburo.sharepoint.com/sites/Muvekkil-Deneme-AS/Sablonlar/Dilekce.dotx"
+# Köprü olmayan dış ilişkiler (QA'nın denemediği türler dahil): adres https olsa da görünmez, kopyada kalmamalı.
+DIS_ILISKILER = {
+    "rIdBagliGorsel": ("image", "https://denemeburo.sharepoint.com/sites/Gizli-Dava/logo.png"),
+    "rIdOle": ("oleObject", "https://denemeburo.sharepoint.com/sites/Gizli-Dava/hesap.xlsx"),
+    "rIdOleYerel": ("oleObject", "file:///C:/Users/deneme.ole/Belgeler/hesap.xlsx"),
+    "rIdCerceve": ("frame", "https://denemeburo.example/cerceve/Gizli-Dava.html"),
+    "rIdAltBelge": ("subDocument", "\\\\BURO-SUNUCU\\Davalar\\Gizli-Dava\\ek.docx"),
+    "rIdVideo": ("video", "https://video.example/izle?dosya=Gizli-Dava"),
+}
+QA_DEGERLER = ["deneme.hlinks", "Muvekkil-Deneme-AS", "Gizli-Dava", "deneme.ole"]
+
+
+def _paketi_degistir(veri: bytes, **degistiriciler) -> bytes:
+    """`word__document_xml=lambda xml: ...` biçiminde parça adı (`/` → `__`, `.` → `_`) ile parçaları değiştirir."""
+    girdiler = []
+    with zipfile.ZipFile(io.BytesIO(veri)) as zf:
+        for bilgi in zf.infolist():
+            girdiler.append((bilgi.filename, zf.read(bilgi.filename)))
+    cikti = io.BytesIO()
+    with zipfile.ZipFile(cikti, "w", zipfile.ZIP_DEFLATED) as zf:
+        for ad, icerik in girdiler:
+            anahtar = ad.replace("/", "__").replace(".", "_")
+            if anahtar in degistiriciler:
+                icerik = degistiriciler[anahtar](icerik.decode("utf-8")).encode("utf-8")
+            zf.writestr(ad, icerik)
+    return cikti.getvalue()
+
+
+def _hlinks(xml: str) -> str:
+    return xml.replace("</Properties>", (
+        '<HLinks><vt:vector size="6" baseType="variant">'
+        "<vt:variant><vt:i4>1</vt:i4></vt:variant><vt:variant><vt:i4>0</vt:i4></vt:variant>"
+        "<vt:variant><vt:i4>0</vt:i4></vt:variant><vt:variant><vt:i4>5</vt:i4></vt:variant>"
+        f"<vt:variant><vt:lpwstr>{html.escape(HLINKS_YOLU)}</vt:lpwstr></vt:variant>"
+        "<vt:variant><vt:lpwstr></vt:lpwstr></vt:variant></vt:vector></HLinks></Properties>"))
+
+
+def _qa_docx(izli: bool = False) -> bytes:
+    """F1 + F2 + öteki dış ilişki türleri: HLinks yerel yolu, SharePoint şablonu, bağlı görsel, OLE, çerçeve, alt belge."""
+    dis = "".join(f'<Relationship Id="{i}" Type="{_REL}/{t}" Target="{html.escape(h)}" TargetMode="External"/>'
+                  for i, (t, h) in DIS_ILISKILER.items())
+    return _paketi_degistir(
+        ornek_docx(izli=izli),
+        docProps__app_xml=_hlinks,
+        word___rels__settings_xml_rels=lambda x: x.replace(SABLON_YOLU, SP_SABLON),
+        word___rels__document_xml_rels=lambda x: x.replace("</Relationships>", dis + "</Relationships>"),
+    )
+
+
+def _hepsi(veri: bytes) -> str:
+    return "\n".join(v.decode("utf-8", "replace") for v in _parcalar(veri).values())
+
+
+def test_f1_hlinks_yerel_yolu_raporlanir_ve_kopyada_kalmaz():
+    veri = _qa_docx()
+    alanlar = {o["alan"]: o["deger"] for o in temizlik.rapor(veri, "a.docx")["ozellikler"]}
+    assert alanlar["Köprü adres listesi"] == HLINKS_YOLU
+    assert "Köprü adres listesi" in temizlik.maskeli_rapor(temizlik.rapor(veri, "a.docx"))["belge_ozellikleri"]
+    cikti, _ = temizlik.temizle(veri, "a.docx")
+    app = _parcalar(cikti)["docProps/app.xml"].decode("utf-8")
+    assert "HLinks" not in app and "deneme.hlinks" not in _hepsi(cikti)
+    ET.fromstring(app)
+
+
+def test_f2_sharepoint_sablonu_raporlanir_ve_degistirilir():
+    veri = _qa_docx()
+    r = temizlik.rapor(veri, "a.docx")
+    yollar = {y["deger"]: y["tur"] for y in r["yollar"]}
+    assert yollar[SP_SABLON] == "Şablon yolu"
+    cikti, _ = temizlik.temizle(veri, "a.docx")
+    ayarlar = _parcalar(cikti)["word/_rels/settings.xml.rels"].decode("utf-8")
+    assert "sharepoint" not in ayarlar and 'Target="maskeli.invalid"' in ayarlar
+    assert temizlik.rapor(cikti, "a-temiz.docx")["bulgu_var"] is False
+
+
+def test_f2_kopru_olmayan_her_dis_iliski_semasina_bakilmadan_degisir_kopru_kalir():
+    veri = _qa_docx()
+    r = temizlik.rapor(veri, "a.docx")
+    raporlanan = {y["deger"] for y in r["yollar"]}
+    assert {h for _, h in DIS_ILISKILER.values()} <= raporlanan
+    cikti, _ = temizlik.temizle(veri, "a.docx")
+    iliskiler = _parcalar(cikti)["word/_rels/document.xml.rels"].decode("utf-8")
+    for kimlik in DIS_ILISKILER:
+        etiket = re.search(rf'<Relationship Id="{kimlik}"[^>]*>', iliskiler).group(0)
+        assert 'Target="maskeli.invalid"' in etiket, etiket  # ilişki durur (gövde kimliğe başvurur), adresi gider
+    for deger in QA_DEGERLER:
+        assert deger not in _hepsi(cikti), deger
+    # Gövdedeki köprülerin web ve e-posta adresi görünen içeriktir: kalır.
+    assert "https://www.mevzuat.gov.tr/" in iliskiler and "mailto:iletisim@ornek.invalid" in iliskiler
+    m = temizlik.maskeli_rapor(r)
+    assert m["sablon_ve_dis_yollar"]["Dış kaynak yolu"] == len(DIS_ILISKILER)
+    assert not any(deger in json.dumps(m, ensure_ascii=False) for deger in QA_DEGERLER + [SP_SABLON])
+
+
+def _tek_tirnakli(veri: bytes) -> bytes:
+    """Word dışı üretici: tek tırnaklı öznitelikler, dc:publisher, dc:contributor, adı bilinmeyen dc:rights."""
+    def govde(x):
+        x = re.sub(r'(w:rsid\w*)="([^"]*)"', r"\1='\2'", x)
+        return x.replace(f'w:author="{DEGISTIREN}"', f"w:author = '{DEGISTIREN}'")
+    return _paketi_degistir(
+        veri,
+        word__document_xml=govde,
+        word__comments_xml=lambda x: x.replace(f'w:author="{YORUMCU}"', f"w:author='{YORUMCU}'"),
+        docProps__core_xml=lambda x: x.replace("</cp:coreProperties>",
+                                               "<dc:publisher>Yayımcı Denemekişi</dc:publisher>"
+                                               "<dc:contributor>Katkı Denemekişi</dc:contributor>"
+                                               "<dc:rights>Telif Denemekişi</dc:rights>"
+                                               "<dc:language>tr-TR</dc:language></cp:coreProperties>"),
+    )
+
+
+def test_f3_tek_tirnakli_oznitelikler_ve_core_yayimci_katki():
+    ozgun = ornek_docx()
+    veri = _tek_tirnakli(ozgun)
+    assert "w:rsidR='" in _parcalar(veri)["word/document.xml"].decode("utf-8")
+    r, r_ozgun = temizlik.rapor(veri, "a.docx"), temizlik.rapor(ozgun, "a.docx")
+    assert r["rsid"]["sayi"] == r_ozgun["rsid"]["sayi"] >= 4
+    assert r["izli"] == {"sayi": 2, "yazarlar": [DEGISTIREN]} and r["yorumlar"]["yazarlar"] == [YORUMCU]
+    alanlar = {o["alan"]: o["deger"] for o in r["ozellikler"]}
+    assert alanlar["Yayımcı"] == "Yayımcı Denemekişi" and alanlar["Katkıda bulunan"] == "Katkı Denemekişi"
+    assert alanlar["Öteki belge özelliği: dc:rights"] == "Telif Denemekişi"
+    assert not any("language" in a for a in alanlar)
+
+    cikti, _ = temizlik.temizle(veri, "a.docx", izli_birak=True)
+    tum = _hepsi(cikti)
+    for deger in ["Denemekişi", DEGISTIREN, YORUMCU]:
+        assert deger not in tum, deger
+    assert "rsid" not in tum and "w:author='" not in tum
+    assert "<dc:language>tr-TR</dc:language>" in _parcalar(cikti)["docProps/core.xml"].decode("utf-8")
+    assert _gorunur(cikti) == _gorunur(ozgun)
+
+
+def test_tirnak_esitleme_degeri_korur_cdata_ve_yorumlara_dokunmaz():
+    xml = ("<?xml version='1.0'?><!-- a='b' --><k x='a\"b' y = \"c'd\" z=\"e\"><![CDATA[<t q='1'>]]></k>")
+    yeni = temizlik._tirnak_esitle(xml)
+    assert yeni == ("<?xml version='1.0'?><!-- a='b' --><k x=\"a&quot;b\" y=\"c'd\" z=\"e\"><![CDATA[<t q='1'>]]></k>")
+    eski, sonra = ET.fromstring(xml.encode()), ET.fromstring(yeni.encode())
+    assert eski.attrib == sonra.attrib and eski.text == sonra.text
+    word = _parcalar(ornek_docx())["word/document.xml"].decode("utf-8")
+    assert temizlik._tirnak_esitle(word) == word  # Word'ün yazdığı belge aynen kalır
+
+
+def test_bagimsiz_tarama_kalan_her_izi_yakalar(monkeypatch):
+    """Kalıplardan biri bir değeri kaçırsa da ElementTree taraması kopyayı durdurur (QA r1: 'post clean check')."""
+    veri = _tek_tirnakli(_qa_docx())
+    monkeypatch.setattr(temizlik.docx, "_HLINKS", re.compile(r"(?!x)x"))
+    with pytest.raises(TemizlikHatasi, match="hlinks"):
+        temizlik.temizle(veri, "a.docx", izli_birak=True)
+    monkeypatch.undo()
+    for parca, beklenen in [
+        ('<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+         f'<Relationship Id="r1" Type="{_REL}/attachedTemplate" Target="{SP_SABLON}" TargetMode="External"/>'
+         "</Relationships>", "dis_iliski"),
+        ('<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><HLinks/>'
+         "</Properties>", "hlinks"),
+        ('<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" '
+         'xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:publisher>X</dc:publisher></cp:coreProperties>', "core:publisher"),
+        (f'<w:document xmlns:w="{W[1:-1]}"><w:p w:rsidR=\'00AA\'/></w:document>', "rsid"),
+        (f'<w:document xmlns:w="{W[1:-1]}"><w:ins w:author=\'Gerçek Ad\'/></w:document>', "yazar"),
+    ]:
+        ad = {"dis_iliski": "word/_rels/settings.xml.rels", "hlinks": "docProps/app.xml",
+              "core:publisher": "docProps/core.xml"}.get(beklenen, "word/document.xml")
+        assert any(k.startswith(beklenen) for k in temizlik._bagimsiz_tarama({ad: parca.encode("utf-8")})), beklenen
+    # Temiz kopyada tarama boş döner.
+    cikti, _ = temizlik.temizle(veri, "a.docx", izli_birak=True)
+    assert temizlik._bagimsiz_tarama(_parcalar(cikti)) == []
+
+
+def test_g1_maskeli_kopya_da_hlinks_ve_kopru_olmayan_dis_iliskiyi_temizler(tmp_path):
+    """Bilinçli davranış değişikliği (T114 r2): maskeli kopya ortak `_Ustveri` kodundan geçer, HLinks listesi ve
+    köprü olmayan dış ilişkiler (https şablon dahil) maskelenen bir değer taşımasa da gider; gövde köprüsü kalır."""
+    from arthur_mask import docx as docx_modulu
+
+    kaynak = tmp_path / "g1.docx"
+    kaynak.write_bytes(_qa_docx(izli=False))
+    hedef = tmp_path / "g1.maskeli.docx"
+    docx_modulu.maskelenmis_yaz(docx_modulu.oku(kaynak), [], hedef)
+    veri = hedef.read_bytes()
+    parcalar = _parcalar(veri)
+    tum = _hepsi(veri)
+    assert "HLinks" not in parcalar["docProps/app.xml"].decode("utf-8")
+    for deger in QA_DEGERLER + ["sharepoint"]:
+        assert deger not in tum, deger
+    iliskiler = parcalar["word/_rels/document.xml.rels"].decode("utf-8")
+    assert "https://www.mevzuat.gov.tr/" in iliskiler  # maskeli değer taşımayan web köprüsü önceki gibi kalır
+    for kimlik in DIS_ILISKILER:
+        assert 'Target="maskeli.invalid"' in re.search(rf'<Relationship Id="{kimlik}"[^>]*>', iliskiler).group(0)
+    for ad, icerik in parcalar.items():
+        if ad.endswith((".xml", ".rels")):
+            ET.fromstring(icerik)

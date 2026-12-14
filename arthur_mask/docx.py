@@ -11,8 +11,8 @@ değişikliklerdeki silinmiş metin (`w:delText`) de maskelenir.
 
 Maskeli kopyada üstveri de temizlenir: belge özellikleri (yazar, son değiştiren, şirket, başlık,
 özel özellikler), yorum ve izli değişiklik yazarları ("Yazar 1", "Yazar 2"), kişi listesi
-(`people.xml`), belge değişkenleri, görsellerin alternatif metni, küçük resim ve dış bağlantılar
-(yerel yol, şablon, e-posta). Gövdede maskelenen gerçek değerler gövde dışında geçtiği yerlerde de
+(`people.xml`), belge değişkenleri, görsellerin alternatif metni, küçük resim, köprü adres listesi (`HLinks`) ve dış
+bağlantılar (yerel yol, e-posta; şablon, bağlı görsel, OLE gibi köprü olmayan her dış ilişki, şemasına bakılmadan). Gövdede maskelenen gerçek değerler gövde dışında geçtiği yerlerde de
 (alan kodu, içerik denetimine bağlı veri, grafik, yapı taşı) etiketine çevrilir.
 """
 
@@ -40,8 +40,10 @@ _BELIRTEC = re.compile(
     r"|(?P<satir><w:br\b[^>]*/>|<w:cr/>)"
 )
 _CORE_TEMIZLE = re.compile(r"(<(dc:creator|cp:lastModifiedBy|cp:keywords|dc:description|dc:subject|dc:title|"
-                           r"cp:category|cp:contentStatus|dc:identifier)(?:\s[^>]*)?>)[^<]*(</\2>)")
+                           r"cp:category|cp:contentStatus|dc:identifier|dc:publisher|dc:contributor)(?:\s[^>]*)?>)[^<]*(</\2>)")
 _APP_TEMIZLE = re.compile(r"(<(Company|Manager|HyperlinkBase|Template)>)[^<]*(</\2>)")
+# Belgedeki köprülerin adres listesi (yerel yollar dahil); Word kaydederken yeniden yazar, kopyada tümüyle silinir.
+_HLINKS = re.compile(r"<(?:\w+:)?HLinks\b(?:[^>]*/>|.*?</(?:\w+:)?HLinks>)", re.S)
 _APP_BASLIKLAR = re.compile(r"<TitlesOfParts>.*?</TitlesOfParts>", re.S)
 _VT_METIN = re.compile(r"(<vt:lpw?str>)[^<]*(</vt:lpw?str>)")
 _OZEL_OZELLIK = re.compile(r"<(?:\w+:)?property\b.*?</(?:\w+:)?property>", re.S)
@@ -56,6 +58,7 @@ _OZNITELIK_METNI = re.compile(r'(\s(?:w:instr|w:tooltip)=")([^"]*)(")')
 _METIN_DUGUMU = re.compile(r">([^<]+)<")
 _ILISKI = re.compile(r"<Relationship\b[^>]*>")
 _HEDEF = re.compile(r'(\sTarget=")([^"]*)(")')
+_TUR = re.compile(r'\sType="([^"]*)"')
 _KUCUK_RESIM = re.compile(r"^docProps/thumbnail\.\w+$")
 XML_GECERSIZ = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f￾￿]")
 _W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
@@ -236,19 +239,23 @@ class _Ustveri:
         if not hedef:
             return etiket
         url = html.unescape(hedef.group(2))
-        if url.lower().startswith("mailto:"):
+        # Görünen içerik yalnız gövdedeki köprülerdir (hyperlink). Şablon, bağlı görsel, OLE bağlantısı, çerçeve,
+        # alt belge gibi öteki dış ilişkiler görünmez ve adresleri (SharePoint sitesi, kullanıcı klasörü) karşı
+        # tarafa gitmemeli: şemasına bakılmadan değiştirilir.
+        kopru = (_TUR.search(etiket) or [None, ""])[1].endswith("/hyperlink")
+        if kopru and url.lower().startswith("mailto:"):
             if self.mailto_koru:
                 return etiket
             yeni = "mailto:maskeli@example.invalid"
         elif 'TargetMode="External"' not in etiket:
             return etiket
-        elif re.match(r"https?://", url, re.I):
+        elif kopru and re.match(r"https?://", url, re.I):
             # Web bağlantısı içerik olabilir (mevzuat, karar); yalnız maskelenen bir değeri taşıyorsa değişir.
             if not self._url_maskeli(url):
                 return etiket
             yeni = "https://maskeli.invalid/"
         else:
-            yeni = "maskeli.invalid"  # yerel yol, ağ paylaşımı, şablon: kullanıcı ve klasör adı taşır
+            yeni = "maskeli.invalid"  # yerel yol, ağ paylaşımı, şablon, bağlı kaynak: kullanıcı ve klasör adı taşır
         return etiket[:hedef.start(2)] + html.escape(yeni) + etiket[hedef.end(2):]
 
     def parca(self, ad: str, veri: bytes) -> bytes:
@@ -262,6 +269,7 @@ class _Ustveri:
             xml = _CORE_TEMIZLE.sub(r"\1\3", xml)
         elif ad == "docProps/app.xml":
             xml = _APP_TEMIZLE.sub(r"\1\3", xml)
+            xml = _HLINKS.sub("", xml)
             xml = _APP_BASLIKLAR.sub(lambda m: _VT_METIN.sub(r"\1\2", m.group(0)), xml)
         elif ad == "docProps/custom.xml":
             xml = _OZEL_OZELLIK.sub("", xml)
