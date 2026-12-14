@@ -12,7 +12,8 @@ değişikliklerdeki silinmiş metin (`w:delText`) de maskelenir.
 Maskeli kopyada üstveri de temizlenir: belge özellikleri (yazar, son değiştiren, şirket, başlık,
 özel özellikler), yorum ve izli değişiklik yazarları ("Yazar 1", "Yazar 2"), kişi listesi
 (`people.xml`), belge değişkenleri, görsellerin alternatif metni, küçük resim, köprü adres listesi (`HLinks`) ve dış
-bağlantılar (yerel yol, e-posta; şablon, bağlı görsel, OLE gibi köprü olmayan her dış ilişki, şemasına bakılmadan). Gövdede maskelenen gerçek değerler gövde dışında geçtiği yerlerde de
+bağlantılar (yerel yol, e-posta; şablon, bağlı görsel, OLE, video gibi köprü olmayan her dış ilişki, şemasına bakılmadan;
+videonun gömme kodu da). Gövdede maskelenen gerçek değerler gövde dışında geçtiği yerlerde de
 (alan kodu, içerik denetimine bağlı veri, grafik, yapı taşı) etiketine çevrilir.
 """
 
@@ -41,11 +42,12 @@ _BELIRTEC = re.compile(
 )
 _CORE_TEMIZLE = re.compile(r"(<(dc:creator|cp:lastModifiedBy|cp:keywords|dc:description|dc:subject|dc:title|"
                            r"cp:category|cp:contentStatus|dc:identifier|dc:publisher|dc:contributor)(?:\s[^>]*)?>)[^<]*(</\2>)")
-_APP_TEMIZLE = re.compile(r"(<(Company|Manager|HyperlinkBase|Template)>)[^<]*(</\2>)")
+# Önek (ör. `ep:Company`) ve öznitelik de tanınır: Word dışı üreticiler başka önekle yazabilir.
+_APP_TEMIZLE = re.compile(r"(<((?:\w+:)?(?:Company|Manager|HyperlinkBase|Template))(?:\s[^>]*)?>)[^<]*(</\2>)")
 # Belgedeki köprülerin adres listesi (yerel yollar dahil); Word kaydederken yeniden yazar, kopyada tümüyle silinir.
 _HLINKS = re.compile(r"<(?:\w+:)?HLinks\b(?:[^>]*/>|.*?</(?:\w+:)?HLinks>)", re.S)
-_APP_BASLIKLAR = re.compile(r"<TitlesOfParts>.*?</TitlesOfParts>", re.S)
-_VT_METIN = re.compile(r"(<vt:lpw?str>)[^<]*(</vt:lpw?str>)")
+_APP_BASLIKLAR = re.compile(r"<(?:\w+:)?TitlesOfParts\b[^>]*>.*?</(?:\w+:)?TitlesOfParts>", re.S)
+_VT_METIN = re.compile(r"(<(?:\w+:)?lpw?str>)[^<]*(</(?:\w+:)?lpw?str>)")
 _OZEL_OZELLIK = re.compile(r"<(?:\w+:)?property\b.*?</(?:\w+:)?property>", re.S)
 _BELGE_DEGISKENLERI = re.compile(r"<w:docVars\b(?:[^>]*/>|.*?</w:docVars>)", re.S)
 _YAZAR = re.compile(r'(\s(?:w|w15):author=")([^"]*)(")')
@@ -53,6 +55,9 @@ _BAS_HARFLER = re.compile(r'(\sw:initials=")[^"]*(")')
 _KISI_KIMLIGI = re.compile(r'(\sw15:(?:userId|providerId)=")[^"]*(")')
 _ALT_METNI_OLAN = re.compile(r"<(?:\w+:)?(?:docPr|cNvPr|shape|imagedata)\b[^>]*>")
 _ALT_METIN = re.compile(r'(\s(?:descr|title|alt|o:title)=")[^"]*(")')
+# Çevrim içi video: Word adresi `video` ilişkisine ve ayrıca `wp15:webVideoPr embeddedHtml` içindeki <iframe>e yazar.
+_WEB_VIDEO = re.compile(r"<(?:\w+:)?webVideoPr\b[^>]*>")
+_GOMULU_HTML = re.compile(r'\sembeddedHtml="([^"]*)"')
 _ALAN_KODU = re.compile(r"(<w:instrText\b[^>]*>)([^<]*)(</w:instrText>)")
 _OZNITELIK_METNI = re.compile(r'(\s(?:w:instr|w:tooltip)=")([^"]*)(")')
 _METIN_DUGUMU = re.compile(r">([^<]+)<")
@@ -215,11 +220,14 @@ class _Ustveri:
         return m.group(1) + takma + m.group(3)
 
     def kisiler(self, xml: str) -> str:
-        """Yazarlar takma adla, baş harfler ve hesap kimlikleri boş; görsellerin alt metni silinir."""
+        """Yazarlar takma adla, baş harfler ve hesap kimlikleri boş; görsellerin alt metni ve çevrim içi videonun gömme
+        HTML'i (`embeddedHtml`, video adresini taşır) silinir."""
         xml = _YAZAR.sub(self._yazar, xml)
         xml = _BAS_HARFLER.sub(r"\1\2", xml)
         xml = _KISI_KIMLIGI.sub(r"\1\2", xml)
-        return _ALT_METNI_OLAN.sub(lambda m: _ALT_METIN.sub(r"\1\2", m.group(0)), xml)
+        xml = _ALT_METNI_OLAN.sub(lambda m: _ALT_METIN.sub(r"\1\2", m.group(0)), xml)
+        # Video ilişkisinin adresi değiştirilir (`_iliski`); aynı adresi taşıyan gömme HTML'i de kalkar.
+        return _WEB_VIDEO.sub(lambda m: _GOMULU_HTML.sub("", m.group(0)), xml)
 
     def govde(self, xml: str) -> str:
         """Gövde parçası (metni zaten maskeli): alan kodları ve ipuçları da etiketlenir."""

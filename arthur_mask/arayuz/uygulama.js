@@ -1272,7 +1272,7 @@ function temizRaporunuCiz() {
       : yok()),
     grup(cev("Özel XML verisi"), r.ozel_xml.sayi ? el("p", { sinif: "ust-bosluksuz" }, cev("{0} parça", r.ozel_xml.sayi)) : yok()),
     grup(cev("Şablon ve dış yollar"), r.yollar.length ? liste(r.yollar.map((y) => `${cevS(y.tur)}: ${y.deger}`)) : yok()),
-    grup(cev("Diğer"), r.diger.length ? liste(r.diger.map((d) => `${cevS(d.alan)}: ${d.sayi}`)) : yok()),
+    grup(cev("Diğer"), r.diger.length ? liste(r.diger.map((d) => `${cevS(d.alan)}: ${d.sayi}${d.deger ? ` (${d.deger})` : ""}`)) : yok()),
   ];
   const uyarilar = r.uyarilar.map((u) => el("p", { sinif: "uyari" }, `⚠ ${cevS(u)}`));
   const dugme = el("button", { type: "button", id: "temizle-indir" }, cev("Temiz kopyayı indir"));

@@ -6,19 +6,23 @@ birlikte giden ve Word'de görünmeyen bilgidir:
 
 * belge özellikleri (yazar, son kaydeden, şirket, yönetici, başlık, konu, anahtar sözcükler, yayımcı, katkıda
   bulunan, şablon, köprü tabanı, köprü adres listesi (`HLinks`), özel özellikler, oluşturma / değiştirme / yazdırma
-  tarihi, düzeltme sayısı, toplam düzenleme süresi),
+  tarihi, düzeltme sayısı, toplam düzenleme süresi; CDATA, XML yorumu ya da başka önekle yazılmış olsalar da),
 * yorumlar (metin, yazar, kişi listesi) ve yorumların gövdedeki imleri,
-* izli değişikliklerin yazarı ve tarihi (değişiklikler kabul ya da reddedilmez; varsa avukatın açık onayı aranır),
+* izli değişikliklerin yazarı ve tarihi (değişiklikler kabul ya da reddedilmez; varsa avukatın açık onayı aranır;
+  hücre ekleme, silme, birleştirme ve özel XML imi değişiklikleri dahil),
 * düzeltme kimlikleri (`w:rsid*` öznitelikleri, `w:rsids` listesi, biçemlerdeki `w:rsid`), gizli metin (`w:vanish` ile doğrudan gizlenmiş run'ların metni),
 * özel XML verisi (`customXml/`: belge yönetim sistemi ve SharePoint alanları) ve içerik denetimi veri bağları,
 * yerel yollar, ağ paylaşımları; şablon, bağlı görsel, OLE bağlantısı, çerçeve, alt belge gibi köprü olmayan
   her dış ilişki (adresin şeması ne olursa olsun, SharePoint `https` dahil); belge değişkenleri; görsellerin alternatif metni ve dosya adı;
-  küçük resim; yazıcı ayarları; düzenleme izinlerindeki kullanıcı adları; baş harfler ve hesap kimlikleri.
+  küçük resim; yazıcı ayarları; düzenleme izinlerindeki kullanıcı adları; baş harfler ve hesap kimlikleri,
+* çevrim içi videonun gömme kodu (`embeddedHtml`, video adresini taşır) ve değiştirilen bir dış adresi yineleyen
+  öteki öznitelikler; Office eklentilerinin belgeye kaydettiği ayarlar (`word/webextensions/`).
 
 Maskeli kopyanın temizliğiyle aynı kalıplar kullanılır (`docx._Ustveri`); burada yalnız ona eklenenler tanımlıdır.
 Word dışı programların tek tırnaklı öznitelikleri önce çift tırnağa çevrilir (değer aynı kalır), böylece aynı kalıplar
 onları da görür. Yazılan kopya yazılmadan önce yeniden raporlanır, ayrıca ElementTree ile bağımsız olarak taranır
-(düzeltme kimliği, yazar adı, dış ilişki, köprü listesi, belge özelliği), görünen metni özgünle karşılaştırılır ve her
+(düzeltme kimliği, yazar adı, izli değişiklik tarihi, dış ilişki ve onu yineleyen öznitelik, köprü listesi, core.xml ve
+app.xml'in her alanı, video gömme kodu, eklenti ayarı), görünen metni özgünle karşılaştırılır ve her
 XML parçası ile her iç ilişki hedefi denetlenir; biri tutmazsa kopya yazılmaz.
 """
 
@@ -31,7 +35,8 @@ import re
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, Iterable, List, Optional, Tuple
+from urllib.parse import unquote
 
 from . import docx
 from .dil import cevN
@@ -44,8 +49,13 @@ _OZEL_XML_OGESI = re.compile(r"^customXml/item\d+\.xml$")
 _ETIKET = re.compile(r"<[^>]+>")
 _YORUM = re.compile(r"<w:comment\b[^>]*>")
 _YORUM_IMI = re.compile(r"<w:comment(?:RangeStart|RangeEnd|Reference)\b[^>]*/>")
-_IZLI = re.compile(r"<w:(?:ins|del|moveFrom|moveTo|rPrChange|pPrChange|tblPrChange|trPrChange|tcPrChange|"
-                   r"sectPrChange|tblGridChange|numberingChange)\b[^>]*>")
+# WordprocessingML izli değişiklik öğeleri (ECMA-376 Kısım 1 §17.13.5): metin, taşıma, biçim, tablo, hücre ve özel XML
+# imi değişiklikleri. Taşıma aralığı imleri (`moveFromRangeStart`, `moveToRangeStart`) bir taşımanın sınırıdır, taşınan
+# içerik `moveFrom` / `moveTo` olarak zaten sayılır: yalnız yazarları alınır.
+_IZLI = re.compile(r"<w:(?:ins|del|moveFrom|moveTo|rPrChange|pPrChange|tblPrChange|tblPrExChange|trPrChange|tcPrChange|"
+                   r"sectPrChange|tblGridChange|numberingChange|cellIns|cellDel|cellMerge|"
+                   r"customXml(?:Ins|Del|MoveFrom|MoveTo)RangeStart)\b[^>]*>")
+_IZLI_ARALIK = re.compile(r"<w:move(?:From|To)RangeStart\b[^>]*>")
 _RSID = re.compile(r'\sw:rsid\w*="[^"]*"')
 _RSID_LISTESI = re.compile(r"<w:rsids\b(?:[^>]*/>|.*?</w:rsids>)", re.S)
 _RSID_OGESI = re.compile(r"<w:rsid\b[^>]*/>")  # biçemlerdeki (styles.xml) düzeltme kimliği
@@ -54,7 +64,21 @@ _VERI_BAGI = re.compile(r"<w:dataBinding\b[^>]*/>")
 _CORE_EK = re.compile(r"<(cp:lastPrinted|cp:revision|dcterms:created|dcterms:modified)\b[^>]*>([^<]*)</\1>")
 _CORE_DIGER = re.compile(r"(<((?:dc|cp|dcterms):\w+)\b[^>]*>)([^<]*)(</\2>)")  # adı bilinmeyen öteki özellikler
 _CORE_KALABILIR = {"dc:language"}  # belge dili kimseyi tanıtmaz
-_TOPLAM_SURE = re.compile(r"(<TotalTime>)([^<]*)(</TotalTime>)")
+_TOPLAM_SURE = re.compile(r"(<((?:\w+:)?TotalTime)>)([^<]*)(</\2>)")
+# Belge özelliği parçalarında (docProps) CDATA ve XML yorumu: Word yazmaz; değer kalıpların göreceği düz metne çevrilir.
+_CDATA = re.compile(r"<!\[CDATA\[(.*?)\]\]>", re.S)
+_XML_YORUMU = re.compile(r"<!--.*?-->", re.S)
+# app.xml içinde değeri kalabilecek alanlar (sayılar, uygulama adı, ayarlar); öteki her alanda değer kalırsa kopya yazılmaz.
+_APP_KALABILIR = {"Application", "AppVersion", "DocSecurity", "Pages", "Words", "Characters", "CharactersWithSpaces",
+                  "Lines", "Paragraphs", "Slides", "Notes", "HiddenSlides", "MMClips", "PresentationFormat", "ScaleCrop",
+                  "LinksUpToDate", "SharedDoc", "HyperlinksChanged", "HeadingPairs"}
+# Office eklentisi (Word web eklentisi) ayarları: eklentinin belgeye kaydettiği değerler (kullanıcı, dosya kimliği olabilir).
+_EKLENTI_PARCASI = re.compile(r"^word/webextensions/webextension\d*\.xml$")
+_EKLENTI_AYARI = re.compile(r"<(?:\w+:)?property\b(?:[^>]*/>|[^>]*>.*?</(?:\w+:)?property>)", re.S)
+_EKLENTI_KIMLIGI = re.compile(r'<(?:\w+:)?reference\b[^>]*\sid="([^"]*)"')
+_EKLENTI_KIMLIGI_YEDEK = re.compile(r'<(?:\w+:)?webextension\b[^>]*\sid="([^"]*)"')
+_VIDEO_KAYNAGI = re.compile(r"""\ssrc\s*=\s*["']([^"']+)""", re.I)
+_OZNITELIK_DEGERI = re.compile(r'(\s([^\s=/>]+)=")([^"]*)(")')
 _OVERRIDE = re.compile(r'<Override\b[^>]*\sPartName="([^"]*)"[^>]*/>')
 _OZELLIK_ADI = re.compile(r'\sname="([^"]*)"')
 _YEREL_YOL = re.compile(r'[A-Za-z]:\\|\\\\[^\\\s"]|file:/|/Users/|/home/', re.I)
@@ -73,6 +97,7 @@ _ISARETLEME = re.compile(r"<!\[CDATA\[.*?\]\]>|<!--.*?-->|<[?!][^>]*>"
 _OZNITELIK = re.compile(r"""(\s+)([^\s=/>]+)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
 _W_NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 _W15_NS = "{http://schemas.microsoft.com/office/word/2012/wordml}"
+_W16DU_NS = "{http://schemas.microsoft.com/office/word/2023/wordml/word16du}"
 _ILISKI_NS = "{http://schemas.openxmlformats.org/package/2006/relationships}"
 
 # Arayüzde ve raporda görünen alan adları (sunucu Türkçe üretir, arayüz seçili dile çevirir).
@@ -88,6 +113,11 @@ _ALAN_ADLARI = {
     "dc:publisher": cevN("Yayımcı"), "dc:contributor": cevN("Katkıda bulunan"),
     "HLinks": cevN("Köprü adres listesi"),
 }
+
+
+def _yerel_ad(ad: str) -> str:
+    """`ep:Company` → `Company` (önek ne olursa olsun alan adı)."""
+    return ad.rsplit(":", 1)[-1]
 
 
 class TemizlikHatasi(Exception):
@@ -119,6 +149,12 @@ def _tirnak_esitle(xml: str) -> str:
     return _ISARETLEME.sub(etiket, xml)
 
 
+def _ozellik_xml_duzle(xml: str) -> str:
+    """Belge özelliği parçasında XML yorumu silinir, CDATA kaçışlı düz metne çevrilir (değer aynı kalır). Word ikisini de
+    yazmaz; değişmeyen belge aynı kalır."""
+    return _CDATA.sub(lambda m: html.escape(m.group(1), quote=False), _XML_YORUMU.sub("", xml))
+
+
 def _esitle(girdiler: List[Tuple[zipfile.ZipInfo, bytes]]) -> List[Tuple[zipfile.ZipInfo, bytes]]:
     sonuc = []
     for bilgi, veri in girdiler:
@@ -129,6 +165,8 @@ def _esitle(girdiler: List[Tuple[zipfile.ZipInfo, bytes]]) -> List[Tuple[zipfile
                 pass  # _metin anlaşılır hatayla durdurur
             else:
                 yeni = _tirnak_esitle(xml)
+                if bilgi.filename.startswith("docProps/"):
+                    yeni = _ozellik_xml_duzle(yeni)
                 if yeni != xml:
                     veri = yeni.encode("utf-8")
         sonuc.append((bilgi, veri))
@@ -208,10 +246,10 @@ def _rapor(girdiler: List[Tuple[zipfile.ZipInfo, bytes]], ad: str) -> Dict:
     app = metinler.get("docProps/app.xml", bos)
     for m in docx._APP_TEMIZLE.finditer(app):
         if _ozellik_degeri(app, m):
-            ozellikler.append({"alan": _ALAN_ADLARI[m.group(2)], "deger": _ozellik_degeri(app, m)})
+            ozellikler.append({"alan": _ALAN_ADLARI[_yerel_ad(m.group(2))], "deger": _ozellik_degeri(app, m)})
     for m in _TOPLAM_SURE.finditer(app):
-        if m.group(2).strip() not in ("", "0"):
-            ozellikler.append({"alan": _ALAN_ADLARI["TotalTime"], "deger": m.group(2).strip()})
+        if m.group(3).strip() not in ("", "0"):
+            ozellikler.append({"alan": _ALAN_ADLARI["TotalTime"], "deger": m.group(3).strip()})
     for m in docx._APP_BASLIKLAR.finditer(app):
         basliklar = [html.unescape(t.group(0)[t.end(1) - t.start(0):t.start(2) - t.start(0)]).strip()
                      for t in docx._VT_METIN.finditer(m.group(0))]
@@ -243,8 +281,9 @@ def _rapor(girdiler: List[Tuple[zipfile.ZipInfo, bytes]], ad: str) -> Dict:
     for p, xml in metinler.items():
         if not p.startswith("word/") or _YORUM_PARCASI.match(p):
             continue
-        for etiket in _IZLI.findall(xml):
-            izli_sayisi += 1
+        izler = _IZLI.findall(xml)
+        izli_sayisi += len(izler)
+        for etiket in izler + _IZLI_ARALIK.findall(xml):
             yazar = docx._YAZAR.search(etiket)
             if yazar and html.unescape(yazar.group(2)) not in izli_yazarlari:
                 izli_yazarlari.append(html.unescape(yazar.group(2)))
@@ -279,6 +318,16 @@ def _rapor(girdiler: List[Tuple[zipfile.ZipInfo, bytes]], ad: str) -> Dict:
             yollar.append({"tur": cevN("Şablon yolu") if tur.endswith("/attachedTemplate")
                            else cevN("Yerel dosya bağlantısı") if tur.endswith("/hyperlink")
                            else cevN("Dış kaynak yolu"), "deger": url})
+    for p, xml in metinler.items():
+        if not p.startswith("word/"):
+            continue
+        for etiket in docx._WEB_VIDEO.findall(xml):
+            for m in docx._GOMULU_HTML.finditer(etiket):
+                gomulu = html.unescape(m.group(1)).strip()
+                if gomulu:
+                    kaynak = _VIDEO_KAYNAGI.search(gomulu)
+                    yollar.append({"tur": cevN("Çevrim içi video adresi"),
+                                   "deger": kaynak.group(1) if kaynak else gomulu[:200]})
 
     diger: List[Dict] = []
     if any(docx._KUCUK_RESIM.match(p) for p in parcalar):
@@ -308,6 +357,20 @@ def _rapor(girdiler: List[Tuple[zipfile.ZipInfo, bytes]], ad: str) -> Dict:
         diger.append({"alan": cevN("Yazıcı ayarları (yazıcı adı)"), "sayi": yazici})
     if kimlik:
         diger.append({"alan": cevN("Baş harfler ve hesap kimlikleri"), "sayi": kimlik})
+    eklentiler: List[str] = []
+    eklenti_ayari = 0
+    for p, xml in sorted(metinler.items()):
+        if _EKLENTI_PARCASI.match(p):
+            sayi = len(_EKLENTI_AYARI.findall(xml))
+            if sayi:
+                eklenti_ayari += sayi
+                kim = _EKLENTI_KIMLIGI.search(xml) or _EKLENTI_KIMLIGI_YEDEK.search(xml)
+                kim = html.unescape(kim.group(1)) if kim else "?"
+                if kim not in eklentiler:
+                    eklentiler.append(kim)
+    if eklenti_ayari:
+        # Eklentinin kimliği yalnız avukatın ekranına (deger); Claude'a giden raporda yalnız alan adı ve sayı.
+        diger.append({"alan": cevN("Office eklentisi ayarları"), "sayi": eklenti_ayari, "deger": "; ".join(eklentiler)})
 
     ozel_xml = sum(1 for p in parcalar if _OZEL_XML_OGESI.match(p))
 
@@ -408,6 +471,22 @@ def _iliskileri_ayikla(rels: str, xml: str, kaldirilan: set) -> str:
     return docx._ILISKI.sub(ayikla, xml)
 
 
+def _adres_kalibi(adres: str) -> str:
+    """Karşılaştırma biçimi: kaçışsız, yüzde kodu çözülmüş, küçük harf. Kısa ya da yolsuz adres (ör. `a.png`) boş döner:
+    öznitelikte rastlantıyla geçebilir."""
+    duz = unquote(html.unescape(adres or "")).strip().lower()
+    return duz if len(duz) >= 10 and ("/" in duz or "\\" in duz) else ""
+
+
+def _adres_yinelemesi(a: re.Match, cikan: set) -> str:
+    """Değiştirilen bir dış adresi yineleyen öznitelik değeri `maskeli.invalid` olur. Alan kodu (`w:instr`) içeriktir,
+    kalır (yerel yol için uyarı verilir)."""
+    if a.group(2) == "w:instr":
+        return a.group(0)
+    deger = unquote(html.unescape(a.group(3))).lower()
+    return a.group(1) + TEMIZ_GECERSIZ + a.group(4) if any(c in deger for c in cikan) else a.group(0)
+
+
 def temizle(veri: bytes, ad: str, izli_birak: bool = False) -> Tuple[bytes, Dict]:
     """Temiz kopyanın baytları ve özgünün raporu. Kabul edilmemiş izli değişiklik varsa `izli_birak` olmadan
     yazılmaz: değişiklikler kendiliğinden kabul ya da reddedilmez."""
@@ -422,6 +501,8 @@ def temizle(veri: bytes, ad: str, izli_birak: bool = False) -> Tuple[bytes, Dict
                   or _YAZICI.match(p)}
     kaldirilan |= {p for p in adlar if p.endswith(".rels") and _iliski_sahibi(p) in kaldirilan}
     ustveri = docx._Ustveri(None, (), mailto_koru=True)
+    # Kopyada değiştirilen dış adresler; Word'ün bir öznitelikte yinelediği aynısı da (ör. video gömme kodu) değişir.
+    cikan = {_adres_kalibi(y["deger"]) for y in once["yollar"]} - {""}
 
     tampon = io.BytesIO()
     with zipfile.ZipFile(tampon, "w", zipfile.ZIP_DEFLATED) as zf:
@@ -447,6 +528,10 @@ def temizle(veri: bytes, ad: str, izli_birak: bool = False) -> Tuple[bytes, Dict
                 xml = docx._ALT_METNI_OLAN.sub(lambda m: _GORSEL_ADI.sub(
                     lambda a: a.group(1) + ("Resim" if _DOSYA_ADI_GIBI.search(a.group(2)) else a.group(2)) + a.group(3),
                     m.group(0)), xml)
+                if _EKLENTI_PARCASI.match(p):
+                    xml = _EKLENTI_AYARI.sub("", xml)
+                if cikan:
+                    xml = _ETIKET.sub(lambda m: _OZNITELIK_DEGERI.sub(lambda a: _adres_yinelemesi(a, cikan), m.group(0)), xml)
                 xml = _etiketlerde(_RSID, "", xml)
                 xml = _etiketlerde(_TARIH, "", xml)
                 xml = _RSID_OGESI.sub("", _RSID_LISTESI.sub("", xml))
@@ -458,7 +543,7 @@ def temizle(veri: bytes, ad: str, izli_birak: bool = False) -> Tuple[bytes, Dict
                     xml = _CORE_DIGER.sub(lambda m: m.group(0) if m.group(2) in _CORE_KALABILIR
                                           else m.group(1) + m.group(4), xml)
                 elif p == "docProps/app.xml":
-                    xml = _TOPLAM_SURE.sub(r"\g<1>0\3", xml)
+                    xml = _TOPLAM_SURE.sub(r"\g<1>0\4", xml)
                 icerik = xml.encode("utf-8")
             zf.writestr(bilgi, icerik)
     cikti = tampon.getvalue()
@@ -496,18 +581,63 @@ def _dogrula(girdiler, cikti: bytes, once: Dict, ad: str) -> None:
     for m in _OVERRIDE.finditer(_metin(yeni["[Content_Types].xml"], "[Content_Types].xml", ad)):
         if html.unescape(m.group(1)).lstrip("/") not in yeni:
             kalan.append("icerik_turu")
-    kalan += _bagimsiz_tarama(yeni)
+    kalan += _bagimsiz_tarama(yeni, _dis_adresler(ozgun))
     if kalan:
         # Ayrıntı (parça adları) yalnız geliştiriciye anlamlıdır; avukata kopyanın yazılmadığı söylenir.
         raise TemizlikHatasi(cevN("Temiz kopya doğrulanamadı, yazılmadı ({0}). Özgün dosyanız değişmedi.")
                              .format(", ".join(sorted(set(kalan)))))
 
 
-def _bagimsiz_tarama(parcalar: Dict[str, bytes]) -> List[str]:
-    """Kalıplardan bağımsız ikinci tarama (ElementTree, tırnak biçimi ve önekten etkilenmez): kopyada düzeltme
-    kimliği, takma ad olmayan yazar, köprü olmayan ya da yerel bir dış ilişki, köprü adres listesi ya da değeri
-    kalan belge özelliği varsa kopya yazılmaz."""
+def _kalacak_dis_iliski(iliski: ET.Element) -> bool:
+    hedef = iliski.get("Target") or ""
+    return (iliski.get("TargetMode") != "External" or hedef == TEMIZ_GECERSIZ
+            or ((iliski.get("Type") or "").endswith("/hyperlink") and bool(_ICERIK_ADRESI.match(hedef))))
+
+
+def _dis_adresler(parcalar: Dict[str, bytes]) -> set:
+    """Özgünde temizlenmesi gereken dış adresler (köprü olmayan ya da yerel dış ilişkiler, video gömme kodundaki
+    adres), ElementTree ile, kalıplardan bağımsız."""
+    adresler = set()
+    for p, v in parcalar.items():
+        if not _xml_parcasi(p):
+            continue
+        try:
+            kok = ET.fromstring(v)
+        except ET.ParseError:
+            continue
+        for e in kok.iter():
+            if p.endswith(".rels") and e.tag == _ILISKI_NS + "Relationship" and not _kalacak_dis_iliski(e):
+                adresler.add(_adres_kalibi(e.get("Target") or ""))
+            gomulu = e.get("embeddedHtml")
+            if gomulu:
+                kaynak = _VIDEO_KAYNAGI.search(gomulu)
+                adresler.add(_adres_kalibi(kaynak.group(1) if kaynak else ""))
+    return adresler - {""}
+
+
+def _app_degerleri(e: ET.Element) -> Iterable[str]:
+    """app.xml içinde değer taşıyan ve kalmaması gereken alanlar (önek ve CDATA ElementTree için fark etmez)."""
+    yerel = _yerel_ad(e.tag.rsplit("}", 1)[-1])
+    if yerel in _APP_KALABILIR:
+        return
+    if yerel == "HLinks":
+        yield "hlinks"
+        return
+    metin = (e.text or "").strip()
+    if metin and not (yerel == "TotalTime" and metin == "0"):
+        yield "app:" + yerel
+    for c in e:
+        yield from _app_degerleri(c)
+
+
+def _bagimsiz_tarama(parcalar: Dict[str, bytes], cikan: Iterable[str] = ()) -> List[str]:
+    """Kalıplardan bağımsız ikinci tarama (ElementTree, tırnak biçimi, önek, CDATA ve XML yorumundan etkilenmez):
+    kopyada düzeltme kimliği, takma ad olmayan yazar, izli değişiklik tarihi, köprü olmayan ya da yerel bir dış
+    ilişki, köprü adres listesi, değeri kalan belge özelliği (core.xml ve app.xml'in her alanı), çevrim içi video
+    gömme kodu, Office eklentisi ayarı ya da özgünde temizlenmesi gereken bir dış adresi yineleyen öznitelik (`cikan`)
+    varsa kopya yazılmaz."""
     kalan: List[str] = []
+    cikan = [c for c in cikan if c]
     for p, v in parcalar.items():
         if not _xml_parcasi(p):
             continue
@@ -515,16 +645,21 @@ def _bagimsiz_tarama(parcalar: Dict[str, bytes]) -> List[str]:
             kok = ET.fromstring(v)
         except ET.ParseError:
             continue  # _dogrula "xml:" olarak bildirir
+        if not p.endswith(".rels"):
+            for e in kok.iter():
+                if e.get("embeddedHtml"):
+                    kalan.append("video:" + p)
+                if cikan and any(c in unquote(d).lower() for oz, d in e.attrib.items() if oz != _W_NS + "instr"
+                                 for c in cikan):
+                    kalan.append("dis_adres:" + p)
+        if _EKLENTI_PARCASI.match(p) and any(_yerel_ad(e.tag.rsplit("}", 1)[-1]) == "property" for e in kok.iter()):
+            kalan.append("eklenti:" + p)
         if p.endswith(".rels"):
             for iliski in kok.iter(_ILISKI_NS + "Relationship"):
-                hedef = iliski.get("Target") or ""
-                if iliski.get("TargetMode") != "External" or hedef == TEMIZ_GECERSIZ:
-                    continue
-                if not ((iliski.get("Type") or "").endswith("/hyperlink") and _ICERIK_ADRESI.match(hedef)):
+                if not _kalacak_dis_iliski(iliski):
                     kalan.append("dis_iliski:" + p)
         elif p == "docProps/app.xml":
-            if any(e.tag.rsplit("}", 1)[-1] == "HLinks" for e in kok.iter()):
-                kalan.append("hlinks")
+            kalan += _app_degerleri(kok)
         elif p == "docProps/core.xml":
             for e in kok:
                 yerel = e.tag.rsplit("}", 1)[-1]
@@ -539,6 +674,8 @@ def _bagimsiz_tarama(parcalar: Dict[str, bytes]) -> List[str]:
                         kalan.append("rsid:" + p)
                     elif oz in (_W_NS + "author", _W15_NS + "author") and deger and not re.fullmatch(r"Yazar \d+", deger):
                         kalan.append("yazar:" + p)
+                    elif oz in (_W_NS + "date", _W16DU_NS + "dateUtc"):
+                        kalan.append("tarih:" + p)
     return kalan
 
 
