@@ -12,6 +12,7 @@ import threading
 from typing import Optional
 
 from mcp.server.mcpserver import MCPServer
+from mcp.types import ToolAnnotations
 
 from . import __version__
 from .anahtar import ana_anahtar, kurtarma_kodu, ozel_izinler
@@ -42,6 +43,15 @@ TALIMAT = (
     "arthur_mask_tutarlilik_denetimi kullan; bulgular kurallarla bulunur, önceliklendir ve belge metniyle teyit et."
 )
 
+# MCP araç işaretleri (annotations). İstemci salt okur işaretli araca kalıcı izin verebildiği için yazan araç salt
+# okur görünmemeli. Her yanıt, hata dahil, Claude'a gitmeden önce yerel "Claude'a gidenler" kaydına eklenir
+# (Islem.mcp_cikis, Depo.giden_kaydet); bu kayıt tutma yazımı salt okumayı bozmaz (aynı ilke masadaki
+# al_masaya_yaz'da). Listeleme, getirme, karşılaştırma ve tutarlılık denetimi salt okurdur; revize ve teslim yeni
+# cevap dosyası yazar. Hiçbiri silmez, ağa çıkmaz. Dört işaret açıkça verilir; tests/test_arac_isaretleri.py
+# beklenen tabloyla denetler.
+_OKUR = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
+_YAZAR = ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False)
+
 
 def sunucu_olustur(islem: Islem) -> MCPServer:
     mcp = MCPServer(name="arthur-mask", title="ArthurMask", version=__version__, instructions=TALIMAT)
@@ -64,6 +74,7 @@ def sunucu_olustur(islem: Islem) -> MCPServer:
         name="arthur_mask_belgeler",
         title="Maskeli belgeleri listele",
         description="Etkin dosyadaki maskelenmiş belgeleri listeler (kimlik, durum, etiket türleri). Gerçek değer içermez.",
+        annotations=_OKUR,
     )
     def arthur_mask_belgeler() -> dict:
         return _hata_sar(islem.mcp_belgeler)
@@ -75,6 +86,7 @@ def sunucu_olustur(islem: Islem) -> MCPServer:
             "Durumu 'hazir' olan maskeli belgenin metnini parça parça döndürür. "
             "Metindeki {{TÜR-NN}} etiketleri gerçek kişisel verinin yerini tutar ve aynen korunmalıdır."
         ),
+        annotations=_OKUR,
     )
     def arthur_mask_belge_getir(kimlik: str, parca: int = 1) -> dict:
         return _hata_sar(islem.mcp_belge_getir, kimlik, parca)
@@ -88,6 +100,7 @@ def sunucu_olustur(islem: Islem) -> MCPServer:
             "(tek paragraf ya da hücre), 'yeni': yerine gelecek metin, 'gerekce': değişikliğin tek cümlelik gerekçesi (Word'de yorum olur; izli kipte, ana metinde), 'hepsi': true ise her geçişte}]. "
             "Etiketleri ({{KİŞİ-01}}) koru. Yanıtta gerçek değer bulunmaz."
         ),
+        annotations=_YAZAR,
     )
     def arthur_mask_belgeyi_revize_et(kimlik: str, degisiklikler: list[dict], baslik: str = "revizyon", izli: bool = True) -> dict:
         return _hata_sar(islem.mcp_revize, kimlik, degisiklikler, baslik, izli)
@@ -99,6 +112,7 @@ def sunucu_olustur(islem: Islem) -> MCPServer:
             "Etiketli nihai taslağı avukatın cihazına teslim eder; ArthurMask etiketleri yerelde çözer ve "
             "Word (docx), UYAP (udf) ya da metin (txt) olarak kaydeder. Yanıtta gerçek değer bulunmaz."
         ),
+        annotations=_YAZAR,
     )
     def arthur_mask_teslim(metin: str, bicim: str = "docx", baslik: str = "cevap") -> dict:
         return _hata_sar(islem.mcp_teslim, metin, bicim, baslik)
@@ -112,6 +126,7 @@ def sunucu_olustur(islem: Islem) -> MCPServer:
             "Kimlik verilmezse dosyadaki son karşılaştırma kullanılır. İzli değişiklikli Word dosyası avukatın "
             "bilgisayarında açılır; bu yanıtta gerçek değer bulunmaz. Risk yorumu ve karşı öneri bu özete göre yazılır."
         ),
+        annotations=_OKUR,
     )
     def arthur_mask_surumleri_karsilastir(ozgun: str = "", yeni: str = "", parca: int = 1) -> dict:
         return _hata_sar(islem.mcp_surum_karsilastir, ozgun, yeni, parca)
@@ -125,6 +140,7 @@ def sunucu_olustur(islem: Islem) -> MCPServer:
             "çift dilli (iki sütunlu) belgelerde sütunlar arası madde numarası, tutar, oran, tarih farkları. Rapor "
             "maskelidir; avukat aynı raporu gerçek adlarla ArthurMask'te görür."
         ),
+        annotations=_OKUR,
     )
     def arthur_mask_tutarlilik_denetimi(kimlik: str, parca: int = 1) -> dict:
         return _hata_sar(islem.mcp_tutarlilik, kimlik, parca)
