@@ -1,0 +1,1492 @@
+{
+ "r2-dis-iliski.docx": {
+  "sha_once": "3fc69e74edd481738323f5e63313fd8b98bd0141b82ce40a40588199c3640426",
+  "rapor": {
+   "ad": "r2-dis-iliski.docx",
+   "ozellikler": [
+    {
+     "alan": "Başlık",
+     "deger": "ZZQ_CORE_TITLE"
+    },
+    {
+     "alan": "Yazar",
+     "deger": "ZZQ_CORE_CREATOR"
+    },
+    {
+     "alan": "Son kaydeden",
+     "deger": "ZZQ_CORE_LASTMOD"
+    },
+    {
+     "alan": "Düzeltme sayısı",
+     "deger": "12"
+    },
+    {
+     "alan": "Oluşturma tarihi",
+     "deger": "2026-12-01T09:00:00Z"
+    },
+    {
+     "alan": "Son değiştirme tarihi",
+     "deger": "2026-12-02T09:00:00Z"
+    },
+    {
+     "alan": "Öteki belge özelliği: dc:rights",
+     "deger": "ZZQ_CORE_RIGHTS"
+    },
+    {
+     "alan": "Öteki belge özelliği: dc:source",
+     "deger": "ZZQ_CORE_SOURCE"
+    },
+    {
+     "alan": "Öteki belge özelliği: dc:relation",
+     "deger": "ZZQ_CORE_RELATION"
+    },
+    {
+     "alan": "Öteki belge özelliği: dc:coverage",
+     "deger": "ZZQ_CORE_COVERAGE"
+    },
+    {
+     "alan": "Öteki belge özelliği: dc:type",
+     "deger": "ZZQ_CORE_TYPE"
+    },
+    {
+     "alan": "Öteki belge özelliği: dc:format",
+     "deger": "ZZQ_CORE_FORMAT"
+    },
+    {
+     "alan": "Öteki belge özelliği: cp:version",
+     "deger": "ZZQ_CORE_VERSION"
+    },
+    {
+     "alan": "Şablon",
+     "deger": "ZZQ_APP_TPL.dotm"
+    },
+    {
+     "alan": "Şirket",
+     "deger": "ZZQ_APP_COMPANY"
+    },
+    {
+     "alan": "Yönetici",
+     "deger": "ZZQ_APP_MANAGER"
+    },
+    {
+     "alan": "Köprü tabanı",
+     "deger": "https://zzqburo.sharepoint.com/sites/ZZQ_APP_HLBASE/"
+    },
+    {
+     "alan": "Toplam düzenleme süresi (dakika)",
+     "deger": "4321"
+    },
+    {
+     "alan": "Bölüm başlıkları",
+     "deger": "ZZQ_APP_TITLEPART"
+    },
+    {
+     "alan": "Köprü adres listesi",
+     "deger": "file:///C:\\Users\\ZZQ_HL1_USER\\Dava\\ZZQ_HL1_FILE.docx; https://zzqburo.sharepoint.com/sites/ZZQ_HL2_SITE/Belge.docx; ZZQ_HL2_ANCHOR; mailto:ZZQ_HL3_MAIL@zzqburo.example"
+    }
+   ],
+   "yorumlar": {
+    "sayi": 1,
+    "yazarlar": [
+     "ZZQ_CM_AUTHOR"
+    ]
+   },
+   "izli": {
+    "sayi": 0,
+    "yazarlar": []
+   },
+   "rsid": {
+    "sayi": 10
+   },
+   "gizli_metin": {
+    "sayi": 0,
+    "karakter": 0,
+    "ornekler": []
+   },
+   "ozel_xml": {
+    "sayi": 1
+   },
+   "yollar": [
+    {
+     "tur": "Şablon yolu",
+     "deger": "https://zzqburo.sharepoint.com/sites/ZZQ_TPL_SITE/Sablon.dotx"
+    },
+    {
+     "tur": "Dış kaynak yolu",
+     "deger": "file:///C:/Users/ZZQ_MM_REL_USER/Muvekkiller.xlsx"
+    },
+    {
+     "tur": "Dış kaynak yolu",
+     "deger": "file:///C:/Users/ZZQ_MM_REL2_USER/Muvekkiller.xlsx"
+    },
+    {
+     "tur": "Dış kaynak yolu",
+     "deger": "file:///C:/Users/ZZQ_XSLT_USER/donustur.xsl"
+    },
+    {
+     "tur": "Dış kaynak yolu",
+     "deger": "https://zzqburo.sharepoint.com/sites/ZZQ_HDR_SITE/logo.png"
+    },
+    {
+     "tur": "Dış kaynak yolu",
+     "deger": "https://zzqburo.sharepoint.com/sites/ZZQ_FRAME_SITE/cerceve.htm"
+    },
+    {
+     "tur": "Dış kaynak yolu",
+     "deger": "file:///C:/Users/ZZQ_GLOSS_IMG_USER/x.png"
+    },
+    {
+     "tur": "Yerel dosya bağlantısı",
+     "deger": "file:///C:/Users/ZZQ_HYPER_FILE_USER/Dava/a.docx"
+    },
+    {
+     "tur": "Yerel dosya bağlantısı",
+     "deger": "\\\\ZZQ_HYPER_UNC_SRV\\paylasim\\b.docx"
+    },
+    {
+     "tur": "Yerel dosya bağlantısı",
+     "deger": "../ZZQ_HYPER_REL_DIR/c.docx"
+    },
+    {
+     "tur": "Dış kaynak yolu",
+     "deger": "https://zzqburo.sharepoint.com/sites/ZZQ_IMG_SITE/ZZQ_IMG_FILE.png"
+    },
+    {
+     "tur": "Dış kaynak yolu",
+     "deger": "https://zzqburo-my.sharepoint.com/personal/ZZQ_VIDEO_REL_USER/video.mp4"
+    },
+    {
+     "tur": "Dış kaynak yolu",
+     "deger": "file:///C:/Users/ZZQ_OLE_USER/Muvekkil.xlsx"
+    },
+    {
+     "tur": "Dış kaynak yolu",
+     "deger": "file:///\\\\ZZQ_SUB_SRV\\ZZQ_SUB_SHARE\\alt.docx"
+    },
+    {
+     "tur": "Çevrim içi video adresi",
+     "deger": "https://zzqburo-my.sharepoint.com/personal/ZZQ_VIDEO_HTML_USER/_layouts/15/embed.aspx"
+    }
+   ],
+   "diger": [
+    {
+     "alan": "Görsellerin alternatif metni",
+     "sayi": 1
+    },
+    {
+     "alan": "Office eklentisi ayarları",
+     "sayi": 2,
+     "deger": "wa000000000"
+    }
+   ],
+   "uyarilar": [
+    "Belge bir adres mektup birleştirme belgesi; veri kaynağının bağlantı bilgisi ve sorgusu temizlenmez. Göndermeden önce Word'de birleştirmeyi normal belgeye çevirin.",
+    "Belgede 2 görsel var; görsellerin kendi içindeki bilgiler (fotoğrafın çekildiği yer, cihaz, yazar) temizlenmez.",
+    "Belgede 1 gömülü nesne var (Excel tablosu gibi); gömülü dosyaların içindeki bilgiler temizlenmez.",
+    "Belgede yapı taşları (Hızlı Bölümler) var; içlerindeki metin temizlenmez."
+   ],
+   "bulgu_var": true
+  },
+  "maskeli_rapor": {
+   "belge_ozellikleri": [
+    "Başlık",
+    "Yazar",
+    "Son kaydeden",
+    "Düzeltme sayısı",
+    "Oluşturma tarihi",
+    "Son değiştirme tarihi",
+    "Öteki belge özelliği: dc:rights",
+    "Öteki belge özelliği: dc:source",
+    "Öteki belge özelliği: dc:relation",
+    "Öteki belge özelliği: dc:coverage",
+    "Öteki belge özelliği: dc:type",
+    "Öteki belge özelliği: dc:format",
+    "Öteki belge özelliği: cp:version",
+    "Şablon",
+    "Şirket",
+    "Yönetici",
+    "Köprü tabanı",
+    "Toplam düzenleme süresi (dakika)",
+    "Bölüm başlıkları",
+    "Köprü adres listesi"
+   ],
+   "yorum": {
+    "sayi": 1,
+    "yazar_sayisi": 1
+   },
+   "kabul_edilmemis_izli_degisiklik": {
+    "sayi": 0,
+    "yazar_sayisi": 0
+   },
+   "duzeltme_kimligi_rsid": 10,
+   "gizli_metin": {
+    "run": 0,
+    "karakter": 0
+   },
+   "ozel_xml_parcasi": 1,
+   "sablon_ve_dis_yollar": {
+    "Şablon yolu": 1,
+    "Dış kaynak yolu": 10,
+    "Yerel dosya bağlantısı": 3,
+    "Çevrim içi video adresi": 1
+   },
+   "diger": {
+    "Görsellerin alternatif metni": 1,
+    "Office eklentisi ayarları": 2
+   },
+   "uyarilar": [
+    "Belge bir adres mektup birleştirme belgesi; veri kaynağının bağlantı bilgisi ve sorgusu temizlenmez. Göndermeden önce Word'de birleştirmeyi normal belgeye çevirin.",
+    "Belgede 2 görsel var; görsellerin kendi içindeki bilgiler (fotoğrafın çekildiği yer, cihaz, yazar) temizlenmez.",
+    "Belgede 1 gömülü nesne var (Excel tablosu gibi); gömülü dosyaların içindeki bilgiler temizlenmez.",
+    "Belgede yapı taşları (Hızlı Bölümler) var; içlerindeki metin temizlenmez."
+   ],
+   "bulgu_var": true
+  },
+  "maskeli_rapor_ZZQ": [],
+  "izli_sayi": 0,
+  "ilk_uyari": "Belge bir adres mektup birleştirme belgesi; veri kaynağının bağlantı bilgisi ve sorgusu temizlenmez. Göndermeden önce Word'de birleştirmeyi normal belgeye çevirin.",
+  "ozgun_ZZQ": {
+   "word/document.xml": [
+    "ZZQ_INCPIC_SITE",
+    "ZZQ_SDT_ALIAS",
+    "ZZQ_SDT_TAG",
+    "ZZQ_VIDEO_HTML_USER",
+    "ZZQ_VML_TITLE"
+   ],
+   "word/settings.xml": [
+    "ZZQ_MM_CONN_USER",
+    "ZZQ_MM_QUERY_USER",
+    "ZZQ_SCHEMA_URI",
+    "ZZQ_UDL_USER"
+   ],
+   "docProps/core.xml": [
+    "ZZQ_CORE_COVERAGE",
+    "ZZQ_CORE_CREATOR",
+    "ZZQ_CORE_FORMAT",
+    "ZZQ_CORE_LASTMOD",
+    "ZZQ_CORE_RELATION",
+    "ZZQ_CORE_RIGHTS",
+    "ZZQ_CORE_SOURCE",
+    "ZZQ_CORE_TITLE",
+    "ZZQ_CORE_TYPE",
+    "ZZQ_CORE_VERSION"
+   ],
+   "docProps/app.xml": [
+    "ZZQ_APP_COMPANY",
+    "ZZQ_APP_HLBASE",
+    "ZZQ_APP_MANAGER",
+    "ZZQ_APP_TITLEPART",
+    "ZZQ_APP_TPL",
+    "ZZQ_HL1_FILE",
+    "ZZQ_HL1_USER",
+    "ZZQ_HL2_ANCHOR",
+    "ZZQ_HL2_SITE",
+    "ZZQ_HL3_MAIL"
+   ],
+   "word/embeddings/Microsoft_Excel_Worksheet1.xlsx!/docProps/core.xml": [
+    "ZZQ_EMB_CREATOR",
+    "ZZQ_EMB_LASTMOD"
+   ],
+   "word/_rels/settings.xml.rels": [
+    "ZZQ_MM_REL2_USER",
+    "ZZQ_MM_REL_USER",
+    "ZZQ_TPL_SITE",
+    "ZZQ_XSLT_USER"
+   ],
+   "word/_rels/header1.xml.rels": [
+    "ZZQ_HDR_SITE"
+   ],
+   "word/_rels/webSettings.xml.rels": [
+    "ZZQ_FRAME_SITE"
+   ],
+   "word/glossary/document.xml": [
+    "ZZQ_GLOSS_CLIENT",
+    "ZZQ_GLOSS_NAME",
+    "ZZQ_GLOSS_TEXT"
+   ],
+   "word/glossary/_rels/document.xml.rels": [
+    "ZZQ_GLOSS_IMG_USER"
+   ],
+   "customXml/item1.xml": [
+    "ZZQ_SP_ACCOUNTID",
+    "ZZQ_SP_DISPLAYNAME",
+    "ZZQ_SP_DOSYANO"
+   ],
+   "word/comments.xml": [
+    "ZZQ_CM_AUTHOR",
+    "ZZQ_CM_TEXT"
+   ],
+   "word/people.xml": [
+    "ZZQ_CM_AUTHOR",
+    "ZZQ_PRESENCE"
+   ],
+   "word/webextensions/webextension1.xml": [
+    "ZZQ_WEBEXT_MATTER",
+    "ZZQ_WEBEXT_USER"
+   ],
+   "_xmlsignatures/sig1.xml": [
+    "ZZQ_SIGNER_COMMENT",
+    "ZZQ_SIGNER_NAME",
+    "ZZQ_SIGNER_ORG"
+   ],
+   "word/_rels/document.xml.rels": [
+    "ZZQ_HYPER_FILE_USER",
+    "ZZQ_HYPER_REL_DIR",
+    "ZZQ_HYPER_UNC_SRV",
+    "ZZQ_IMG_FILE",
+    "ZZQ_IMG_SITE",
+    "ZZQ_OLE_USER",
+    "ZZQ_SUB_SHARE",
+    "ZZQ_SUB_SRV",
+    "ZZQ_VIDEO_REL_USER"
+   ]
+  },
+  "yazim": "yazildi (izli birakmadan)",
+  "sha_sonra": "3fc69e74edd481738323f5e63313fd8b98bd0141b82ce40a40588199c3640426",
+  "temiz": "r2-dis-iliski-temiz.docx",
+  "temiz_ZZQ": {
+   "word/document.xml": [
+    "ZZQ_INCPIC_SITE",
+    "ZZQ_SDT_ALIAS",
+    "ZZQ_SDT_TAG"
+   ],
+   "word/settings.xml": [
+    "ZZQ_MM_CONN_USER",
+    "ZZQ_MM_QUERY_USER",
+    "ZZQ_SCHEMA_URI",
+    "ZZQ_UDL_USER"
+   ],
+   "word/embeddings/Microsoft_Excel_Worksheet1.xlsx!/docProps/core.xml": [
+    "ZZQ_EMB_CREATOR",
+    "ZZQ_EMB_LASTMOD"
+   ],
+   "word/glossary/document.xml": [
+    "ZZQ_GLOSS_CLIENT",
+    "ZZQ_GLOSS_NAME",
+    "ZZQ_GLOSS_TEXT"
+   ],
+   "_xmlsignatures/sig1.xml": [
+    "ZZQ_SIGNER_COMMENT",
+    "ZZQ_SIGNER_NAME",
+    "ZZQ_SIGNER_ORG"
+   ]
+  },
+  "temiz_KEEP": [
+   "KEEP_HTTPS_LINK",
+   "KEEP_MAIL"
+  ],
+  "ozgun_KEEP": [
+   "KEEP_HTTPS_LINK",
+   "KEEP_MAIL"
+  ],
+  "denetim_r1": {
+   "kalan_ZZQ": {
+    "word/document.xml": [
+     "ZZQ_INCPIC_SITE",
+     "ZZQ_SDT_ALIAS",
+     "ZZQ_SDT_TAG"
+    ],
+    "word/settings.xml": [
+     "ZZQ_MM_CONN_USER",
+     "ZZQ_MM_QUERY_USER",
+     "ZZQ_SCHEMA_URI",
+     "ZZQ_UDL_USER"
+    ],
+    "word/glossary/document.xml": [
+     "ZZQ_GLOSS_CLIENT",
+     "ZZQ_GLOSS_NAME",
+     "ZZQ_GLOSS_TEXT"
+    ],
+    "_xmlsignatures/sig1.xml": [
+     "ZZQ_SIGNER_COMMENT",
+     "ZZQ_SIGNER_NAME",
+     "ZZQ_SIGNER_ORG"
+    ]
+   },
+   "kalan_rsid": {},
+   "kayip_GORUNUR": [],
+   "xml_hata": [],
+   "iliski_eksik": [],
+   "override_eksik": [],
+   "gorunur_fark": [],
+   "kaldirilan_parcalar": [
+    "customXml/_rels/item1.xml.rels",
+    "customXml/item1.xml",
+    "customXml/itemProps1.xml",
+    "word/comments.xml",
+    "word/people.xml"
+   ],
+   "ozgun_ZZQ_sayisi": 59
+  },
+  "kalan_raporda_var_mi": {
+   "ZZQ_EMB_CREATOR": false,
+   "ZZQ_EMB_LASTMOD": false,
+   "ZZQ_GLOSS_CLIENT": false,
+   "ZZQ_GLOSS_NAME": false,
+   "ZZQ_GLOSS_TEXT": false,
+   "ZZQ_INCPIC_SITE": false,
+   "ZZQ_MM_CONN_USER": false,
+   "ZZQ_MM_QUERY_USER": false,
+   "ZZQ_SCHEMA_URI": false,
+   "ZZQ_SDT_ALIAS": false,
+   "ZZQ_SDT_TAG": false,
+   "ZZQ_SIGNER_COMMENT": false,
+   "ZZQ_SIGNER_NAME": false,
+   "ZZQ_SIGNER_ORG": false,
+   "ZZQ_UDL_USER": false
+  },
+  "dis_iliskiler_temiz": [
+   "https://zzqkeep.example.com/KEEP_HTTPS_LINK",
+   "mailto:KEEP_MAIL@zzqkeep.example",
+   "maskeli.invalid"
+  ],
+  "medya_ayni": {
+   "word/media/image1.png": true,
+   "word/media/image2.png": true
+  }
+ },
+ "r2-izli-bicim.docx": {
+  "sha_once": "ee3f4b546b97cab62f16c66b4f34553a881d62adfef3c9b81877afb337eba768",
+  "rapor": {
+   "ad": "r2-izli-bicim.docx",
+   "ozellikler": [],
+   "yorumlar": {
+    "sayi": 0,
+    "yazarlar": []
+   },
+   "izli": {
+    "sayi": 4,
+    "yazarlar": [
+     "ZZQ_PMARKINS_AUTHOR",
+     "ZZQ_TBLPR_AUTHOR",
+     "ZZQ_TCPR_AUTHOR",
+     "ZZQ_SECTPR_AUTHOR"
+    ]
+   },
+   "rsid": {
+    "sayi": 3
+   },
+   "gizli_metin": {
+    "sayi": 0,
+    "karakter": 0,
+    "ornekler": []
+   },
+   "ozel_xml": {
+    "sayi": 0
+   },
+   "yollar": [],
+   "diger": [],
+   "uyarilar": [
+    "Belgede kabul edilmemiş 4 izli değişiklik var: karşı taraf silinen ve eklenen metni görür. Göndermeden önce Word'de kabul edin ya da reddedin; ArthurMask değişiklikleri kendiliğinden kabul etmez."
+   ],
+   "bulgu_var": true
+  },
+  "maskeli_rapor": {
+   "belge_ozellikleri": [],
+   "yorum": {
+    "sayi": 0,
+    "yazar_sayisi": 0
+   },
+   "kabul_edilmemis_izli_degisiklik": {
+    "sayi": 4,
+    "yazar_sayisi": 4
+   },
+   "duzeltme_kimligi_rsid": 3,
+   "gizli_metin": {
+    "run": 0,
+    "karakter": 0
+   },
+   "ozel_xml_parcasi": 0,
+   "sablon_ve_dis_yollar": {},
+   "diger": {},
+   "uyarilar": [
+    "Belgede kabul edilmemiş 4 izli değişiklik var: karşı taraf silinen ve eklenen metni görür. Göndermeden önce Word'de kabul edin ya da reddedin; ArthurMask değişiklikleri kendiliğinden kabul etmez."
+   ],
+   "bulgu_var": true
+  },
+  "maskeli_rapor_ZZQ": [],
+  "izli_sayi": 4,
+  "ilk_uyari": "Belgede kabul edilmemiş 4 izli değişiklik var: karşı taraf silinen ve eklenen metni görür. Göndermeden önce Word'de kabul edin ya da reddedin; ArthurMask değişiklikleri kendiliğinden kabul etmez.",
+  "ozgun_ZZQ": {
+   "word/document.xml": [
+    "ZZQ_PMARKINS_AUTHOR",
+    "ZZQ_SECTPR_AUTHOR",
+    "ZZQ_TBLPR_AUTHOR",
+    "ZZQ_TCPR_AUTHOR"
+   ]
+  },
+  "yazim": "REDDEDILDI: Belgede kabul edilmemiş izli değişiklik var. Önce Word'de kabul edin ya da reddedin; değişiklikleri bilerek bırakacaksanız bunu onaylayın. | izli birakarak: yazildi",
+  "sha_sonra": "ee3f4b546b97cab62f16c66b4f34553a881d62adfef3c9b81877afb337eba768",
+  "temiz": "r2-izli-bicim-temiz.docx",
+  "temiz_ZZQ": {},
+  "temiz_KEEP": [],
+  "ozgun_KEEP": [],
+  "denetim_r1": {
+   "kalan_ZZQ": {},
+   "kalan_rsid": {},
+   "kayip_GORUNUR": [],
+   "xml_hata": [],
+   "iliski_eksik": [],
+   "override_eksik": [],
+   "gorunur_fark": [],
+   "kaldirilan_parcalar": [],
+   "ozgun_ZZQ_sayisi": 4
+  },
+  "kalan_raporda_var_mi": {},
+  "dis_iliskiler_temiz": [],
+  "medya_ayni": {}
+ },
+ "r2-izli-hucre.docx": {
+  "sha_once": "7026b008c4c2b997d089b33bee629c99126415fb9c23e037af322ccecd5a87eb",
+  "rapor": {
+   "ad": "r2-izli-hucre.docx",
+   "ozellikler": [],
+   "yorumlar": {
+    "sayi": 0,
+    "yazarlar": []
+   },
+   "izli": {
+    "sayi": 1,
+    "yazarlar": [
+     "ZZQ_CELLINS_AUTHOR"
+    ]
+   },
+   "rsid": {
+    "sayi": 6
+   },
+   "gizli_metin": {
+    "sayi": 0,
+    "karakter": 0,
+    "ornekler": []
+   },
+   "ozel_xml": {
+    "sayi": 0
+   },
+   "yollar": [],
+   "diger": [],
+   "uyarilar": [
+    "Belgede kabul edilmemiş 1 izli değişiklik var: karşı taraf silinen ve eklenen metni görür. Göndermeden önce Word'de kabul edin ya da reddedin; ArthurMask değişiklikleri kendiliğinden kabul etmez."
+   ],
+   "bulgu_var": true
+  },
+  "maskeli_rapor": {
+   "belge_ozellikleri": [],
+   "yorum": {
+    "sayi": 0,
+    "yazar_sayisi": 0
+   },
+   "kabul_edilmemis_izli_degisiklik": {
+    "sayi": 1,
+    "yazar_sayisi": 1
+   },
+   "duzeltme_kimligi_rsid": 6,
+   "gizli_metin": {
+    "run": 0,
+    "karakter": 0
+   },
+   "ozel_xml_parcasi": 0,
+   "sablon_ve_dis_yollar": {},
+   "diger": {},
+   "uyarilar": [
+    "Belgede kabul edilmemiş 1 izli değişiklik var: karşı taraf silinen ve eklenen metni görür. Göndermeden önce Word'de kabul edin ya da reddedin; ArthurMask değişiklikleri kendiliğinden kabul etmez."
+   ],
+   "bulgu_var": true
+  },
+  "maskeli_rapor_ZZQ": [],
+  "izli_sayi": 1,
+  "ilk_uyari": "Belgede kabul edilmemiş 1 izli değişiklik var: karşı taraf silinen ve eklenen metni görür. Göndermeden önce Word'de kabul edin ya da reddedin; ArthurMask değişiklikleri kendiliğinden kabul etmez.",
+  "ozgun_ZZQ": {
+   "word/document.xml": [
+    "ZZQ_CELLINS_AUTHOR"
+   ]
+  },
+  "yazim": "REDDEDILDI: Belgede kabul edilmemiş izli değişiklik var. Önce Word'de kabul edin ya da reddedin; değişiklikleri bilerek bırakacaksanız bunu onaylayın. | izli birakarak: yazildi",
+  "sha_sonra": "7026b008c4c2b997d089b33bee629c99126415fb9c23e037af322ccecd5a87eb",
+  "temiz": "r2-izli-hucre-temiz.docx",
+  "temiz_ZZQ": {},
+  "temiz_KEEP": [],
+  "ozgun_KEEP": [],
+  "denetim_r1": {
+   "kalan_ZZQ": {},
+   "kalan_rsid": {},
+   "kayip_GORUNUR": [],
+   "xml_hata": [],
+   "iliski_eksik": [],
+   "override_eksik": [],
+   "gorunur_fark": [],
+   "kaldirilan_parcalar": [],
+   "ozgun_ZZQ_sayisi": 1
+  },
+  "kalan_raporda_var_mi": {},
+  "dis_iliskiler_temiz": [],
+  "medya_ayni": {}
+ },
+ "r2-izli-satir.docx": {
+  "sha_once": "b3f5853e6934741597ae1adc6219ba366e8e8681a5bfd462239e2a324fe910bb",
+  "rapor": {
+   "ad": "r2-izli-satir.docx",
+   "ozellikler": [],
+   "yorumlar": {
+    "sayi": 0,
+    "yazarlar": []
+   },
+   "izli": {
+    "sayi": 1,
+    "yazarlar": [
+     "ZZQ_ROWINS_AUTHOR"
+    ]
+   },
+   "rsid": {
+    "sayi": 6
+   },
+   "gizli_metin": {
+    "sayi": 0,
+    "karakter": 0,
+    "ornekler": []
+   },
+   "ozel_xml": {
+    "sayi": 0
+   },
+   "yollar": [],
+   "diger": [],
+   "uyarilar": [
+    "Belgede kabul edilmemiş 1 izli değişiklik var: karşı taraf silinen ve eklenen metni görür. Göndermeden önce Word'de kabul edin ya da reddedin; ArthurMask değişiklikleri kendiliğinden kabul etmez."
+   ],
+   "bulgu_var": true
+  },
+  "maskeli_rapor": {
+   "belge_ozellikleri": [],
+   "yorum": {
+    "sayi": 0,
+    "yazar_sayisi": 0
+   },
+   "kabul_edilmemis_izli_degisiklik": {
+    "sayi": 1,
+    "yazar_sayisi": 1
+   },
+   "duzeltme_kimligi_rsid": 6,
+   "gizli_metin": {
+    "run": 0,
+    "karakter": 0
+   },
+   "ozel_xml_parcasi": 0,
+   "sablon_ve_dis_yollar": {},
+   "diger": {},
+   "uyarilar": [
+    "Belgede kabul edilmemiş 1 izli değişiklik var: karşı taraf silinen ve eklenen metni görür. Göndermeden önce Word'de kabul edin ya da reddedin; ArthurMask değişiklikleri kendiliğinden kabul etmez."
+   ],
+   "bulgu_var": true
+  },
+  "maskeli_rapor_ZZQ": [],
+  "izli_sayi": 1,
+  "ilk_uyari": "Belgede kabul edilmemiş 1 izli değişiklik var: karşı taraf silinen ve eklenen metni görür. Göndermeden önce Word'de kabul edin ya da reddedin; ArthurMask değişiklikleri kendiliğinden kabul etmez.",
+  "ozgun_ZZQ": {
+   "word/document.xml": [
+    "ZZQ_ROWINS_AUTHOR"
+   ]
+  },
+  "yazim": "REDDEDILDI: Belgede kabul edilmemiş izli değişiklik var. Önce Word'de kabul edin ya da reddedin; değişiklikleri bilerek bırakacaksanız bunu onaylayın. | izli birakarak: yazildi",
+  "sha_sonra": "b3f5853e6934741597ae1adc6219ba366e8e8681a5bfd462239e2a324fe910bb",
+  "temiz": "r2-izli-satir-temiz.docx",
+  "temiz_ZZQ": {},
+  "temiz_KEEP": [],
+  "ozgun_KEEP": [],
+  "denetim_r1": {
+   "kalan_ZZQ": {},
+   "kalan_rsid": {},
+   "kayip_GORUNUR": [],
+   "xml_hata": [],
+   "iliski_eksik": [],
+   "override_eksik": [],
+   "gorunur_fark": [],
+   "kaldirilan_parcalar": [],
+   "ozgun_ZZQ_sayisi": 1
+  },
+  "kalan_raporda_var_mi": {},
+  "dis_iliskiler_temiz": [],
+  "medya_ayni": {}
+ },
+ "r2-izli-tasima.docx": {
+  "sha_once": "69b809ee385352ac46f53260ef8aae4cd3cef0fe8b9570d26750e2af2534e20e",
+  "rapor": {
+   "ad": "r2-izli-tasima.docx",
+   "ozellikler": [],
+   "yorumlar": {
+    "sayi": 0,
+    "yazarlar": []
+   },
+   "izli": {
+    "sayi": 2,
+    "yazarlar": [
+     "ZZQ_MOVFROM_AUTHOR",
+     "ZZQ_MOVTO_AUTHOR",
+     "ZZQ_MOVFROMRANGE_AUTHOR",
+     "ZZQ_MOVTORANGE_AUTHOR"
+    ]
+   },
+   "rsid": {
+    "sayi": 3
+   },
+   "gizli_metin": {
+    "sayi": 0,
+    "karakter": 0,
+    "ornekler": []
+   },
+   "ozel_xml": {
+    "sayi": 0
+   },
+   "yollar": [],
+   "diger": [],
+   "uyarilar": [
+    "Belgede kabul edilmemiş 2 izli değişiklik var: karşı taraf silinen ve eklenen metni görür. Göndermeden önce Word'de kabul edin ya da reddedin; ArthurMask değişiklikleri kendiliğinden kabul etmez."
+   ],
+   "bulgu_var": true
+  },
+  "maskeli_rapor": {
+   "belge_ozellikleri": [],
+   "yorum": {
+    "sayi": 0,
+    "yazar_sayisi": 0
+   },
+   "kabul_edilmemis_izli_degisiklik": {
+    "sayi": 2,
+    "yazar_sayisi": 4
+   },
+   "duzeltme_kimligi_rsid": 3,
+   "gizli_metin": {
+    "run": 0,
+    "karakter": 0
+   },
+   "ozel_xml_parcasi": 0,
+   "sablon_ve_dis_yollar": {},
+   "diger": {},
+   "uyarilar": [
+    "Belgede kabul edilmemiş 2 izli değişiklik var: karşı taraf silinen ve eklenen metni görür. Göndermeden önce Word'de kabul edin ya da reddedin; ArthurMask değişiklikleri kendiliğinden kabul etmez."
+   ],
+   "bulgu_var": true
+  },
+  "maskeli_rapor_ZZQ": [],
+  "izli_sayi": 2,
+  "ilk_uyari": "Belgede kabul edilmemiş 2 izli değişiklik var: karşı taraf silinen ve eklenen metni görür. Göndermeden önce Word'de kabul edin ya da reddedin; ArthurMask değişiklikleri kendiliğinden kabul etmez.",
+  "ozgun_ZZQ": {
+   "word/document.xml": [
+    "ZZQ_MOVFROMRANGE_AUTHOR",
+    "ZZQ_MOVFROM_AUTHOR",
+    "ZZQ_MOVTORANGE_AUTHOR",
+    "ZZQ_MOVTO_AUTHOR"
+   ]
+  },
+  "yazim": "REDDEDILDI: Belgede kabul edilmemiş izli değişiklik var. Önce Word'de kabul edin ya da reddedin; değişiklikleri bilerek bırakacaksanız bunu onaylayın. | izli birakarak: yazildi",
+  "sha_sonra": "69b809ee385352ac46f53260ef8aae4cd3cef0fe8b9570d26750e2af2534e20e",
+  "temiz": "r2-izli-tasima-temiz.docx",
+  "temiz_ZZQ": {},
+  "temiz_KEEP": [],
+  "ozgun_KEEP": [],
+  "denetim_r1": {
+   "kalan_ZZQ": {},
+   "kalan_rsid": {},
+   "kayip_GORUNUR": [],
+   "xml_hata": [],
+   "iliski_eksik": [],
+   "override_eksik": [],
+   "gorunur_fark": [],
+   "kaldirilan_parcalar": [],
+   "ozgun_ZZQ_sayisi": 4
+  },
+  "kalan_raporda_var_mi": {},
+  "dis_iliskiler_temiz": [],
+  "medya_ayni": {}
+ },
+ "r2-kapi-app-cdata.docx": {
+  "sha_once": "af3c866a697e4b1449c054584478643134f565bb77ede185c5e0d84dba4aa1b4",
+  "rapor": {
+   "ad": "r2-kapi-app-cdata.docx",
+   "ozellikler": [
+    {
+     "alan": "Şirket",
+     "deger": "ZZQ_APP_CDATA_COMPANY"
+    },
+    {
+     "alan": "Yönetici",
+     "deger": "ZZQ_APP_MANAGER_SPLIT"
+    }
+   ],
+   "yorumlar": {
+    "sayi": 0,
+    "yazarlar": []
+   },
+   "izli": {
+    "sayi": 0,
+    "yazarlar": []
+   },
+   "rsid": {
+    "sayi": 3
+   },
+   "gizli_metin": {
+    "sayi": 0,
+    "karakter": 0,
+    "ornekler": []
+   },
+   "ozel_xml": {
+    "sayi": 0
+   },
+   "yollar": [],
+   "diger": [],
+   "uyarilar": [],
+   "bulgu_var": true
+  },
+  "maskeli_rapor": {
+   "belge_ozellikleri": [
+    "Şirket",
+    "Yönetici"
+   ],
+   "yorum": {
+    "sayi": 0,
+    "yazar_sayisi": 0
+   },
+   "kabul_edilmemis_izli_degisiklik": {
+    "sayi": 0,
+    "yazar_sayisi": 0
+   },
+   "duzeltme_kimligi_rsid": 3,
+   "gizli_metin": {
+    "run": 0,
+    "karakter": 0
+   },
+   "ozel_xml_parcasi": 0,
+   "sablon_ve_dis_yollar": {},
+   "diger": {},
+   "uyarilar": [],
+   "bulgu_var": true
+  },
+  "maskeli_rapor_ZZQ": [],
+  "izli_sayi": 0,
+  "ilk_uyari": "",
+  "ozgun_ZZQ": {
+   "docProps/app.xml": [
+    "ZZQ_APP_CDATA_COMPANY",
+    "ZZQ_APP_M"
+   ]
+  },
+  "yazim": "yazildi (izli birakmadan)",
+  "sha_sonra": "af3c866a697e4b1449c054584478643134f565bb77ede185c5e0d84dba4aa1b4",
+  "temiz": "r2-kapi-app-cdata-temiz.docx",
+  "temiz_ZZQ": {},
+  "temiz_KEEP": [],
+  "ozgun_KEEP": [],
+  "denetim_r1": {
+   "kalan_ZZQ": {},
+   "kalan_rsid": {},
+   "kayip_GORUNUR": [],
+   "xml_hata": [],
+   "iliski_eksik": [],
+   "override_eksik": [],
+   "gorunur_fark": [],
+   "kaldirilan_parcalar": [],
+   "ozgun_ZZQ_sayisi": 2
+  },
+  "kalan_raporda_var_mi": {},
+  "dis_iliskiler_temiz": [],
+  "medya_ayni": {}
+ },
+ "r2-kapi-app-onek.docx": {
+  "sha_once": "0230422357f0b2eb3cac2838766038113b01605f70bccebff0374beb13b7e6f5",
+  "rapor": {
+   "ad": "r2-kapi-app-onek.docx",
+   "ozellikler": [
+    {
+     "alan": "Şirket",
+     "deger": "ZZQ_APP_PREFIX_COMPANY"
+    },
+    {
+     "alan": "Yönetici",
+     "deger": "ZZQ_APP_PREFIX_MANAGER"
+    },
+    {
+     "alan": "Şablon",
+     "deger": "ZZQ_APP_PREFIX_TPL"
+    }
+   ],
+   "yorumlar": {
+    "sayi": 0,
+    "yazarlar": []
+   },
+   "izli": {
+    "sayi": 0,
+    "yazarlar": []
+   },
+   "rsid": {
+    "sayi": 3
+   },
+   "gizli_metin": {
+    "sayi": 0,
+    "karakter": 0,
+    "ornekler": []
+   },
+   "ozel_xml": {
+    "sayi": 0
+   },
+   "yollar": [],
+   "diger": [],
+   "uyarilar": [],
+   "bulgu_var": true
+  },
+  "maskeli_rapor": {
+   "belge_ozellikleri": [
+    "Şirket",
+    "Yönetici",
+    "Şablon"
+   ],
+   "yorum": {
+    "sayi": 0,
+    "yazar_sayisi": 0
+   },
+   "kabul_edilmemis_izli_degisiklik": {
+    "sayi": 0,
+    "yazar_sayisi": 0
+   },
+   "duzeltme_kimligi_rsid": 3,
+   "gizli_metin": {
+    "run": 0,
+    "karakter": 0
+   },
+   "ozel_xml_parcasi": 0,
+   "sablon_ve_dis_yollar": {},
+   "diger": {},
+   "uyarilar": [],
+   "bulgu_var": true
+  },
+  "maskeli_rapor_ZZQ": [],
+  "izli_sayi": 0,
+  "ilk_uyari": "",
+  "ozgun_ZZQ": {
+   "docProps/app.xml": [
+    "ZZQ_APP_PREFIX_COMPANY",
+    "ZZQ_APP_PREFIX_MANAGER",
+    "ZZQ_APP_PREFIX_TPL"
+   ]
+  },
+  "yazim": "yazildi (izli birakmadan)",
+  "sha_sonra": "0230422357f0b2eb3cac2838766038113b01605f70bccebff0374beb13b7e6f5",
+  "temiz": "r2-kapi-app-onek-temiz.docx",
+  "temiz_ZZQ": {},
+  "temiz_KEEP": [],
+  "ozgun_KEEP": [],
+  "denetim_r1": {
+   "kalan_ZZQ": {},
+   "kalan_rsid": {},
+   "kayip_GORUNUR": [],
+   "xml_hata": [],
+   "iliski_eksik": [],
+   "override_eksik": [],
+   "gorunur_fark": [],
+   "kaldirilan_parcalar": [],
+   "ozgun_ZZQ_sayisi": 3
+  },
+  "kalan_raporda_var_mi": {},
+  "dis_iliskiler_temiz": [],
+  "medya_ayni": {}
+ },
+ "r2-kapi-core-cdata.docx": {
+  "sha_once": "7d99aa4f2527cbfdd343afdc1862e7fca2709ad9048f7e558cf4aebd72619e70",
+  "rapor": {
+   "ad": "r2-kapi-core-cdata.docx",
+   "ozellikler": [
+    {
+     "alan": "Yazar",
+     "deger": "ZZQ_CDATA_CREATOR"
+    }
+   ],
+   "yorumlar": {
+    "sayi": 0,
+    "yazarlar": []
+   },
+   "izli": {
+    "sayi": 0,
+    "yazarlar": []
+   },
+   "rsid": {
+    "sayi": 3
+   },
+   "gizli_metin": {
+    "sayi": 0,
+    "karakter": 0,
+    "ornekler": []
+   },
+   "ozel_xml": {
+    "sayi": 0
+   },
+   "yollar": [],
+   "diger": [],
+   "uyarilar": [],
+   "bulgu_var": true
+  },
+  "maskeli_rapor": {
+   "belge_ozellikleri": [
+    "Yazar"
+   ],
+   "yorum": {
+    "sayi": 0,
+    "yazar_sayisi": 0
+   },
+   "kabul_edilmemis_izli_degisiklik": {
+    "sayi": 0,
+    "yazar_sayisi": 0
+   },
+   "duzeltme_kimligi_rsid": 3,
+   "gizli_metin": {
+    "run": 0,
+    "karakter": 0
+   },
+   "ozel_xml_parcasi": 0,
+   "sablon_ve_dis_yollar": {},
+   "diger": {},
+   "uyarilar": [],
+   "bulgu_var": true
+  },
+  "maskeli_rapor_ZZQ": [],
+  "izli_sayi": 0,
+  "ilk_uyari": "",
+  "ozgun_ZZQ": {
+   "docProps/core.xml": [
+    "ZZQ_CDATA_CREATOR"
+   ]
+  },
+  "yazim": "yazildi (izli birakmadan)",
+  "sha_sonra": "7d99aa4f2527cbfdd343afdc1862e7fca2709ad9048f7e558cf4aebd72619e70",
+  "temiz": "r2-kapi-core-cdata-temiz.docx",
+  "temiz_ZZQ": {},
+  "temiz_KEEP": [],
+  "ozgun_KEEP": [],
+  "denetim_r1": {
+   "kalan_ZZQ": {},
+   "kalan_rsid": {},
+   "kayip_GORUNUR": [],
+   "xml_hata": [],
+   "iliski_eksik": [],
+   "override_eksik": [],
+   "gorunur_fark": [],
+   "kaldirilan_parcalar": [],
+   "ozgun_ZZQ_sayisi": 1
+  },
+  "kalan_raporda_var_mi": {},
+  "dis_iliskiler_temiz": [],
+  "medya_ayni": {}
+ },
+ "r2-kapi-core-onek.docx": {
+  "sha_once": "94e9dfd932a3541cc8f4304e3aef6aeb84f400c2933861e8326c20608ba80e8b",
+  "rapor": {
+   "ad": "r2-kapi-core-onek.docx",
+   "ozellikler": [],
+   "yorumlar": {
+    "sayi": 0,
+    "yazarlar": []
+   },
+   "izli": {
+    "sayi": 0,
+    "yazarlar": []
+   },
+   "rsid": {
+    "sayi": 3
+   },
+   "gizli_metin": {
+    "sayi": 0,
+    "karakter": 0,
+    "ornekler": []
+   },
+   "ozel_xml": {
+    "sayi": 0
+   },
+   "yollar": [],
+   "diger": [],
+   "uyarilar": [],
+   "bulgu_var": true
+  },
+  "maskeli_rapor": {
+   "belge_ozellikleri": [],
+   "yorum": {
+    "sayi": 0,
+    "yazar_sayisi": 0
+   },
+   "kabul_edilmemis_izli_degisiklik": {
+    "sayi": 0,
+    "yazar_sayisi": 0
+   },
+   "duzeltme_kimligi_rsid": 3,
+   "gizli_metin": {
+    "run": 0,
+    "karakter": 0
+   },
+   "ozel_xml_parcasi": 0,
+   "sablon_ve_dis_yollar": {},
+   "diger": {},
+   "uyarilar": [],
+   "bulgu_var": true
+  },
+  "maskeli_rapor_ZZQ": [],
+  "izli_sayi": 0,
+  "ilk_uyari": "",
+  "ozgun_ZZQ": {
+   "docProps/core.xml": [
+    "ZZQ_PREFIX_CREATOR",
+    "ZZQ_PREFIX_TITLE"
+   ]
+  },
+  "yazim": "REDDEDILDI: Temiz kopya doğrulanamadı, yazılmadı (core:creator, core:title). Özgün dosyanız değişmedi.",
+  "sha_sonra": "94e9dfd932a3541cc8f4304e3aef6aeb84f400c2933861e8326c20608ba80e8b"
+ },
+ "r2-kapi-gizli-cdata.docx": {
+  "sha_once": "3ec5c572b34d8918a0b57c327661fce4b6b0f56ff2570c37abc0c88bac3b93ec",
+  "rapor": {
+   "ad": "r2-kapi-gizli-cdata.docx",
+   "ozellikler": [],
+   "yorumlar": {
+    "sayi": 0,
+    "yazarlar": []
+   },
+   "izli": {
+    "sayi": 0,
+    "yazarlar": []
+   },
+   "rsid": {
+    "sayi": 3
+   },
+   "gizli_metin": {
+    "sayi": 1,
+    "karakter": 28,
+    "ornekler": [
+     "<![CDATA[ZZQ_HIDDEN_CDATA]]>"
+    ]
+   },
+   "ozel_xml": {
+    "sayi": 0
+   },
+   "yollar": [],
+   "diger": [],
+   "uyarilar": [],
+   "bulgu_var": true
+  },
+  "maskeli_rapor": {
+   "belge_ozellikleri": [],
+   "yorum": {
+    "sayi": 0,
+    "yazar_sayisi": 0
+   },
+   "kabul_edilmemis_izli_degisiklik": {
+    "sayi": 0,
+    "yazar_sayisi": 0
+   },
+   "duzeltme_kimligi_rsid": 3,
+   "gizli_metin": {
+    "run": 1,
+    "karakter": 28
+   },
+   "ozel_xml_parcasi": 0,
+   "sablon_ve_dis_yollar": {},
+   "diger": {},
+   "uyarilar": [],
+   "bulgu_var": true
+  },
+  "maskeli_rapor_ZZQ": [],
+  "izli_sayi": 0,
+  "ilk_uyari": "",
+  "ozgun_ZZQ": {
+   "word/document.xml": [
+    "ZZQ_HIDDEN_CDATA"
+   ]
+  },
+  "yazim": "yazildi (izli birakmadan)",
+  "sha_sonra": "3ec5c572b34d8918a0b57c327661fce4b6b0f56ff2570c37abc0c88bac3b93ec",
+  "temiz": "r2-kapi-gizli-cdata-temiz.docx",
+  "temiz_ZZQ": {},
+  "temiz_KEEP": [],
+  "ozgun_KEEP": [],
+  "denetim_r1": {
+   "kalan_ZZQ": {},
+   "kalan_rsid": {},
+   "kayip_GORUNUR": [],
+   "xml_hata": [],
+   "iliski_eksik": [],
+   "override_eksik": [],
+   "gorunur_fark": [],
+   "kaldirilan_parcalar": [],
+   "ozgun_ZZQ_sayisi": 1
+  },
+  "kalan_raporda_var_mi": {},
+  "dis_iliskiler_temiz": [],
+  "medya_ayni": {}
+ },
+ "r2-kapi-yorum-cdata.docx": {
+  "sha_once": "95621ec86fa63036ad3ceda3c5c95d8c1dacadafd27d60c9b70a3b7b63937629",
+  "rapor": {
+   "ad": "r2-kapi-yorum-cdata.docx",
+   "ozellikler": [],
+   "yorumlar": {
+    "sayi": 1,
+    "yazarlar": [
+     "Yazar 1"
+    ]
+   },
+   "izli": {
+    "sayi": 0,
+    "yazarlar": []
+   },
+   "rsid": {
+    "sayi": 3
+   },
+   "gizli_metin": {
+    "sayi": 0,
+    "karakter": 0,
+    "ornekler": []
+   },
+   "ozel_xml": {
+    "sayi": 0
+   },
+   "yollar": [],
+   "diger": [],
+   "uyarilar": [],
+   "bulgu_var": true
+  },
+  "maskeli_rapor": {
+   "belge_ozellikleri": [],
+   "yorum": {
+    "sayi": 1,
+    "yazar_sayisi": 1
+   },
+   "kabul_edilmemis_izli_degisiklik": {
+    "sayi": 0,
+    "yazar_sayisi": 0
+   },
+   "duzeltme_kimligi_rsid": 3,
+   "gizli_metin": {
+    "run": 0,
+    "karakter": 0
+   },
+   "ozel_xml_parcasi": 0,
+   "sablon_ve_dis_yollar": {},
+   "diger": {},
+   "uyarilar": [],
+   "bulgu_var": true
+  },
+  "maskeli_rapor_ZZQ": [],
+  "izli_sayi": 0,
+  "ilk_uyari": "",
+  "ozgun_ZZQ": {
+   "word/comments.xml": [
+    "ZZQ_CM_CDATA"
+   ]
+  },
+  "yazim": "yazildi (izli birakmadan)",
+  "sha_sonra": "95621ec86fa63036ad3ceda3c5c95d8c1dacadafd27d60c9b70a3b7b63937629",
+  "temiz": "r2-kapi-yorum-cdata-temiz.docx",
+  "temiz_ZZQ": {},
+  "temiz_KEEP": [],
+  "ozgun_KEEP": [],
+  "denetim_r1": {
+   "kalan_ZZQ": {},
+   "kalan_rsid": {},
+   "kayip_GORUNUR": [],
+   "xml_hata": [],
+   "iliski_eksik": [],
+   "override_eksik": [],
+   "gorunur_fark": [],
+   "kaldirilan_parcalar": [
+    "word/comments.xml"
+   ],
+   "ozgun_ZZQ_sayisi": 1
+  },
+  "kalan_raporda_var_mi": {},
+  "dis_iliskiler_temiz": [],
+  "medya_ayni": {}
+ },
+ "r2-karisik-tirnak.docx": {
+  "sha_once": "dd6cc385b524ddabcfb9b610a111fa4a5f2e2970471f7d06b5338ae2107a77da",
+  "rapor": {
+   "ad": "r2-karisik-tirnak.docx",
+   "ozellikler": [
+    {
+     "alan": "Yazar",
+     "deger": "ZZQ_SQ_CREATOR"
+    },
+    {
+     "alan": "Son kaydeden",
+     "deger": "ZZQ_SQ_LASTMOD"
+    },
+    {
+     "alan": "Yayımcı",
+     "deger": "ZZQ_SQ_PUBLISHER"
+    },
+    {
+     "alan": "Oluşturma tarihi",
+     "deger": "2026-12-01T09:00:00Z"
+    },
+    {
+     "alan": "Şirket",
+     "deger": "ZZQ_SQ_COMPANY"
+    },
+    {
+     "alan": "Köprü adres listesi",
+     "deger": "file:///C:\\Users\\ZZQ_SQ_HL_USER\\a.docx"
+    }
+   ],
+   "yorumlar": {
+    "sayi": 1,
+    "yazarlar": [
+     "ZZQ_SQ_CM_AUTHOR"
+    ]
+   },
+   "izli": {
+    "sayi": 0,
+    "yazarlar": []
+   },
+   "rsid": {
+    "sayi": 5
+   },
+   "gizli_metin": {
+    "sayi": 0,
+    "karakter": 0,
+    "ornekler": []
+   },
+   "ozel_xml": {
+    "sayi": 0
+   },
+   "yollar": [
+    {
+     "tur": "Dış kaynak yolu",
+     "deger": "https://zzqburo.sharepoint.com/sites/ZZQ_SQ_IMG_SITE/a.png"
+    },
+    {
+     "tur": "Dış kaynak yolu",
+     "deger": "file:///C:/Users/ZZQ_SQ_OLE_USER/a.xlsx"
+    }
+   ],
+   "diger": [
+    {
+     "alan": "Belge değişkenleri",
+     "sayi": 1
+    },
+    {
+     "alan": "Görsellerin alternatif metni",
+     "sayi": 2
+    }
+   ],
+   "uyarilar": [],
+   "bulgu_var": true
+  },
+  "maskeli_rapor": {
+   "belge_ozellikleri": [
+    "Yazar",
+    "Son kaydeden",
+    "Yayımcı",
+    "Oluşturma tarihi",
+    "Şirket",
+    "Köprü adres listesi"
+   ],
+   "yorum": {
+    "sayi": 1,
+    "yazar_sayisi": 1
+   },
+   "kabul_edilmemis_izli_degisiklik": {
+    "sayi": 0,
+    "yazar_sayisi": 0
+   },
+   "duzeltme_kimligi_rsid": 5,
+   "gizli_metin": {
+    "run": 0,
+    "karakter": 0
+   },
+   "ozel_xml_parcasi": 0,
+   "sablon_ve_dis_yollar": {
+    "Dış kaynak yolu": 2
+   },
+   "diger": {
+    "Belge değişkenleri": 1,
+    "Görsellerin alternatif metni": 2
+   },
+   "uyarilar": [],
+   "bulgu_var": true
+  },
+  "maskeli_rapor_ZZQ": [],
+  "izli_sayi": 0,
+  "ilk_uyari": "",
+  "ozgun_ZZQ": {
+   "word/document.xml": [
+    "ZZQ_IN_XML_COMMENT",
+    "ZZQ_SQ_ALT",
+    "ZZQ_SQ_ALT2",
+    "ZZQ_SQ_CNVPR",
+    "ZZQ_SQ_DOCPR_NAME",
+    "ZZQ_XML_COMMENT"
+   ],
+   "word/settings.xml": [
+    "ZZQ_SQ_DOCVAL",
+    "ZZQ_SQ_DOCVAR"
+   ],
+   "docProps/core.xml": [
+    "ZZQ_SQ_CREATOR",
+    "ZZQ_SQ_LASTMOD",
+    "ZZQ_SQ_PUBLISHER"
+   ],
+   "docProps/app.xml": [
+    "ZZQ_SQ_COMPANY",
+    "ZZQ_SQ_HL_USER"
+   ],
+   "word/comments.xml": [
+    "ZZQ_SQ_CM_AUTHOR",
+    "ZZQ_SQ_CM_TEXT"
+   ],
+   "word/_rels/document.xml.rels": [
+    "ZZQ_SQ_IMG_SITE",
+    "ZZQ_SQ_OLE_USER"
+   ]
+  },
+  "yazim": "yazildi (izli birakmadan)",
+  "sha_sonra": "dd6cc385b524ddabcfb9b610a111fa4a5f2e2970471f7d06b5338ae2107a77da",
+  "temiz": "r2-karisik-tirnak-temiz.docx",
+  "temiz_ZZQ": {
+   "word/document.xml": [
+    "ZZQ_IN_XML_COMMENT",
+    "ZZQ_SQ_CNVPR",
+    "ZZQ_SQ_DOCPR_NAME",
+    "ZZQ_XML_COMMENT"
+   ]
+  },
+  "temiz_KEEP": [
+   "KEEP_SQ_WEB"
+  ],
+  "ozgun_KEEP": [
+   "KEEP_SQ_WEB"
+  ],
+  "denetim_r1": {
+   "kalan_ZZQ": {
+    "word/document.xml": [
+     "ZZQ_IN_XML_COMMENT",
+     "ZZQ_SQ_CNVPR",
+     "ZZQ_SQ_DOCPR_NAME",
+     "ZZQ_XML_COMMENT"
+    ]
+   },
+   "kalan_rsid": {},
+   "kayip_GORUNUR": [],
+   "xml_hata": [],
+   "iliski_eksik": [],
+   "override_eksik": [],
+   "gorunur_fark": [],
+   "kaldirilan_parcalar": [
+    "word/comments.xml"
+   ],
+   "ozgun_ZZQ_sayisi": 17
+  },
+  "kalan_raporda_var_mi": {
+   "ZZQ_IN_XML_COMMENT": false,
+   "ZZQ_SQ_CNVPR": false,
+   "ZZQ_SQ_DOCPR_NAME": false,
+   "ZZQ_XML_COMMENT": false
+  },
+  "dis_iliskiler_temiz": [
+   "https://zzqkeep.example.com/KEEP_SQ_WEB",
+   "maskeli.invalid"
+  ],
+  "medya_ayni": {}
+ }
+}

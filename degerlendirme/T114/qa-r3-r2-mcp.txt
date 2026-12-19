@@ -1,0 +1,22 @@
+# QA r2 betiği test_qa_r2_mcp.py, T114 r3 kodu (36fc32f) üzerinde (2026-12-14 17:20 +0300); betik değiştirilmeden
+$ PYTHONPATH=. python -m pytest -p no:cacheprovider -s -v r2/betik/test_qa_r2_mcp.py --rootdir r2/betik
+============================= test session starts ==============================
+platform darwin -- Python 3.11.16, pytest-9.2.0, pluggy-1.7.0 -- ~/Desktop/Projects/arthur-mask/.venv/bin/python
+rootdir: ~/Desktop/ArthurLegal/arthurlegal-ofis/departments/quality-support/kanit/T114/r2/betik
+plugins: anyio-4.16.0
+collecting ... collected 4 items
+
+../arthurlegal-ofis/departments/quality-support/kanit/T114/r2/betik/test_qa_r2_mcp.py::test_mcp_r2[r2-dis-iliski.docx] 
+r2-dis-iliski.docx RAPOR durum=rapor | YAZ: {"durum": "temiz kopya yazıldı", "temiz_kopya": "r2-dis-iliski-temiz.docx", "yer": "özgün dosyanın yanında", "ozgun_degismedi": true, "temizlenen": {"belge_ozellikleri": ["Başlık", "Yazar", "Son kaydeden", "Düzeltme sayı
+PASSED
+../arthurlegal-ofis/departments/quality-support/kanit/T114/r2/betik/test_qa_r2_mcp.py::test_mcp_r2[r2-karisik-tirnak.docx] 
+r2-karisik-tirnak.docx RAPOR durum=rapor | YAZ: {"durum": "temiz kopya yazıldı", "temiz_kopya": "r2-karisik-tirnak-temiz.docx", "yer": "özgün dosyanın yanında", "ozgun_degismedi": true, "temizlenen": {"belge_ozellikleri": ["Yazar", "Son kaydeden", "Yayımcı", "Oluşturm
+PASSED
+../arthurlegal-ofis/departments/quality-support/kanit/T114/r2/betik/test_qa_r2_mcp.py::test_mcp_r2[r2-izli-tasima.docx] 
+r2-izli-tasima.docx RAPOR durum=rapor | YAZ: {"hata": "Belgede kabul edilmemiş izli değişiklik var. Önce Word'de kabul edin ya da reddedin; değişiklikleri bilerek bırakacaksanız bunu onaylayın."}
+PASSED
+../arthurlegal-ofis/departments/quality-support/kanit/T114/r2/betik/test_qa_r2_mcp.py::test_mcp_r2[r2-kapi-core-cdata.docx] 
+r2-kapi-core-cdata.docx RAPOR durum=rapor | YAZ: {"durum": "temiz kopya yazıldı", "temiz_kopya": "r2-kapi-core-cdata-temiz.docx", "yer": "özgün dosyanın yanında", "ozgun_degismedi": true, "temizlenen": {"belge_ozellikleri": ["Yazar"], "yorum": {"sayi": 0, "yazar_sayisi
+PASSED
+
+============================== 4 passed in 0.73s ===============================
