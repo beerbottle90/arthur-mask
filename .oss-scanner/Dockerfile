@@ -19,14 +19,16 @@ ENV DEBIAN_FRONTEND=noninteractive \
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git libgl1 libglib2.0-0 fonts-liberation \
     && rm -rf /var/lib/apt/lists/*
 
-# Torch'un CPU sürümü önce: GLiNER başka türlü GPU'lu büyük paketi çeker.
-RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch
+# Torch'un CPU sürümü önce: GLiNER başka türlü GPU'lu büyük paketi çeker. Sürüm kurulumdakiyle aynı
+# (paketleme/macos/gereksinimler.txt); sabitlenmemiş torch 2.16, GLiNER'in kullandığı torch.jit.script'i kaldırdı.
+RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.14.0
 
 # Tarayıcı sözleşmesi: depo imajda /src'de durur.
 COPY . /src
 WORKDIR /src
 
-RUN pip install --no-cache-dir -e ".[test,semantik,ocr]"
+# Bağımlılıklar kurulumdaki birebir sürümlerle: tarama, avukatın bilgisayarındaki paketleri görür.
+RUN pip install --no-cache-dir -c paketleme/macos/gereksinimler.txt -e ".[test,semantik,ocr]"
 
 RUN python -c "from huggingface_hub import hf_hub_download; from pathlib import Path; \
 M = {'urchade/gliner_multi_pii-v1': ('1fcf13e85f4eef5394e1fcd406cf2ca9ea82351d', ('.gitattributes', 'gliner_config.json', 'pytorch_model.bin', 'README.md')), \
