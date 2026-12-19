@@ -1232,7 +1232,9 @@ $("karsilastir-basla").addEventListener("click", async (o) => {
 // -- göndermeden önce temizle --------------------------------------------------------------------------
 // Rapor gerçek değerlerle yalnız bu ekranda görünür; dosya diske yazılmaz. Tarayıcı özgün dosyanın klasörünü bilmediği
 // için temiz kopya indirilir; Claude'dan istenirse (arthur_mask_gondermeden_once_temizle) özgünün yanına yazılır.
-const temiz = { dosya: null, rapor: null, mesgul: false, durum: null };
+// sira: her yeni dosyada artar; geç dönen eski rapor yeni dosyanın üstüne yazılmaz. rapor yalnız
+// raporDosya için geçerlidir: indirme, raporun ait olduğu dosyayı ve adını kullanır.
+const temiz = { dosya: null, rapor: null, raporDosya: null, sira: 0, mesgul: false, durum: null };
 
 // Durum satırı işlevle tutulur: dil değişince seçili dilde yeniden yazılır.
 function temizleDurumu(uret, hata = false) {
@@ -1292,7 +1294,9 @@ function temizRaporunuCiz() {
 
 async function temizlenecekDosya(dosyalar) {
   const dosya = dosyalar.find((d) => /\.docx$/i.test(d.name));
+  const sira = ++temiz.sira;
   temiz.rapor = null;
+  temiz.raporDosya = null;
   temizRaporunuCiz();
   if (!dosya) {
     if (dosyalar.length) temizleDurumu(() => cev("Göndermeden önce temizlik yalnız Word (.docx) dosyalarında yapılır."), true);
@@ -1301,17 +1305,24 @@ async function temizlenecekDosya(dosyalar) {
   temiz.dosya = dosya;
   temizYuvasiniCiz();
   temizleDurumu(() => cev("Dosya inceleniyor…"));
+  let rapor;
   try {
-    temiz.rapor = await api("POST", "/api/temizlik/rapor", dosya, { "X-Dosya-Adi": encodeURIComponent(dosya.name) });
-    temizleDurumu(temiz.rapor.bulgu_var ? () => cev("Dosyada bulunan gizli bilgiler aşağıda. Özgün dosyanız değişmedi.") : null);
+    rapor = await api("POST", "/api/temizlik/rapor", dosya, { "X-Dosya-Adi": encodeURIComponent(dosya.name) });
   } catch (hata) {
-    temizleDurumu(() => cev("Olmadı: {0}", hata.message), true);
+    if (sira === temiz.sira) temizleDurumu(() => cev("Olmadı: {0}", hata.message), true);
+    return;
   }
+  if (sira !== temiz.sira) return;   // bu arada başka dosya bırakıldı: eski rapor gösterilmez
+  temiz.rapor = rapor;
+  temiz.raporDosya = dosya;
+  temizleDurumu(rapor.bulgu_var ? () => cev("Dosyada bulunan gizli bilgiler aşağıda. Özgün dosyanız değişmedi.") : null);
   temizRaporunuCiz();
 }
 
 async function temizKopyayiIndir() {
-  if (!temiz.dosya || !temiz.rapor || temiz.mesgul) return;
+  if (!temiz.dosya || !temiz.rapor || temiz.mesgul || temiz.raporDosya !== temiz.dosya) return;
+  const dosya = temiz.raporDosya;
+  const rapor = temiz.rapor;
   const dugme = $("temizle-indir");
   temiz.mesgul = true;
   dugme.disabled = true;
@@ -1319,10 +1330,10 @@ async function temizKopyayiIndir() {
   try {
     const yanit = await fetch("/api/temizlik/kopya", {
       method: "POST",
-      body: temiz.dosya,
+      body: dosya,
       headers: {
         "X-Arthur-Mask": BELIRTEC,
-        "X-Dosya-Adi": encodeURIComponent(temiz.dosya.name),
+        "X-Dosya-Adi": encodeURIComponent(dosya.name),
         "X-Izli-Birak": $("temizle-izli") && $("temizle-izli").checked ? "1" : "0",
       },
     });
@@ -1332,12 +1343,12 @@ async function temizKopyayiIndir() {
       throw new Error(veri.hata ? cevS(veri.hata) : cev("İstek başarısız ({0})", yanit.status));
     }
     const adres = URL.createObjectURL(await yanit.blob());
-    const bag = el("a", { href: adres, download: temiz.rapor.temiz_ad, hidden: "" });
+    const bag = el("a", { href: adres, download: rapor.temiz_ad, hidden: "" });
     document.body.append(bag);
     bag.click();
     bag.remove();
     setTimeout(() => URL.revokeObjectURL(adres), 60_000);
-    const ad = temiz.rapor.temiz_ad;
+    const ad = rapor.temiz_ad;
     temizleDurumu(() => cev("Temiz kopya indirildi: {0}. Özgün dosyanız değişmedi; göndermeden önce Word'de açıp bakın.", ad));
   } catch (hata) {
     temizleDurumu(() => cev("Olmadı: {0}", hata.message), true);
