@@ -18,6 +18,7 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.request
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib import resources
@@ -141,7 +142,17 @@ class _Isleyici(BaseHTTPRequestHandler):
             return self._json(HTTPStatus.FORBIDDEN, {"hata": cevN("Köken reddedildi")})
         if not self._yetkili():
             return self._json(HTTPStatus.UNAUTHORIZED, {"hata": cevN("Belirteç eksik ya da yanlış")})
+        if yontem == "POST" and yol == "/api/devret":
+            devredildi = self.uygulama.devret()
+            return self._json(200 if devredildi else HTTPStatus.CONFLICT, {"devredildi": devredildi})
+        if not self.uygulama.istek_basladi():
+            return self._json(HTTPStatus.SERVICE_UNAVAILABLE, {"hata": cevN("Beklenmeyen hata; günlüğe bakın.")})
+        try:
+            self._api(yontem, adres, yol)
+        finally:
+            self.uygulama.istek_bitti()
 
+    def _api(self, yontem: str, adres, yol: str) -> None:
         islem = self.uygulama.islem
         parcalar = [unquote(p) for p in yol.split("/")[2:] if p]
         try:
@@ -311,6 +322,54 @@ class YerelSunucu:
         self.eklenti_kokenleri = set(eklenti_kokenleri)
         self._httpd: Optional[ThreadingHTTPServer] = None
         self._claude_kaydi = (0.0, False)
+        self._istek_kilidi = threading.Lock()
+        self._suren_istek = 0
+        self.devredildi = threading.Event()
+        self._durduruldu = threading.Event()
+
+    # -- arayüzün devri --------------------------------------------------------------------
+    def istek_basladi(self) -> bool:
+        with self._istek_kilidi:
+            if self.devredildi.is_set():
+                return False
+            self._suren_istek += 1
+            return True
+
+    def istek_bitti(self) -> None:
+        with self._istek_kilidi:
+            self._suren_istek -= 1
+
+    def devret(self) -> bool:
+        """Claude'un başlattığı köprü arayüzü istiyor. Yalnız başına açılmış arayüz, süren işi yoksa bırakır
+        (belgeler ve kararlar diskte olduğu için bir şey kaybolmaz); köprü hiçbir zaman bırakmaz."""
+        with self._istek_kilidi:
+            if self.kopru or self._suren_istek:
+                return False
+            self.devredildi.set()
+            return True
+
+    def _devir_iste(self) -> None:
+        istek = urllib.request.Request(f"{self.adres}api/devret", data=b"{}", method="POST",
+                                       headers={BELIRTEC_BASLIGI: self.belirtec})
+        try:
+            urllib.request.urlopen(istek, timeout=1.5).close()  # noqa: S310 - yerel adres
+        except OSError:
+            pass  # başka köprü (409), önceki sürüm (404) ya da kapanan süreç: sonraki turda yeniden denenir
+
+    def baslat_ya_da_devral(self, aralik: float = 3.0) -> bool:
+        """Köprü için: port doluysa arka planda bekler ve boşalınca arayüzü devralır. Yoksa portu tutan süreç
+        kapandığında arayüzü hiçbir köprü sunmazdı."""
+        if self.baslat():
+            return True
+
+        def _bekle():
+            while not self._durduruldu.is_set():
+                self._devir_iste()
+                if self._durduruldu.wait(aralik) or self.baslat(sessiz=True):
+                    return
+
+        threading.Thread(target=_bekle, name="arayuz-devri", daemon=True).start()
+        return False
 
     def _kurtarma_isareti(self):
         return uygulama_klasoru() / "kurtarma-saklandi"
@@ -355,12 +414,13 @@ class YerelSunucu:
             "guncelleme": guncelleme.bekleyen(),
         }
 
-    def baslat(self) -> bool:
+    def baslat(self, sessiz: bool = False) -> bool:
         """Portu alabilirse arka planda sunar; port doluysa (başka köprü sunuyor) False döner."""
         try:
             self._httpd = _TekSunucu(("127.0.0.1", self.port), _Isleyici)
         except OSError:
-            gunluk.info("Port %s dolu; arayüzü başka bir ArthurMask süreci sunuyor.", self.port)
+            if not sessiz:
+                gunluk.info("Port %s dolu; arayüzü başka bir ArthurMask süreci sunuyor.", self.port)
             return False
         self._httpd.daemon_threads = True
         self._httpd.uygulama = self  # type: ignore[attr-defined]
@@ -370,6 +430,7 @@ class YerelSunucu:
         return True
 
     def durdur(self) -> None:
+        self._durduruldu.set()
         if self._httpd:
             self._httpd.shutdown()
             self._httpd.server_close()

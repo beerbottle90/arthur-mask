@@ -1,9 +1,10 @@
 """Masaüstü kısayolu: ArthurMask'i tek tıkla açar.
 
 1. Arayüz zaten çalışıyorsa (Claude Desktop köprüyü başlatmışsa) tarayıcıda açar.
-2. Değilse Claude Desktop'u başlatır ve köprünün arayüzü açmasını bekler.
+2. Değilse Claude Desktop'u başlatır ve köprünün arayüzü açmasını bekler (macOS'ta Claude zaten açıksa kısa bekler).
 3. Claude Desktop yoksa ya da köprü gelmezse arayüzü bu süreçte yalnız başına sunar; belgeler
-   aynı klasöre yazıldığı için Claude Desktop sonradan açıldığında hepsini görür.
+   aynı klasöre yazıldığı için Claude Desktop sonradan açıldığında hepsini görür. macOS'ta arayüzü ayrı bir süreç
+   sunar ve uygulama kapanır: uygulama süreci açık kalırsa macOS simgeye yeniden basıldığında onu başlatmaz (-600).
 """
 
 import os
@@ -18,6 +19,14 @@ from .sunucu import BELIRTEC_BASLIGI, VARSAYILAN_PORT, belirtec_al
 
 ADRES = f"http://127.0.0.1:{VARSAYILAN_PORT}/"
 CLAUDE_KIMLIGI = "com.anthropic.claudefordesktop"
+CLAUDE_BEKLEME = 45.0  # Claude yeni açılıyor
+ARAYUZ_BEKLEME = 60.0  # yalnız başına arayüzün ilk açılışı
+DEVIR_BEKLEME = 8.0  # Claude zaten açık: köprüsü boş portu birkaç saniyede devralır (sunucu.baslat_ya_da_devral)
+ACILAMADI = {
+    "tr": "ArthurMask açılamadı. Bilgisayarı yeniden başlatıp ArthurMask'i tekrar açın.",
+    "az": "ArthurMask açılmadı. Kompüteri yenidən başladıb ArthurMask-ı təkrar açın.",
+    "en": "ArthurMask could not be opened. Restart the computer and open ArthurMask again.",
+}
 
 
 def arayuzu_ac() -> None:
@@ -100,6 +109,28 @@ def macos_hazirla() -> bool:
     return True
 
 
+def _bekle_ve_ac(sure: float) -> bool:
+    son = time.monotonic() + sure
+    while time.monotonic() < son:
+        time.sleep(0.5)
+        if arayuz_calisiyor():
+            arayuzu_ac()
+            return True
+    return False
+
+
+def _arayuz_sureci_baslat() -> None:
+    """Arayüzü uygulamadan bağımsız bir süreçte sunar; uygulama kapanınca o çalışmayı sürdürür."""
+    from .paket import kurulum_klasoru
+
+    if kurulum_klasoru() is None:  # kaynak koddan çalışma
+        arg = ["-m", "arthur_mask.kopru", "--yalniz-arayuz"]
+    else:
+        arg = ["-I", "-B", "-c", "import sys; from arthur_mask.kopru import main; sys.exit(main(['--yalniz-arayuz']))"]
+    subprocess.Popen([sys.executable, *arg], start_new_session=True, close_fds=True, stdin=subprocess.DEVNULL,
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
 def main() -> int:
     if sys.stderr is None:  # pythonw: konsol yok
         sys.stderr = open(os.devnull, "w", encoding="utf-8")
@@ -110,13 +141,19 @@ def main() -> int:
     if arayuz_calisiyor():
         arayuzu_ac()
         return 0
-    if claude_desktop_ac():
-        son = time.monotonic() + 45
-        while time.monotonic() < son:
-            time.sleep(1.5)
-            if arayuz_calisiyor():
-                arayuzu_ac()
-                return 0
+    if sys.platform == "darwin" and _claude_calisiyor():
+        if _bekle_ve_ac(DEVIR_BEKLEME):
+            return 0
+    elif claude_desktop_ac() and _bekle_ve_ac(CLAUDE_BEKLEME):
+        return 0
+    if sys.platform == "darwin":
+        _arayuz_sureci_baslat()
+        if _bekle_ve_ac(ARAYUZ_BEKLEME):
+            return 0
+        from .serit import tercihler
+
+        _macos_pencere(ACILAMADI.get(tercihler().get("dil"), ACILAMADI["tr"]))
+        return 1
     # Claude Desktop yok ya da köprüyü başlatmadı: arayüz bu süreçte sunulur.
     from . import kopru
 
