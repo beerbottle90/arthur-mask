@@ -16,6 +16,7 @@ import io
 import logging
 from dataclasses import dataclass, field
 from pathlib import Path
+from statistics import median
 from typing import List, Optional, Sequence, Tuple
 
 from .dil import cevN
@@ -124,8 +125,7 @@ class OcrMotoru:
         for kutu, metin, skor, kelimeler in zip(sonuc.boxes, sonuc.txts, sonuc.scores, kelime_sonuclari):
             xs, ys = [p[0] for p in kutu], [p[1] for p in kutu]
             satirlar.append((min(ys), min(xs), (int(min(xs)), int(min(ys)), int(max(xs)), int(max(ys))), metin, skor, kelimeler))
-        # Üstten alta, aynı satırda soldan sağa (satır yüksekliğinin yarısı tolerans).
-        satirlar.sort(key=lambda s: (round(s[0] / max(8, (s[2][3] - s[2][1]) * 0.6)), s[1]))
+        satirlar = _satir_sirasi(satirlar)
 
         sayfa = Sayfa(goruntu, guven=float(sum(s[4] for s in satirlar) / len(satirlar)))
         parcalar, imlec = [], 0
@@ -140,6 +140,25 @@ class OcrMotoru:
             imlec += len(metin) + 1
         sayfa.metin = "\n".join(parcalar)
         return sayfa
+
+
+def _satir_sirasi(satirlar: List[tuple]) -> List[tuple]:
+    """Üstten alta, aynı satırda soldan sağa.
+
+    Ölçü bütün sayfa için tektir: ortanca kutu yüksekliğinin yarısı. Dikey merkezi, satırın en
+    üstteki kutusuna bu ölçüden yakın olan kutular aynı satırdır.
+    """
+    def merkez(s):
+        return (s[2][1] + s[2][3]) / 2
+
+    tolerans = max(8, median(s[2][3] - s[2][1] for s in satirlar)) / 2
+    sira: List[List[tuple]] = []
+    for s in sorted(satirlar, key=merkez):
+        if sira and merkez(s) - merkez(sira[-1][0]) <= tolerans:
+            sira[-1].append(s)
+        else:
+            sira.append([s])
+    return [s for satir in sira for s in sorted(satir, key=lambda s: s[1])]
 
 
 def _sozcuklere_bol(metin: str, satir_kutusu, kelimeler) -> List[Sozcuk]:

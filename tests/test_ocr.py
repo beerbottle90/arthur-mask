@@ -1,6 +1,7 @@
 """Taranmış belge: yerel OCR, metin maskeleme ve görüntüye kalıcı etiket basma."""
 
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -10,6 +11,7 @@ pytest.importorskip("pypdfium2")
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
 from arthur_mask import belgeler  # noqa: E402
+from arthur_mask.goruntu import ETIKET_ZEMIN, OcrMotoru, maskeli_goruntu  # noqa: E402
 from arthur_mask.kasa import Kasa  # noqa: E402
 from arthur_mask.servis import maskele_belge  # noqa: E402
 
@@ -49,3 +51,42 @@ def test_taranmis_belge_maskelenir_ve_goruntuye_basilir(tmp_path, motor, uzanti,
     yeniden = belgeler.ac(hedef)
     for deger in ("12345678950", "U12345678", "Barbaros"):
         assert deger not in yeniden.metin, (deger, yeniden.metin)
+
+
+def _oku(*satirlar):
+    """(metin, x0, y0, x1, y1) satırlarını OCR sonucu gibi verir; okuyucunun kendisi çalışmaz, yalnız dizilim denenir."""
+    kutular = [[(x0, y0), (x1, y0), (x1, y1), (x0, y1)] for _, x0, y0, x1, y1 in satirlar]
+    sonuc = SimpleNamespace(boxes=kutular, txts=[s[0] for s in satirlar], scores=[0.99] * len(satirlar), word_results=None)
+    okuyucu = OcrMotoru.__new__(OcrMotoru)
+    okuyucu._ocr = lambda _: sonuc
+    return okuyucu.oku(Image.new("RGB", (1000, 600), "white"))
+
+
+def test_farkli_yukseklikte_ardisik_satirlar_yukaridan_asagi_dizilir():
+    sayfa = _oku(("KİRA SÖZLEŞMESİ", 100, 100, 500, 130),
+                 ("Kiraya veren: Deniz Örnek", 100, 150, 700, 200),
+                 ("Kiracı: Ada Deneme", 100, 215, 600, 245),
+                 ("Adres: Lale Sokak", 100, 262, 600, 306))
+    assert sayfa.metin.split("\n") == ["KİRA SÖZLEŞMESİ", "Kiraya veren: Deniz Örnek", "Kiracı: Ada Deneme", "Adres: Lale Sokak"]
+
+
+def test_yan_yana_iki_sutun_soldan_saga_dizilir():
+    # Sağ sütunun kutusu daha yüksek ve üst kenarı daha yukarıda; yine de aynı satırdır.
+    sayfa = _oku(("Taraflar", 100, 100, 300, 130),
+                 ("Ada Deneme", 520, 144, 800, 188),
+                 ("Kiracı", 100, 152, 300, 182),
+                 ("Lale Sokak", 520, 205, 800, 235),
+                 ("Adres", 100, 209, 300, 239))
+    assert sayfa.metin.split("\n") == ["Taraflar", "Kiracı", "Ada Deneme", "Adres", "Lale Sokak"]
+
+
+def test_dizilim_sozcuk_konumunu_ve_maskelenen_yeri_bozmaz():
+    sayfa = _oku(("Kira bedeli", 100, 100, 500, 130),
+                 ("Kiraya veren Deniz", 100, 150, 700, 200),
+                 ("Son satır", 100, 215, 600, 245))
+    assert all(sayfa.metin[s.bas:s.son] == s.metin for s in sayfa.sozcukler)
+    bas = sayfa.metin.index("Deniz")
+    maskeli = maskeli_goruntu(sayfa, [(bas, bas + len("Deniz"), "")])
+    assert maskeli.getpixel((620, 175)) == ETIKET_ZEMIN
+    for nokta in ((150, 175), (300, 115), (300, 230)):  # aynı satırın başı, üst ve alt satır
+        assert maskeli.getpixel(nokta) == (255, 255, 255)
