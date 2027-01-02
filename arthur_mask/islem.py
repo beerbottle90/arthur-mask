@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Dict, List, Optional, Sequence, Tuple
 
 from .dil import cevN
-from . import belgeler, docx, docx_yapi, surum, tutarlilik, udf
+from . import belgeler, docx, docx_yapi, surum, temizlik, tutarlilik, udf
 from .cikis import CikisDenetimi
 from .depo import Depo, simdi
 from .maskeleyici import ETIKET_DESENI, geri_acma_degisiklikleri, maskele
@@ -351,6 +351,71 @@ class Islem:
             "ozgun": gorunumler[0], "yeni": gorunumler[1], "cevap": {**meta, "ad": hedef.stem},
             "ozet": _sayim_metni(sayim), "uyarilar": uyarilar,
             "hazir": all(g["durum"] == DURUM_HAZIR for g in gorunumler),
+        }
+
+    # -- göndermeden önce temizle ----------------------------------------------------------------------
+    @staticmethod
+    def _temizlik_adi(dosya_adi: str) -> str:
+        ad = Path(dosya_adi).name
+        if Path(ad).suffix.lower() != ".docx":
+            raise IslemHatasi(cevN("Göndermeden önce temizlik yalnız Word (.docx) dosyalarında yapılır."))
+        return ad
+
+    def arayuz_temizlik_raporu(self, dosya_adi: str, veri: bytes) -> Dict:
+        """Avukatın kendi dosyasındaki gizli bilgi, gerçek değerleriyle (yalnız yerel arayüze). Dosya diske yazılmaz."""
+        ad = self._temizlik_adi(dosya_adi)
+        try:
+            rapor = temizlik.rapor(veri, ad)
+        except temizlik.TemizlikHatasi as hata:
+            raise IslemHatasi(str(hata)) from hata
+        return {**rapor, "temiz_ad": temizlik.temiz_ad(ad)}
+
+    def arayuz_temiz_kopya(self, dosya_adi: str, veri: bytes, izli_birak: bool) -> Tuple[bytes, str]:
+        """Temiz kopyanın baytları ve adı; tarayıcı indirir (tarayıcı özgün dosyanın klasörünü bilmez)."""
+        ad = self._temizlik_adi(dosya_adi)
+        try:
+            cikti, _ = temizlik.temizle(veri, ad, izli_birak)
+        except temizlik.TemizlikHatasi as hata:
+            raise IslemHatasi(str(hata)) from hata
+        return cikti, temizlik.temiz_ad(ad)
+
+    def _temizlenecek_yol(self, dosya: str) -> Path:
+        """Mutlak yol (avukatın bilgisayarındaki .docx) ya da etkin dosyadaki bir cevabın adı."""
+        aday = Path(str(dosya or "")).expanduser()
+        if aday.is_absolute():
+            yol = aday
+        else:
+            klasor_yolu = (self.depo.dosya_yolu(self._aktif()) / "cevaplar").resolve()
+            yol = (klasor_yolu / str(dosya)).resolve()
+            if yol.parent != klasor_yolu:
+                raise IslemHatasi("Dosya bulunamadı. Etkin dosyadaki bir cevabın adını ya da Word dosyasının tam yolunu verin.")
+        if yol.suffix.lower() != ".docx":
+            raise IslemHatasi("Göndermeden önce temizlik yalnız Word (.docx) dosyalarında yapılır.")
+        if not yol.is_file():
+            raise IslemHatasi("Dosya bulunamadı. Etkin dosyadaki bir cevabın adını ya da Word dosyasının tam yolunu verin.")
+        return yol
+
+    def mcp_temizle(self, dosya: str, yaz: bool = False, izli_degisiklikleri_birak: bool = False) -> Dict:
+        """Claude'a yalnız alan adları ve sayılar döner; değer, yazar adı, yol ve gizli metin dönmez."""
+        yol = self._temizlenecek_yol(dosya)
+        try:
+            if not yaz:
+                return {
+                    "durum": "rapor",
+                    "rapor": temizlik.maskeli_rapor(temizlik.rapor(yol.read_bytes(), yol.name)),
+                    "not": "İçerik maskelenmez; yalnız gizli bilgi temizlenir. Raporu avukata gösterin; onaylarsa yaz=true "
+                           "ile yeniden çağırın. Gerçek değerler (yazar adları, yollar) bu yanıtta yoktur.",
+                }
+            sonuc = temizlik.temiz_kopya_yaz(yol, izli_birak=bool(izli_degisiklikleri_birak))
+        except temizlik.TemizlikHatasi as hata:
+            raise IslemHatasi(str(hata)) from hata
+        return {
+            "durum": "temiz kopya yazıldı",
+            "temiz_kopya": sonuc["hedef"].name,
+            "yer": "özgün dosyanın yanında",
+            "ozgun_degismedi": sonuc["ozgun_sha256_once"] == sonuc["ozgun_sha256_sonra"],
+            "temizlenen": temizlik.maskeli_rapor(sonuc["rapor"]),
+            "not": "İçerik maskelenmedi: görünen metin özgünle aynıdır. İzli değişiklikler bırakıldıysa karşı taraf onları görür.",
         }
 
     def _hazir_kayit(self, klasor: str, kimlik: str) -> Dict:

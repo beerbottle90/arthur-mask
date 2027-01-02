@@ -1,0 +1,13 @@
+# QA r2 betikleri qa_r2_izli_ek.py ve qa_r2_normal.py, T114 r3 kodu (36fc32f) üzerinde (2026-12-14 17:20 +0300); betikler değiştirilmeden
+$ python r2/betik/qa_r2_izli_ek.py <worktree> <klasör>
+cellIns          izli_sayi=1 uyari_ilk='Belgede kabul edilmemiş 1 izli değişikli' yazim=reddedildi izsiz, izli birakarak yazildi kopyada_yazar=['Yazar 1'] kopyada_isaret=['cellIns']
+cellDel          izli_sayi=1 uyari_ilk='Belgede kabul edilmemiş 1 izli değişikli' yazim=reddedildi izsiz, izli birakarak yazildi kopyada_yazar=['Yazar 1'] kopyada_isaret=['cellDel']
+cellMerge        izli_sayi=1 uyari_ilk='Belgede kabul edilmemiş 1 izli değişikli' yazim=reddedildi izsiz, izli birakarak yazildi kopyada_yazar=['Yazar 1'] kopyada_isaret=['cellMerge']
+pmark_rPrChange  izli_sayi=1 uyari_ilk='Belgede kabul edilmemiş 1 izli değişikli' yazim=reddedildi izsiz, izli birakarak yazildi kopyada_yazar=['Yazar 1'] kopyada_isaret=['rPrChange']
+pmark_del        izli_sayi=1 uyari_ilk='Belgede kabul edilmemiş 1 izli değişikli' yazim=reddedildi izsiz, izli birakarak yazildi kopyada_yazar=['Yazar 1'] kopyada_isaret=['del']
+trPr_del         izli_sayi=1 uyari_ilk='Belgede kabul edilmemiş 1 izli değişikli' yazim=reddedildi izsiz, izli birakarak yazildi kopyada_yazar=['Yazar 1'] kopyada_isaret=['del']
+trPrChange       izli_sayi=1 uyari_ilk='Belgede kabul edilmemiş 1 izli değişikli' yazim=reddedildi izsiz, izli birakarak yazildi kopyada_yazar=['Yazar 1'] kopyada_isaret=['trPrChange']
+tblGridChange    izli_sayi=1 uyari_ilk='Belgede kabul edilmemiş 1 izli değişikli' yazim=reddedildi izsiz, izli birakarak yazildi kopyada_yazar=[] kopyada_isaret=['tblGridChange']
+$ python r2/betik/qa_r2_normal.py <worktree> <klasör>  (klasörde macOS textutil ile üretilmiş normal-textutil.docx)
+normal-pythondocx.docx: bulgu_var=True ozellik=['Başlık', 'Yazar', 'Açıklama', 'Son kaydeden', 'Düzeltme sayısı', 'Oluşturma tarihi', 'Son değiştirme tarihi', 'Şablon'] rsid={'sayi': 331} -> yazildi: normal-pythondocx-temiz.docx; kalan_ZZQ=[]; temiz_rapor_bulgu_var=False; sha_esit=True
+normal-textutil.docx: bulgu_var=False ozellik=[] rsid={'sayi': 0} -> yazildi: normal-textutil-temiz.docx; kalan_ZZQ=[]; temiz_rapor_bulgu_var=False; sha_esit=True

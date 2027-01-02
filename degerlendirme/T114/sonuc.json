@@ -1,0 +1,403 @@
+{
+ "ornek-izli.docx": {
+  "ozgun_rapor": {
+   "ad": "ornek-izli.docx",
+   "ozellikler": [
+    {
+     "alan": "Başlık",
+     "deger": "Gizli Başlık Deneme"
+    },
+    {
+     "alan": "Yazar",
+     "deger": "Deneme Yazarkişi"
+    },
+    {
+     "alan": "Anahtar sözcükler",
+     "deger": "anahtar-sozcuk-deneme"
+    },
+    {
+     "alan": "Açıklama",
+     "deger": "Açıklama deneme"
+    },
+    {
+     "alan": "Son kaydeden",
+     "deger": "Örnek Kaydedenkişi"
+    },
+    {
+     "alan": "Düzeltme sayısı",
+     "deger": "7"
+    },
+    {
+     "alan": "Oluşturma tarihi",
+     "deger": "2013-12-23T23:15:00Z"
+    },
+    {
+     "alan": "Son değiştirme tarihi",
+     "deger": "2013-12-23T23:15:00Z"
+    },
+    {
+     "alan": "Şablon",
+     "deger": "Normal.dotm"
+    },
+    {
+     "alan": "Yönetici",
+     "deger": "Yönetici Denemekişi"
+    },
+    {
+     "alan": "Şirket",
+     "deger": "Deneme Ortaklığı Hukuk Bürosu"
+    },
+    {
+     "alan": "Köprü tabanı",
+     "deger": "\\\\sunucu\\paylasim\\"
+    },
+    {
+     "alan": "Toplam düzenleme süresi (dakika)",
+     "deger": "412"
+    },
+    {
+     "alan": "Özel özellik: DosyaNo",
+     "deger": "DOSYA-2026-0077",
+     "ozel": true
+    }
+   ],
+   "yorumlar": {
+    "sayi": 1,
+    "yazarlar": [
+     "Yorumcu Denemekişi"
+    ]
+   },
+   "izli": {
+    "sayi": 2,
+    "yazarlar": [
+     "Değiştiren Denemekişi"
+    ]
+   },
+   "rsid": {
+    "sayi": 335
+   },
+   "gizli_metin": {
+    "sayi": 2,
+    "karakter": 29,
+    "ornekler": [
+     "GİZLİ-NOT-4711",
+     " ÜST-GİZLİ-0815"
+    ]
+   },
+   "ozel_xml": {
+    "sayi": 1
+   },
+   "yollar": [
+    {
+     "tur": "Yerel dosya bağlantısı",
+     "deger": "file:///C:/Users/deneme.avukat/Belgeler/ic-yazisma.docx"
+    },
+    {
+     "tur": "Şablon yolu",
+     "deger": "file:///C:/Users/deneme.avukat/AppData/Roaming/Microsoft/Templates/Buro%20Sablonu.dotm"
+    }
+   ],
+   "diger": [
+    {
+     "alan": "Küçük resim (ilk sayfanın görüntüsü)",
+     "sayi": 1
+    },
+    {
+     "alan": "Belge değişkenleri",
+     "sayi": 1
+    }
+   ],
+   "uyarilar": [
+    "Belgede kabul edilmemiş 2 izli değişiklik var: karşı taraf silinen ve eklenen metni görür. Göndermeden önce Word'de kabul edin ya da reddedin; ArthurMask değişiklikleri kendiliğinden kabul etmez."
+   ],
+   "bulgu_var": true
+  },
+  "claudea_giden_rapor": {
+   "belge_ozellikleri": [
+    "Başlık",
+    "Yazar",
+    "Anahtar sözcükler",
+    "Açıklama",
+    "Son kaydeden",
+    "Düzeltme sayısı",
+    "Oluşturma tarihi",
+    "Son değiştirme tarihi",
+    "Şablon",
+    "Yönetici",
+    "Şirket",
+    "Köprü tabanı",
+    "Toplam düzenleme süresi (dakika)",
+    "özel özellik (1)"
+   ],
+   "yorum": {
+    "sayi": 1,
+    "yazar_sayisi": 1
+   },
+   "kabul_edilmemis_izli_degisiklik": {
+    "sayi": 2,
+    "yazar_sayisi": 1
+   },
+   "duzeltme_kimligi_rsid": 335,
+   "gizli_metin": {
+    "run": 2,
+    "karakter": 29
+   },
+   "ozel_xml_parcasi": 1,
+   "sablon_ve_dis_yollar": {
+    "Yerel dosya bağlantısı": 1,
+    "Şablon yolu": 1
+   },
+   "diger": {
+    "Küçük resim (ilk sayfanın görüntüsü)": 1,
+    "Belge değişkenleri": 1
+   },
+   "uyarilar": [
+    "Belgede kabul edilmemiş 2 izli değişiklik var: karşı taraf silinen ve eklenen metni görür. Göndermeden önce Word'de kabul edin ya da reddedin; ArthurMask değişiklikleri kendiliğinden kabul etmez."
+   ],
+   "bulgu_var": true
+  },
+  "onaysiz_yazma": "yazılmadı: Belgede kabul edilmemiş izli değişiklik var. Önce Word'de kabul edin ya da reddedin; değişiklikleri bilerek bırakacaksanız bunu onaylayın.",
+  "temiz_kopya": "ornek-izli-temiz.docx",
+  "temiz_kopyanin_raporu": {
+   "ad": "ornek-izli-temiz.docx",
+   "ozellikler": [],
+   "yorumlar": {
+    "sayi": 0,
+    "yazarlar": []
+   },
+   "izli": {
+    "sayi": 2,
+    "yazarlar": [
+     "Yazar 1"
+    ]
+   },
+   "rsid": {
+    "sayi": 0
+   },
+   "gizli_metin": {
+    "sayi": 0,
+    "karakter": 0,
+    "ornekler": []
+   },
+   "ozel_xml": {
+    "sayi": 0
+   },
+   "yollar": [],
+   "diger": [],
+   "uyarilar": [
+    "Belgede kabul edilmemiş 2 izli değişiklik var: karşı taraf silinen ve eklenen metni görür. Göndermeden önce Word'de kabul edin ya da reddedin; ArthurMask değişiklikleri kendiliğinden kabul etmez."
+   ],
+   "bulgu_var": true
+  },
+  "ozgun_sha256_once": "1cfdafe24960406050bd82da08a0e219183619f1eeebfd23b89220375dd5d3e8",
+  "ozgun_sha256_sonra": "1cfdafe24960406050bd82da08a0e219183619f1eeebfd23b89220375dd5d3e8",
+  "ozgun_diskte_degismedi": true,
+  "gorunur_metin_ayni": true
+ },
+ "ornek-ek.docx": {
+  "ozgun_rapor": {
+   "ad": "ornek-ek.docx",
+   "ozellikler": [
+    {
+     "alan": "Başlık",
+     "deger": "Gizli Başlık Deneme"
+    },
+    {
+     "alan": "Yazar",
+     "deger": "Deneme Yazarkişi"
+    },
+    {
+     "alan": "Anahtar sözcükler",
+     "deger": "anahtar-sozcuk-deneme"
+    },
+    {
+     "alan": "Açıklama",
+     "deger": "Açıklama deneme"
+    },
+    {
+     "alan": "Son kaydeden",
+     "deger": "Örnek Kaydedenkişi"
+    },
+    {
+     "alan": "Düzeltme sayısı",
+     "deger": "7"
+    },
+    {
+     "alan": "Oluşturma tarihi",
+     "deger": "2013-12-23T23:15:00Z"
+    },
+    {
+     "alan": "Son değiştirme tarihi",
+     "deger": "2013-12-23T23:15:00Z"
+    },
+    {
+     "alan": "Şablon",
+     "deger": "Normal.dotm"
+    },
+    {
+     "alan": "Yönetici",
+     "deger": "Yönetici Denemekişi"
+    },
+    {
+     "alan": "Şirket",
+     "deger": "Deneme Ortaklığı Hukuk Bürosu"
+    },
+    {
+     "alan": "Köprü tabanı",
+     "deger": "\\\\sunucu\\paylasim\\"
+    },
+    {
+     "alan": "Toplam düzenleme süresi (dakika)",
+     "deger": "412"
+    },
+    {
+     "alan": "Özel özellik: DosyaNo",
+     "deger": "DOSYA-2026-0077",
+     "ozel": true
+    }
+   ],
+   "yorumlar": {
+    "sayi": 1,
+    "yazarlar": [
+     "Yorumcu Denemekişi"
+    ]
+   },
+   "izli": {
+    "sayi": 0,
+    "yazarlar": []
+   },
+   "rsid": {
+    "sayi": 335
+   },
+   "gizli_metin": {
+    "sayi": 2,
+    "karakter": 29,
+    "ornekler": [
+     "GİZLİ-NOT-4711",
+     " ÜST-GİZLİ-0815"
+    ]
+   },
+   "ozel_xml": {
+    "sayi": 1
+   },
+   "yollar": [
+    {
+     "tur": "Yerel dosya bağlantısı",
+     "deger": "file:///C:/Users/deneme.avukat/Belgeler/ic-yazisma.docx"
+    },
+    {
+     "tur": "Şablon yolu",
+     "deger": "file:///C:/Users/deneme.avukat/AppData/Roaming/Microsoft/Templates/Buro%20Sablonu.dotm"
+    }
+   ],
+   "diger": [
+    {
+     "alan": "Küçük resim (ilk sayfanın görüntüsü)",
+     "sayi": 1
+    },
+    {
+     "alan": "Belge değişkenleri",
+     "sayi": 1
+    },
+    {
+     "alan": "Görsel dosya adları",
+     "sayi": 1
+    },
+    {
+     "alan": "Düzenleme izinleri (kullanıcı adı)",
+     "sayi": 2
+    },
+    {
+     "alan": "Yazıcı ayarları (yazıcı adı)",
+     "sayi": 1
+    }
+   ],
+   "uyarilar": [
+    "Belgede 1 görsel var; görsellerin kendi içindeki bilgiler (fotoğrafın çekildiği yer, cihaz, yazar) temizlenmez."
+   ],
+   "bulgu_var": true
+  },
+  "claudea_giden_rapor": {
+   "belge_ozellikleri": [
+    "Başlık",
+    "Yazar",
+    "Anahtar sözcükler",
+    "Açıklama",
+    "Son kaydeden",
+    "Düzeltme sayısı",
+    "Oluşturma tarihi",
+    "Son değiştirme tarihi",
+    "Şablon",
+    "Yönetici",
+    "Şirket",
+    "Köprü tabanı",
+    "Toplam düzenleme süresi (dakika)",
+    "özel özellik (1)"
+   ],
+   "yorum": {
+    "sayi": 1,
+    "yazar_sayisi": 1
+   },
+   "kabul_edilmemis_izli_degisiklik": {
+    "sayi": 0,
+    "yazar_sayisi": 0
+   },
+   "duzeltme_kimligi_rsid": 335,
+   "gizli_metin": {
+    "run": 2,
+    "karakter": 29
+   },
+   "ozel_xml_parcasi": 1,
+   "sablon_ve_dis_yollar": {
+    "Yerel dosya bağlantısı": 1,
+    "Şablon yolu": 1
+   },
+   "diger": {
+    "Küçük resim (ilk sayfanın görüntüsü)": 1,
+    "Belge değişkenleri": 1,
+    "Görsel dosya adları": 1,
+    "Düzenleme izinleri (kullanıcı adı)": 2,
+    "Yazıcı ayarları (yazıcı adı)": 1
+   },
+   "uyarilar": [
+    "Belgede 1 görsel var; görsellerin kendi içindeki bilgiler (fotoğrafın çekildiği yer, cihaz, yazar) temizlenmez."
+   ],
+   "bulgu_var": true
+  },
+  "onaysiz_yazma": "yazıldı",
+  "temiz_kopya": "ornek-ek-temiz.docx",
+  "temiz_kopyanin_raporu": {
+   "ad": "ornek-ek-temiz.docx",
+   "ozellikler": [],
+   "yorumlar": {
+    "sayi": 0,
+    "yazarlar": []
+   },
+   "izli": {
+    "sayi": 0,
+    "yazarlar": []
+   },
+   "rsid": {
+    "sayi": 0
+   },
+   "gizli_metin": {
+    "sayi": 0,
+    "karakter": 0,
+    "ornekler": []
+   },
+   "ozel_xml": {
+    "sayi": 0
+   },
+   "yollar": [],
+   "diger": [],
+   "uyarilar": [
+    "Belgede 1 görsel var; görsellerin kendi içindeki bilgiler (fotoğrafın çekildiği yer, cihaz, yazar) temizlenmez."
+   ],
+   "bulgu_var": false
+  },
+  "ozgun_sha256_once": "c696b45676603d50514fb8ad4a75fb983c4052757501bcca1c9b417678c94fef",
+  "ozgun_sha256_sonra": "c696b45676603d50514fb8ad4a75fb983c4052757501bcca1c9b417678c94fef",
+  "ozgun_diskte_degismedi": true,
+  "gorunur_metin_ayni": true
+ }
+}

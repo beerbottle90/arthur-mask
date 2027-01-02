@@ -224,6 +224,15 @@ button.tam { width: 100%; margin-top: 8px; }
 .yuva span { font-size: 12.5px; color: var(--ikincil); overflow-wrap: anywhere; }
 .yuva:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--halka); }
 #yuva-degistir { min-width: 40px; padding: 0 10px; }
+
+/* ---- Göndermeden önce temizle ---- */
+.temizle h2 { margin-bottom: 6px; }
+.temizle .yuva { margin-top: 12px; }
+.temizle-rapor { margin-top: 8px; }
+.temizle-grup { margin-top: 12px; }
+.temizle-grup h3 { font-size: 14px; margin-bottom: 4px; }
+.temizle-liste { margin: 0; padding-left: 18px; font-size: 13px; overflow-wrap: anywhere; }
+.temizle-onay { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; flex-basis: 100%; }
 .cip.surum { background: var(--mavi-zemin); color: var(--mavi-metin); }
 
 /* ---- İç tutarlılık raporu ---- */

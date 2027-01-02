@@ -1,0 +1,77 @@
+# QA r2 betiği qa_r2_g1.py (maskeli kopya yolu), T114 r3 kodu (36fc32f) üzerinde (2026-12-14 17:20 +0300); betik değiştirilmeden
+$ python r2/betik/qa_r2_g1.py <worktree> r3 <klasör> r2-dis-iliski.docx
+{
+ "r3": {
+  "r2-dis-iliski.docx": {
+   "kalan_ZZQ": {
+    "word/document.xml": [
+     "ZZQ_INCPIC_SITE",
+     "ZZQ_SDT_ALIAS",
+     "ZZQ_SDT_TAG"
+    ],
+    "word/settings.xml": [
+     "ZZQ_MM_CONN_USER",
+     "ZZQ_MM_QUERY_USER",
+     "ZZQ_SCHEMA_URI",
+     "ZZQ_UDL_USER"
+    ],
+    "docProps/core.xml": [
+     "ZZQ_CORE_COVERAGE",
+     "ZZQ_CORE_FORMAT",
+     "ZZQ_CORE_RELATION",
+     "ZZQ_CORE_RIGHTS",
+     "ZZQ_CORE_SOURCE",
+     "ZZQ_CORE_TYPE",
+     "ZZQ_CORE_VERSION"
+    ],
+    "word/glossary/document.xml": [
+     "ZZQ_GLOSS_CLIENT",
+     "ZZQ_GLOSS_NAME",
+     "ZZQ_GLOSS_TEXT"
+    ],
+    "customXml/item1.xml": [
+     "ZZQ_SP_ACCOUNTID",
+     "ZZQ_SP_DISPLAYNAME",
+     "ZZQ_SP_DOSYANO"
+    ],
+    "word/comments.xml": [
+     "ZZQ_CM_TEXT"
+    ],
+    "word/webextensions/webextension1.xml": [
+     "ZZQ_WEBEXT_MATTER",
+     "ZZQ_WEBEXT_USER"
+    ],
+    "_xmlsignatures/sig1.xml": [
+     "ZZQ_SIGNER_COMMENT",
+     "ZZQ_SIGNER_NAME",
+     "ZZQ_SIGNER_ORG"
+    ]
+   },
+   "kopru_hedefleri": [
+    [
+     "word/_rels/document.xml.rels",
+     "https://zzqkeep.example.com/KEEP_HTTPS_LINK"
+    ],
+    [
+     "word/_rels/document.xml.rels",
+     "mailto:maskeli@example.invalid"
+    ],
+    [
+     "word/_rels/document.xml.rels",
+     "maskeli.invalid"
+    ],
+    [
+     "word/_rels/document.xml.rels",
+     "maskeli.invalid"
+    ],
+    [
+     "word/_rels/document.xml.rels",
+     "maskeli.invalid"
+    ]
+   ]
+  }
+ }
+}
+
+# Karşılaştırma: aynı betik a810092 koduyla; iki maskeli kopyada yalnız word/document.xml farklı ve fark yalnız
+# wp15:webVideoPr embeddedHtml özniteliğinin silinmesi (öteki bütün parçalar bayt bayt aynı). a810092'de kalan fazladan işaret: ZZQ_VIDEO_HTML_USER

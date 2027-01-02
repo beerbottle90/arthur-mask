@@ -1,0 +1,1079 @@
+{
+ "qa-izli.docx": {
+  "sha_once": "74743395533ce298dbe33b87a5c455a5cbe4b0769acc7187d12ab7de1ff18f80",
+  "rapor": {
+   "ad": "qa-izli.docx",
+   "ozellikler": [
+    {
+     "alan": "Başlık",
+     "deger": "ZZQ_CORE_TITLE"
+    },
+    {
+     "alan": "Konu",
+     "deger": "ZZQ_CORE_SUBJECT"
+    },
+    {
+     "alan": "Yazar",
+     "deger": "ZZQ_CORE_CREATOR"
+    },
+    {
+     "alan": "Anahtar sözcükler",
+     "deger": "ZZQ_CORE_KEYWORDS"
+    },
+    {
+     "alan": "Açıklama",
+     "deger": "ZZQ_CORE_DESCRIPTION"
+    },
+    {
+     "alan": "Son kaydeden",
+     "deger": "ZZQ_CORE_LASTMODBY"
+    },
+    {
+     "alan": "Kategori",
+     "deger": "ZZQ_CORE_CATEGORY"
+    },
+    {
+     "alan": "Durum",
+     "deger": "ZZQ_CORE_STATUS"
+    },
+    {
+     "alan": "Tanımlayıcı",
+     "deger": "ZZQ_CORE_IDENTIFIER"
+    },
+    {
+     "alan": "Düzeltme sayısı",
+     "deger": "4242"
+    },
+    {
+     "alan": "Son yazdırma",
+     "deger": "2019-03-17T08:09:00Z"
+    },
+    {
+     "alan": "Oluşturma tarihi",
+     "deger": "2019-03-15T07:01:00Z"
+    },
+    {
+     "alan": "Son değiştirme tarihi",
+     "deger": "2019-03-16T07:02:00Z"
+    },
+    {
+     "alan": "Şablon",
+     "deger": "ZZQ_APP_TEMPLATE.dotm"
+    },
+    {
+     "alan": "Yönetici",
+     "deger": "ZZQ_APP_MANAGER"
+    },
+    {
+     "alan": "Şirket",
+     "deger": "ZZQ_APP_COMPANY"
+    },
+    {
+     "alan": "Köprü tabanı",
+     "deger": "ZZQ_APP_HLINKBASE"
+    },
+    {
+     "alan": "Toplam düzenleme süresi (dakika)",
+     "deger": "777"
+    },
+    {
+     "alan": "Bölüm başlıkları",
+     "deger": "ZZQ_APP_TITLEPART"
+    },
+    {
+     "alan": "Köprü adres listesi",
+     "deger": "file:///C:\\Users\\ZZQ_HLINKS_USER\\Dava\\ZZQ_HLINKS_FILE.docx"
+    },
+    {
+     "alan": "Özel özellik: ZZQ_CUSTOM_NAME",
+     "deger": "ZZQ_CUSTOM_VALUE",
+     "ozel": true
+    },
+    {
+     "alan": "Özel özellik: ZZQ_CUSTOM_NAME2",
+     "deger": "9911",
+     "ozel": true
+    }
+   ],
+   "yorumlar": {
+    "sayi": 2,
+    "yazarlar": [
+     "ZZQ_COMMENT_AUTHOR",
+     "ZZQ_REPLY_AUTHOR"
+    ]
+   },
+   "izli": {
+    "sayi": 7,
+    "yazarlar": [
+     "ZZQ_NUM_RPRCHANGE_AUTHOR",
+     "ZZQ_HDR_INS_AUTHOR",
+     "ZZQ_FN_INS_AUTHOR",
+     "ZZQ_PPRCHANGE_AUTHOR",
+     "ZZQ_INS_AUTHOR",
+     "ZZQ_DEL_AUTHOR",
+     "ZZQ_RPRCHANGE_AUTHOR"
+    ]
+   },
+   "rsid": {
+    "sayi": 106
+   },
+   "gizli_metin": {
+    "sayi": 6,
+    "karakter": 101,
+    "ornekler": [
+     "ZZQ_HIDDEN_HEADER",
+     "ZZQ_HIDDEN_FOOTER",
+     "ZZQ_HIDDEN_FOOTNOTE"
+    ]
+   },
+   "ozel_xml": {
+    "sayi": 1
+   },
+   "yollar": [
+    {
+     "tur": "Şablon yolu",
+     "deger": "file:///C:\\Users\\ZZQ_TPL_USER\\AppData\\Roaming\\Microsoft\\Templates\\ZZQ_TPL_FILE.dotm"
+    },
+    {
+     "tur": "Yerel dosya bağlantısı",
+     "deger": "file:///\\\\ZZQSERVER\\ZZQ_UNC_SHARE\\ic_yazi.docx"
+    },
+    {
+     "tur": "Dış kaynak yolu",
+     "deger": "file:///C:\\Users\\ZZQ_LINKIMG_USER\\Pictures\\ZZQ_LINKIMG.png"
+    }
+   ],
+   "diger": [
+    {
+     "alan": "Küçük resim (ilk sayfanın görüntüsü)",
+     "sayi": 1
+    },
+    {
+     "alan": "Belge değişkenleri",
+     "sayi": 1
+    },
+    {
+     "alan": "Görsellerin alternatif metni",
+     "sayi": 6
+    },
+    {
+     "alan": "Görsel dosya adları",
+     "sayi": 4
+    },
+    {
+     "alan": "Düzenleme izinleri (kullanıcı adı)",
+     "sayi": 2
+    },
+    {
+     "alan": "Yazıcı ayarları (yazıcı adı)",
+     "sayi": 1
+    }
+   ],
+   "uyarilar": [
+    "Belgede kabul edilmemiş 7 izli değişiklik var: karşı taraf silinen ve eklenen metni görür. Göndermeden önce Word'de kabul edin ya da reddedin; ArthurMask değişiklikleri kendiliğinden kabul etmez.",
+    "1 alan kodunda bu bilgisayardaki bir dosya yolu geçiyor. Alan kodu belgenin içeriğidir ve temizlenmez; Word'de alan kodlarını gösterip kontrol edin.",
+    "Bazı biçemler metni gizliyor. Biçemle gizlenen metin temizlenmez; Word'de gizli metni gösterip kontrol edin.",
+    "Belgede 1 görsel var; görsellerin kendi içindeki bilgiler (fotoğrafın çekildiği yer, cihaz, yazar) temizlenmez."
+   ],
+   "bulgu_var": true
+  },
+  "maskeli_rapor": {
+   "belge_ozellikleri": [
+    "Başlık",
+    "Konu",
+    "Yazar",
+    "Anahtar sözcükler",
+    "Açıklama",
+    "Son kaydeden",
+    "Kategori",
+    "Durum",
+    "Tanımlayıcı",
+    "Düzeltme sayısı",
+    "Son yazdırma",
+    "Oluşturma tarihi",
+    "Son değiştirme tarihi",
+    "Şablon",
+    "Yönetici",
+    "Şirket",
+    "Köprü tabanı",
+    "Toplam düzenleme süresi (dakika)",
+    "Bölüm başlıkları",
+    "Köprü adres listesi",
+    "özel özellik (2)"
+   ],
+   "yorum": {
+    "sayi": 2,
+    "yazar_sayisi": 2
+   },
+   "kabul_edilmemis_izli_degisiklik": {
+    "sayi": 7,
+    "yazar_sayisi": 7
+   },
+   "duzeltme_kimligi_rsid": 106,
+   "gizli_metin": {
+    "run": 6,
+    "karakter": 101
+   },
+   "ozel_xml_parcasi": 1,
+   "sablon_ve_dis_yollar": {
+    "Şablon yolu": 1,
+    "Yerel dosya bağlantısı": 1,
+    "Dış kaynak yolu": 1
+   },
+   "diger": {
+    "Küçük resim (ilk sayfanın görüntüsü)": 1,
+    "Belge değişkenleri": 1,
+    "Görsellerin alternatif metni": 6,
+    "Görsel dosya adları": 4,
+    "Düzenleme izinleri (kullanıcı adı)": 2,
+    "Yazıcı ayarları (yazıcı adı)": 1
+   },
+   "uyarilar": [
+    "Belgede kabul edilmemiş 7 izli değişiklik var: karşı taraf silinen ve eklenen metni görür. Göndermeden önce Word'de kabul edin ya da reddedin; ArthurMask değişiklikleri kendiliğinden kabul etmez.",
+    "1 alan kodunda bu bilgisayardaki bir dosya yolu geçiyor. Alan kodu belgenin içeriğidir ve temizlenmez; Word'de alan kodlarını gösterip kontrol edin.",
+    "Bazı biçemler metni gizliyor. Biçemle gizlenen metin temizlenmez; Word'de gizli metni gösterip kontrol edin.",
+    "Belgede 1 görsel var; görsellerin kendi içindeki bilgiler (fotoğrafın çekildiği yer, cihaz, yazar) temizlenmez."
+   ],
+   "bulgu_var": true
+  },
+  "maskeli_rapor_ZZQ": [],
+  "izli_birakmadan": "REDDEDILDI: Belgede kabul edilmemiş izli değişiklik var. Önce Word'de kabul edin ya da reddedin; değişiklikleri bilerek bırakacaksanız bunu onaylayın.",
+  "izli_birakarak": "yazildi: qa-izli-temiz.docx",
+  "sha_sonra": "74743395533ce298dbe33b87a5c455a5cbe4b0769acc7187d12ab7de1ff18f80",
+  "temiz": "qa-izli-temiz.docx",
+  "denetim": {
+   "kalan_ZZQ": {
+    "word/styles.xml": [
+     "ZZQ",
+     "ZZQGizliBicem"
+    ],
+    "word/document.xml": [
+     "ZZQGizliBicem",
+     "ZZQ_FIELD_USER",
+     "ZZQ_STYLE_HIDDEN"
+    ]
+   },
+   "kalan_rsid": {},
+   "kayip_GORUNUR": [],
+   "xml_hata": [],
+   "iliski_eksik": [],
+   "override_eksik": [],
+   "gorunur_fark": [],
+   "kaldirilan_parcalar": [
+    "customXml/_rels/item1.xml.rels",
+    "customXml/item1.xml",
+    "customXml/itemProps1.xml",
+    "docProps/thumbnail.jpeg",
+    "word/comments.xml",
+    "word/commentsExtended.xml",
+    "word/commentsIds.xml",
+    "word/people.xml",
+    "word/printerSettings/printerSettings1.bin"
+   ],
+   "ozgun_ZZQ_sayisi": 68
+  },
+  "temiz_rapor_bulgu_var": true
+ },
+ "qa-sablon-http.docx": {
+  "sha_once": "c1fd04a1d2c7e01bb2ee3783c973525a6c78443e1a038b025af0230186730fcf",
+  "rapor": {
+   "ad": "qa-sablon-http.docx",
+   "ozellikler": [
+    {
+     "alan": "Başlık",
+     "deger": "ZZQ_CORE_TITLE"
+    },
+    {
+     "alan": "Konu",
+     "deger": "ZZQ_CORE_SUBJECT"
+    },
+    {
+     "alan": "Yazar",
+     "deger": "ZZQ_CORE_CREATOR"
+    },
+    {
+     "alan": "Anahtar sözcükler",
+     "deger": "ZZQ_CORE_KEYWORDS"
+    },
+    {
+     "alan": "Açıklama",
+     "deger": "ZZQ_CORE_DESCRIPTION"
+    },
+    {
+     "alan": "Son kaydeden",
+     "deger": "ZZQ_CORE_LASTMODBY"
+    },
+    {
+     "alan": "Kategori",
+     "deger": "ZZQ_CORE_CATEGORY"
+    },
+    {
+     "alan": "Durum",
+     "deger": "ZZQ_CORE_STATUS"
+    },
+    {
+     "alan": "Tanımlayıcı",
+     "deger": "ZZQ_CORE_IDENTIFIER"
+    },
+    {
+     "alan": "Düzeltme sayısı",
+     "deger": "4242"
+    },
+    {
+     "alan": "Son yazdırma",
+     "deger": "2019-03-17T08:09:00Z"
+    },
+    {
+     "alan": "Oluşturma tarihi",
+     "deger": "2019-03-15T07:01:00Z"
+    },
+    {
+     "alan": "Son değiştirme tarihi",
+     "deger": "2019-03-16T07:02:00Z"
+    },
+    {
+     "alan": "Şablon",
+     "deger": "ZZQ_APP_TEMPLATE.dotm"
+    },
+    {
+     "alan": "Yönetici",
+     "deger": "ZZQ_APP_MANAGER"
+    },
+    {
+     "alan": "Şirket",
+     "deger": "ZZQ_APP_COMPANY"
+    },
+    {
+     "alan": "Köprü tabanı",
+     "deger": "ZZQ_APP_HLINKBASE"
+    },
+    {
+     "alan": "Toplam düzenleme süresi (dakika)",
+     "deger": "777"
+    },
+    {
+     "alan": "Bölüm başlıkları",
+     "deger": "ZZQ_APP_TITLEPART"
+    },
+    {
+     "alan": "Köprü adres listesi",
+     "deger": "file:///C:\\Users\\ZZQ_HLINKS_USER\\Dava\\ZZQ_HLINKS_FILE.docx"
+    },
+    {
+     "alan": "Özel özellik: ZZQ_CUSTOM_NAME",
+     "deger": "ZZQ_CUSTOM_VALUE",
+     "ozel": true
+    },
+    {
+     "alan": "Özel özellik: ZZQ_CUSTOM_NAME2",
+     "deger": "9911",
+     "ozel": true
+    }
+   ],
+   "yorumlar": {
+    "sayi": 2,
+    "yazarlar": [
+     "ZZQ_COMMENT_AUTHOR",
+     "ZZQ_REPLY_AUTHOR"
+    ]
+   },
+   "izli": {
+    "sayi": 0,
+    "yazarlar": []
+   },
+   "rsid": {
+    "sayi": 94
+   },
+   "gizli_metin": {
+    "sayi": 6,
+    "karakter": 101,
+    "ornekler": [
+     "ZZQ_HIDDEN_HEADER",
+     "ZZQ_HIDDEN_FOOTER",
+     "ZZQ_HIDDEN_FOOTNOTE"
+    ]
+   },
+   "ozel_xml": {
+    "sayi": 1
+   },
+   "yollar": [
+    {
+     "tur": "Şablon yolu",
+     "deger": "https://zzqburo.sharepoint.com/sites/ZZQ_SP_SITE/Sablonlar/ZZQ_SP_TEMPLATE.dotx"
+    },
+    {
+     "tur": "Yerel dosya bağlantısı",
+     "deger": "file:///\\\\ZZQSERVER\\ZZQ_UNC_SHARE\\ic_yazi.docx"
+    },
+    {
+     "tur": "Dış kaynak yolu",
+     "deger": "file:///C:\\Users\\ZZQ_LINKIMG_USER\\Pictures\\ZZQ_LINKIMG.png"
+    }
+   ],
+   "diger": [
+    {
+     "alan": "Küçük resim (ilk sayfanın görüntüsü)",
+     "sayi": 1
+    },
+    {
+     "alan": "Belge değişkenleri",
+     "sayi": 1
+    },
+    {
+     "alan": "Görsellerin alternatif metni",
+     "sayi": 6
+    },
+    {
+     "alan": "Görsel dosya adları",
+     "sayi": 4
+    },
+    {
+     "alan": "Düzenleme izinleri (kullanıcı adı)",
+     "sayi": 2
+    },
+    {
+     "alan": "Yazıcı ayarları (yazıcı adı)",
+     "sayi": 1
+    }
+   ],
+   "uyarilar": [
+    "1 alan kodunda bu bilgisayardaki bir dosya yolu geçiyor. Alan kodu belgenin içeriğidir ve temizlenmez; Word'de alan kodlarını gösterip kontrol edin.",
+    "Bazı biçemler metni gizliyor. Biçemle gizlenen metin temizlenmez; Word'de gizli metni gösterip kontrol edin.",
+    "Belgede 1 görsel var; görsellerin kendi içindeki bilgiler (fotoğrafın çekildiği yer, cihaz, yazar) temizlenmez."
+   ],
+   "bulgu_var": true
+  },
+  "maskeli_rapor": {
+   "belge_ozellikleri": [
+    "Başlık",
+    "Konu",
+    "Yazar",
+    "Anahtar sözcükler",
+    "Açıklama",
+    "Son kaydeden",
+    "Kategori",
+    "Durum",
+    "Tanımlayıcı",
+    "Düzeltme sayısı",
+    "Son yazdırma",
+    "Oluşturma tarihi",
+    "Son değiştirme tarihi",
+    "Şablon",
+    "Yönetici",
+    "Şirket",
+    "Köprü tabanı",
+    "Toplam düzenleme süresi (dakika)",
+    "Bölüm başlıkları",
+    "Köprü adres listesi",
+    "özel özellik (2)"
+   ],
+   "yorum": {
+    "sayi": 2,
+    "yazar_sayisi": 2
+   },
+   "kabul_edilmemis_izli_degisiklik": {
+    "sayi": 0,
+    "yazar_sayisi": 0
+   },
+   "duzeltme_kimligi_rsid": 94,
+   "gizli_metin": {
+    "run": 6,
+    "karakter": 101
+   },
+   "ozel_xml_parcasi": 1,
+   "sablon_ve_dis_yollar": {
+    "Şablon yolu": 1,
+    "Yerel dosya bağlantısı": 1,
+    "Dış kaynak yolu": 1
+   },
+   "diger": {
+    "Küçük resim (ilk sayfanın görüntüsü)": 1,
+    "Belge değişkenleri": 1,
+    "Görsellerin alternatif metni": 6,
+    "Görsel dosya adları": 4,
+    "Düzenleme izinleri (kullanıcı adı)": 2,
+    "Yazıcı ayarları (yazıcı adı)": 1
+   },
+   "uyarilar": [
+    "1 alan kodunda bu bilgisayardaki bir dosya yolu geçiyor. Alan kodu belgenin içeriğidir ve temizlenmez; Word'de alan kodlarını gösterip kontrol edin.",
+    "Bazı biçemler metni gizliyor. Biçemle gizlenen metin temizlenmez; Word'de gizli metni gösterip kontrol edin.",
+    "Belgede 1 görsel var; görsellerin kendi içindeki bilgiler (fotoğrafın çekildiği yer, cihaz, yazar) temizlenmez."
+   ],
+   "bulgu_var": true
+  },
+  "maskeli_rapor_ZZQ": [],
+  "izli_birakmadan": "yazildi: qa-sablon-http-temiz.docx",
+  "sha_sonra": "c1fd04a1d2c7e01bb2ee3783c973525a6c78443e1a038b025af0230186730fcf",
+  "temiz": "qa-sablon-http-temiz.docx",
+  "denetim": {
+   "kalan_ZZQ": {
+    "word/styles.xml": [
+     "ZZQ",
+     "ZZQGizliBicem"
+    ],
+    "word/document.xml": [
+     "ZZQGizliBicem",
+     "ZZQ_FIELD_USER",
+     "ZZQ_STYLE_HIDDEN"
+    ]
+   },
+   "kalan_rsid": {},
+   "kayip_GORUNUR": [],
+   "xml_hata": [],
+   "iliski_eksik": [],
+   "override_eksik": [],
+   "gorunur_fark": [],
+   "kaldirilan_parcalar": [
+    "customXml/_rels/item1.xml.rels",
+    "customXml/item1.xml",
+    "customXml/itemProps1.xml",
+    "docProps/thumbnail.jpeg",
+    "word/comments.xml",
+    "word/commentsExtended.xml",
+    "word/commentsIds.xml",
+    "word/people.xml",
+    "word/printerSettings/printerSettings1.bin"
+   ],
+   "ozgun_ZZQ_sayisi": 61
+  },
+  "temiz_rapor_bulgu_var": false
+ },
+ "qa-tam.docx": {
+  "sha_once": "17707a86181f9bd92460c2e8880c6b0c1c2751c4a25a32222fb965bfbdbdba70",
+  "rapor": {
+   "ad": "qa-tam.docx",
+   "ozellikler": [
+    {
+     "alan": "Başlık",
+     "deger": "ZZQ_CORE_TITLE"
+    },
+    {
+     "alan": "Konu",
+     "deger": "ZZQ_CORE_SUBJECT"
+    },
+    {
+     "alan": "Yazar",
+     "deger": "ZZQ_CORE_CREATOR"
+    },
+    {
+     "alan": "Anahtar sözcükler",
+     "deger": "ZZQ_CORE_KEYWORDS"
+    },
+    {
+     "alan": "Açıklama",
+     "deger": "ZZQ_CORE_DESCRIPTION"
+    },
+    {
+     "alan": "Son kaydeden",
+     "deger": "ZZQ_CORE_LASTMODBY"
+    },
+    {
+     "alan": "Kategori",
+     "deger": "ZZQ_CORE_CATEGORY"
+    },
+    {
+     "alan": "Durum",
+     "deger": "ZZQ_CORE_STATUS"
+    },
+    {
+     "alan": "Tanımlayıcı",
+     "deger": "ZZQ_CORE_IDENTIFIER"
+    },
+    {
+     "alan": "Düzeltme sayısı",
+     "deger": "4242"
+    },
+    {
+     "alan": "Son yazdırma",
+     "deger": "2019-03-17T08:09:00Z"
+    },
+    {
+     "alan": "Oluşturma tarihi",
+     "deger": "2019-03-15T07:01:00Z"
+    },
+    {
+     "alan": "Son değiştirme tarihi",
+     "deger": "2019-03-16T07:02:00Z"
+    },
+    {
+     "alan": "Şablon",
+     "deger": "ZZQ_APP_TEMPLATE.dotm"
+    },
+    {
+     "alan": "Yönetici",
+     "deger": "ZZQ_APP_MANAGER"
+    },
+    {
+     "alan": "Şirket",
+     "deger": "ZZQ_APP_COMPANY"
+    },
+    {
+     "alan": "Köprü tabanı",
+     "deger": "ZZQ_APP_HLINKBASE"
+    },
+    {
+     "alan": "Toplam düzenleme süresi (dakika)",
+     "deger": "777"
+    },
+    {
+     "alan": "Bölüm başlıkları",
+     "deger": "ZZQ_APP_TITLEPART"
+    },
+    {
+     "alan": "Köprü adres listesi",
+     "deger": "file:///C:\\Users\\ZZQ_HLINKS_USER\\Dava\\ZZQ_HLINKS_FILE.docx"
+    },
+    {
+     "alan": "Özel özellik: ZZQ_CUSTOM_NAME",
+     "deger": "ZZQ_CUSTOM_VALUE",
+     "ozel": true
+    },
+    {
+     "alan": "Özel özellik: ZZQ_CUSTOM_NAME2",
+     "deger": "9911",
+     "ozel": true
+    }
+   ],
+   "yorumlar": {
+    "sayi": 2,
+    "yazarlar": [
+     "ZZQ_COMMENT_AUTHOR",
+     "ZZQ_REPLY_AUTHOR"
+    ]
+   },
+   "izli": {
+    "sayi": 0,
+    "yazarlar": []
+   },
+   "rsid": {
+    "sayi": 94
+   },
+   "gizli_metin": {
+    "sayi": 6,
+    "karakter": 101,
+    "ornekler": [
+     "ZZQ_HIDDEN_HEADER",
+     "ZZQ_HIDDEN_FOOTER",
+     "ZZQ_HIDDEN_FOOTNOTE"
+    ]
+   },
+   "ozel_xml": {
+    "sayi": 1
+   },
+   "yollar": [
+    {
+     "tur": "Şablon yolu",
+     "deger": "file:///C:\\Users\\ZZQ_TPL_USER\\AppData\\Roaming\\Microsoft\\Templates\\ZZQ_TPL_FILE.dotm"
+    },
+    {
+     "tur": "Yerel dosya bağlantısı",
+     "deger": "file:///\\\\ZZQSERVER\\ZZQ_UNC_SHARE\\ic_yazi.docx"
+    },
+    {
+     "tur": "Dış kaynak yolu",
+     "deger": "file:///C:\\Users\\ZZQ_LINKIMG_USER\\Pictures\\ZZQ_LINKIMG.png"
+    }
+   ],
+   "diger": [
+    {
+     "alan": "Küçük resim (ilk sayfanın görüntüsü)",
+     "sayi": 1
+    },
+    {
+     "alan": "Belge değişkenleri",
+     "sayi": 1
+    },
+    {
+     "alan": "Görsellerin alternatif metni",
+     "sayi": 6
+    },
+    {
+     "alan": "Görsel dosya adları",
+     "sayi": 4
+    },
+    {
+     "alan": "Düzenleme izinleri (kullanıcı adı)",
+     "sayi": 2
+    },
+    {
+     "alan": "Yazıcı ayarları (yazıcı adı)",
+     "sayi": 1
+    }
+   ],
+   "uyarilar": [
+    "1 alan kodunda bu bilgisayardaki bir dosya yolu geçiyor. Alan kodu belgenin içeriğidir ve temizlenmez; Word'de alan kodlarını gösterip kontrol edin.",
+    "Bazı biçemler metni gizliyor. Biçemle gizlenen metin temizlenmez; Word'de gizli metni gösterip kontrol edin.",
+    "Belgede 1 görsel var; görsellerin kendi içindeki bilgiler (fotoğrafın çekildiği yer, cihaz, yazar) temizlenmez."
+   ],
+   "bulgu_var": true
+  },
+  "maskeli_rapor": {
+   "belge_ozellikleri": [
+    "Başlık",
+    "Konu",
+    "Yazar",
+    "Anahtar sözcükler",
+    "Açıklama",
+    "Son kaydeden",
+    "Kategori",
+    "Durum",
+    "Tanımlayıcı",
+    "Düzeltme sayısı",
+    "Son yazdırma",
+    "Oluşturma tarihi",
+    "Son değiştirme tarihi",
+    "Şablon",
+    "Yönetici",
+    "Şirket",
+    "Köprü tabanı",
+    "Toplam düzenleme süresi (dakika)",
+    "Bölüm başlıkları",
+    "Köprü adres listesi",
+    "özel özellik (2)"
+   ],
+   "yorum": {
+    "sayi": 2,
+    "yazar_sayisi": 2
+   },
+   "kabul_edilmemis_izli_degisiklik": {
+    "sayi": 0,
+    "yazar_sayisi": 0
+   },
+   "duzeltme_kimligi_rsid": 94,
+   "gizli_metin": {
+    "run": 6,
+    "karakter": 101
+   },
+   "ozel_xml_parcasi": 1,
+   "sablon_ve_dis_yollar": {
+    "Şablon yolu": 1,
+    "Yerel dosya bağlantısı": 1,
+    "Dış kaynak yolu": 1
+   },
+   "diger": {
+    "Küçük resim (ilk sayfanın görüntüsü)": 1,
+    "Belge değişkenleri": 1,
+    "Görsellerin alternatif metni": 6,
+    "Görsel dosya adları": 4,
+    "Düzenleme izinleri (kullanıcı adı)": 2,
+    "Yazıcı ayarları (yazıcı adı)": 1
+   },
+   "uyarilar": [
+    "1 alan kodunda bu bilgisayardaki bir dosya yolu geçiyor. Alan kodu belgenin içeriğidir ve temizlenmez; Word'de alan kodlarını gösterip kontrol edin.",
+    "Bazı biçemler metni gizliyor. Biçemle gizlenen metin temizlenmez; Word'de gizli metni gösterip kontrol edin.",
+    "Belgede 1 görsel var; görsellerin kendi içindeki bilgiler (fotoğrafın çekildiği yer, cihaz, yazar) temizlenmez."
+   ],
+   "bulgu_var": true
+  },
+  "maskeli_rapor_ZZQ": [],
+  "izli_birakmadan": "yazildi: qa-tam-temiz.docx",
+  "sha_sonra": "17707a86181f9bd92460c2e8880c6b0c1c2751c4a25a32222fb965bfbdbdba70",
+  "temiz": "qa-tam-temiz.docx",
+  "denetim": {
+   "kalan_ZZQ": {
+    "word/styles.xml": [
+     "ZZQ",
+     "ZZQGizliBicem"
+    ],
+    "word/document.xml": [
+     "ZZQGizliBicem",
+     "ZZQ_FIELD_USER",
+     "ZZQ_STYLE_HIDDEN"
+    ]
+   },
+   "kalan_rsid": {},
+   "kayip_GORUNUR": [],
+   "xml_hata": [],
+   "iliski_eksik": [],
+   "override_eksik": [],
+   "gorunur_fark": [],
+   "kaldirilan_parcalar": [
+    "customXml/_rels/item1.xml.rels",
+    "customXml/item1.xml",
+    "customXml/itemProps1.xml",
+    "docProps/thumbnail.jpeg",
+    "word/comments.xml",
+    "word/commentsExtended.xml",
+    "word/commentsIds.xml",
+    "word/people.xml",
+    "word/printerSettings/printerSettings1.bin"
+   ],
+   "ozgun_ZZQ_sayisi": 61
+  },
+  "temiz_rapor_bulgu_var": false
+ },
+ "qa-uretici.docx": {
+  "sha_once": "adf41e965a1f8e40af1824d305470699cabee448c1ab180a938228924bf5df45",
+  "rapor": {
+   "ad": "qa-uretici.docx",
+   "ozellikler": [
+    {
+     "alan": "Başlık",
+     "deger": "ZZQ_CORE_TITLE"
+    },
+    {
+     "alan": "Konu",
+     "deger": "ZZQ_CORE_SUBJECT"
+    },
+    {
+     "alan": "Yazar",
+     "deger": "ZZQ_CORE_CREATOR"
+    },
+    {
+     "alan": "Anahtar sözcükler",
+     "deger": "ZZQ_CORE_KEYWORDS"
+    },
+    {
+     "alan": "Açıklama",
+     "deger": "ZZQ_CORE_DESCRIPTION"
+    },
+    {
+     "alan": "Son kaydeden",
+     "deger": "ZZQ_CORE_LASTMODBY"
+    },
+    {
+     "alan": "Kategori",
+     "deger": "ZZQ_CORE_CATEGORY"
+    },
+    {
+     "alan": "Durum",
+     "deger": "ZZQ_CORE_STATUS"
+    },
+    {
+     "alan": "Yayımcı",
+     "deger": "ZZQ_DC_PUBLISHER"
+    },
+    {
+     "alan": "Katkıda bulunan",
+     "deger": "ZZQ_DC_CONTRIB"
+    },
+    {
+     "alan": "Tanımlayıcı",
+     "deger": "ZZQ_CORE_IDENTIFIER"
+    },
+    {
+     "alan": "Düzeltme sayısı",
+     "deger": "4242"
+    },
+    {
+     "alan": "Son yazdırma",
+     "deger": "2019-03-17T08:09:00Z"
+    },
+    {
+     "alan": "Oluşturma tarihi",
+     "deger": "2019-03-15T07:01:00Z"
+    },
+    {
+     "alan": "Son değiştirme tarihi",
+     "deger": "2019-03-16T07:02:00Z"
+    },
+    {
+     "alan": "Şablon",
+     "deger": "ZZQ_APP_TEMPLATE.dotm"
+    },
+    {
+     "alan": "Yönetici",
+     "deger": "ZZQ_APP_MANAGER"
+    },
+    {
+     "alan": "Şirket",
+     "deger": "ZZQ_APP_COMPANY"
+    },
+    {
+     "alan": "Köprü tabanı",
+     "deger": "ZZQ_APP_HLINKBASE"
+    },
+    {
+     "alan": "Toplam düzenleme süresi (dakika)",
+     "deger": "777"
+    },
+    {
+     "alan": "Bölüm başlıkları",
+     "deger": "ZZQ_APP_TITLEPART"
+    },
+    {
+     "alan": "Köprü adres listesi",
+     "deger": "file:///C:\\Users\\ZZQ_HLINKS_USER\\Dava\\ZZQ_HLINKS_FILE.docx"
+    },
+    {
+     "alan": "Özel özellik: ZZQ_CUSTOM_NAME",
+     "deger": "ZZQ_CUSTOM_VALUE",
+     "ozel": true
+    },
+    {
+     "alan": "Özel özellik: ZZQ_CUSTOM_NAME2",
+     "deger": "9911",
+     "ozel": true
+    }
+   ],
+   "yorumlar": {
+    "sayi": 2,
+    "yazarlar": [
+     "ZZQ_COMMENT_AUTHOR",
+     "ZZQ_REPLY_AUTHOR"
+    ]
+   },
+   "izli": {
+    "sayi": 0,
+    "yazarlar": []
+   },
+   "rsid": {
+    "sayi": 94
+   },
+   "gizli_metin": {
+    "sayi": 6,
+    "karakter": 101,
+    "ornekler": [
+     "ZZQ_HIDDEN_HEADER",
+     "ZZQ_HIDDEN_FOOTER",
+     "ZZQ_HIDDEN_FOOTNOTE"
+    ]
+   },
+   "ozel_xml": {
+    "sayi": 1
+   },
+   "yollar": [
+    {
+     "tur": "Şablon yolu",
+     "deger": "file:///C:\\Users\\ZZQ_TPL_USER\\AppData\\Roaming\\Microsoft\\Templates\\ZZQ_TPL_FILE.dotm"
+    },
+    {
+     "tur": "Yerel dosya bağlantısı",
+     "deger": "file:///\\\\ZZQSERVER\\ZZQ_UNC_SHARE\\ic_yazi.docx"
+    },
+    {
+     "tur": "Dış kaynak yolu",
+     "deger": "file:///C:\\Users\\ZZQ_LINKIMG_USER\\Pictures\\ZZQ_LINKIMG.png"
+    }
+   ],
+   "diger": [
+    {
+     "alan": "Küçük resim (ilk sayfanın görüntüsü)",
+     "sayi": 1
+    },
+    {
+     "alan": "Belge değişkenleri",
+     "sayi": 1
+    },
+    {
+     "alan": "Görsellerin alternatif metni",
+     "sayi": 6
+    },
+    {
+     "alan": "Görsel dosya adları",
+     "sayi": 4
+    },
+    {
+     "alan": "Düzenleme izinleri (kullanıcı adı)",
+     "sayi": 2
+    },
+    {
+     "alan": "Yazıcı ayarları (yazıcı adı)",
+     "sayi": 1
+    }
+   ],
+   "uyarilar": [
+    "1 alan kodunda bu bilgisayardaki bir dosya yolu geçiyor. Alan kodu belgenin içeriğidir ve temizlenmez; Word'de alan kodlarını gösterip kontrol edin.",
+    "Bazı biçemler metni gizliyor. Biçemle gizlenen metin temizlenmez; Word'de gizli metni gösterip kontrol edin.",
+    "Belgede 1 görsel var; görsellerin kendi içindeki bilgiler (fotoğrafın çekildiği yer, cihaz, yazar) temizlenmez."
+   ],
+   "bulgu_var": true
+  },
+  "maskeli_rapor": {
+   "belge_ozellikleri": [
+    "Başlık",
+    "Konu",
+    "Yazar",
+    "Anahtar sözcükler",
+    "Açıklama",
+    "Son kaydeden",
+    "Kategori",
+    "Durum",
+    "Yayımcı",
+    "Katkıda bulunan",
+    "Tanımlayıcı",
+    "Düzeltme sayısı",
+    "Son yazdırma",
+    "Oluşturma tarihi",
+    "Son değiştirme tarihi",
+    "Şablon",
+    "Yönetici",
+    "Şirket",
+    "Köprü tabanı",
+    "Toplam düzenleme süresi (dakika)",
+    "Bölüm başlıkları",
+    "Köprü adres listesi",
+    "özel özellik (2)"
+   ],
+   "yorum": {
+    "sayi": 2,
+    "yazar_sayisi": 2
+   },
+   "kabul_edilmemis_izli_degisiklik": {
+    "sayi": 0,
+    "yazar_sayisi": 0
+   },
+   "duzeltme_kimligi_rsid": 94,
+   "gizli_metin": {
+    "run": 6,
+    "karakter": 101
+   },
+   "ozel_xml_parcasi": 1,
+   "sablon_ve_dis_yollar": {
+    "Şablon yolu": 1,
+    "Yerel dosya bağlantısı": 1,
+    "Dış kaynak yolu": 1
+   },
+   "diger": {
+    "Küçük resim (ilk sayfanın görüntüsü)": 1,
+    "Belge değişkenleri": 1,
+    "Görsellerin alternatif metni": 6,
+    "Görsel dosya adları": 4,
+    "Düzenleme izinleri (kullanıcı adı)": 2,
+    "Yazıcı ayarları (yazıcı adı)": 1
+   },
+   "uyarilar": [
+    "1 alan kodunda bu bilgisayardaki bir dosya yolu geçiyor. Alan kodu belgenin içeriğidir ve temizlenmez; Word'de alan kodlarını gösterip kontrol edin.",
+    "Bazı biçemler metni gizliyor. Biçemle gizlenen metin temizlenmez; Word'de gizli metni gösterip kontrol edin.",
+    "Belgede 1 görsel var; görsellerin kendi içindeki bilgiler (fotoğrafın çekildiği yer, cihaz, yazar) temizlenmez."
+   ],
+   "bulgu_var": true
+  },
+  "maskeli_rapor_ZZQ": [],
+  "izli_birakmadan": "yazildi: qa-uretici-temiz.docx",
+  "sha_sonra": "adf41e965a1f8e40af1824d305470699cabee448c1ab180a938228924bf5df45",
+  "temiz": "qa-uretici-temiz.docx",
+  "denetim": {
+   "kalan_ZZQ": {
+    "word/styles.xml": [
+     "ZZQ",
+     "ZZQGizliBicem"
+    ],
+    "word/document.xml": [
+     "ZZQGizliBicem",
+     "ZZQ_FIELD_USER",
+     "ZZQ_STYLE_HIDDEN"
+    ]
+   },
+   "kalan_rsid": {},
+   "kayip_GORUNUR": [],
+   "xml_hata": [],
+   "iliski_eksik": [],
+   "override_eksik": [],
+   "gorunur_fark": [],
+   "kaldirilan_parcalar": [
+    "customXml/_rels/item1.xml.rels",
+    "customXml/item1.xml",
+    "customXml/itemProps1.xml",
+    "docProps/thumbnail.jpeg",
+    "word/comments.xml",
+    "word/commentsExtended.xml",
+    "word/commentsIds.xml",
+    "word/people.xml",
+    "word/printerSettings/printerSettings1.bin"
+   ],
+   "ozgun_ZZQ_sayisi": 63
+  },
+  "temiz_rapor_bulgu_var": false
+ }
+}

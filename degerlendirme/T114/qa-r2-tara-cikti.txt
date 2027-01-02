@@ -1,0 +1,25 @@
+# QA r1 betikleri, T114 r2 kodu üzerinde (2026-12-14 15:24 +0300)
+# kod: çalışma ağacı 62fefb9 + r2 değişiklikleri (commit öncesi); betikler: departments/quality-support/kanit/T114/betik (değiştirilmeden)
+$ python betik/qa_uret.py <klasör>
+yazildi: ['qa-izli.docx', 'qa-sablon-http.docx', 'qa-tam.docx', 'qa-uretici.docx']
+$ python betik/qa_tara.py <klasör> qa-r2-sonuc.json
+== qa-izli.docx: sha_esit=True izsiz=REDDEDILDI: Belgede kabul edilmemiş izli değişiklik var. Önc izli=yazildi: qa-izli-temiz.docx
+   kalan_ZZQ: {'word/styles.xml': ['ZZQ', 'ZZQGizliBicem'], 'word/document.xml': ['ZZQGizliBicem', 'ZZQ_FIELD_USER', 'ZZQ_STYLE_HIDDEN']}
+   kalan_rsid: {} kayip_GORUNUR: [] gorunur_fark: []
+   xml_hata: [] iliski_eksik: [] override_eksik: []
+   maskeli_rapor_ZZQ: [] temiz_rapor_bulgu_var: True
+== qa-sablon-http.docx: sha_esit=True izsiz=yazildi: qa-sablon-http-temiz.docx izli=-
+   kalan_ZZQ: {'word/styles.xml': ['ZZQ', 'ZZQGizliBicem'], 'word/document.xml': ['ZZQGizliBicem', 'ZZQ_FIELD_USER', 'ZZQ_STYLE_HIDDEN']}
+   kalan_rsid: {} kayip_GORUNUR: [] gorunur_fark: []
+   xml_hata: [] iliski_eksik: [] override_eksik: []
+   maskeli_rapor_ZZQ: [] temiz_rapor_bulgu_var: False
+== qa-tam.docx: sha_esit=True izsiz=yazildi: qa-tam-temiz.docx izli=-
+   kalan_ZZQ: {'word/styles.xml': ['ZZQ', 'ZZQGizliBicem'], 'word/document.xml': ['ZZQGizliBicem', 'ZZQ_FIELD_USER', 'ZZQ_STYLE_HIDDEN']}
+   kalan_rsid: {} kayip_GORUNUR: [] gorunur_fark: []
+   xml_hata: [] iliski_eksik: [] override_eksik: []
+   maskeli_rapor_ZZQ: [] temiz_rapor_bulgu_var: False
+== qa-uretici.docx: sha_esit=True izsiz=yazildi: qa-uretici-temiz.docx izli=-
+   kalan_ZZQ: {'word/styles.xml': ['ZZQ', 'ZZQGizliBicem'], 'word/document.xml': ['ZZQGizliBicem', 'ZZQ_FIELD_USER', 'ZZQ_STYLE_HIDDEN']}
+   kalan_rsid: {} kayip_GORUNUR: [] gorunur_fark: []
+   xml_hata: [] iliski_eksik: [] override_eksik: []
+   maskeli_rapor_ZZQ: [] temiz_rapor_bulgu_var: False
