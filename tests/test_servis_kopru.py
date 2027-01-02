@@ -3,6 +3,7 @@
 import asyncio
 import base64
 import json
+import time
 import secrets
 import sys
 import urllib.error
@@ -183,6 +184,49 @@ def test_kisayol_belirteci_komut_satirina_yazmaz(tmp_path, monkeypatch):
     assert len(acilan) == 1 and acilan[0].startswith("file:") and "gizli-belirtec" not in acilan[0]
     sayfa = (tmp_path / "ac.html").read_text(encoding="utf-8")
     assert f"{baslat.ADRES}#t=gizli-belirtec" in sayfa
+
+
+def test_yalniz_arayuz_kopruye_devreder(islem):
+    """Yalnız başına açılmış arayüz süren işi yoksa portu köprüye bırakır; köprü bırakmaz."""
+    tek = YerelSunucu(islem, port=0, belirtec="test-belirtec")
+    assert tek.baslat()
+    assert _istek(tek, "POST", "/api/devret", {}, belirtec=None)[0] == 401 and not tek.devredildi.is_set()
+    assert tek.istek_basladi()
+    assert _istek(tek, "POST", "/api/devret", {})[0] == 409, "süren belge işi varken devredilmez"
+    tek.istek_bitti()
+    kopru = YerelSunucu(islem, port=tek.port, belirtec="test-belirtec", kopru=True)
+    try:
+        assert not kopru.baslat_ya_da_devral(aralik=0.1)
+        assert tek.devredildi.wait(5)
+        assert _istek(tek, "GET", "/api/durum")[0] == 503, "devredilen süreç yeni iş almaz"
+        tek.durdur()
+        for _ in range(50):
+            if kopru._httpd:
+                break
+            time.sleep(0.1)
+        assert json.loads(_istek(kopru, "GET", "/api/durum")[1])["kopru"] is True
+        assert _istek(kopru, "POST", "/api/devret", {})[0] == 409
+    finally:
+        kopru.durdur()
+
+
+@pytest.mark.parametrize("claude_acik, bekleme", [(True, "DEVIR_BEKLEME"), (False, "CLAUDE_BEKLEME")])
+def test_macos_uygulamasi_acik_kalmaz(monkeypatch, claude_acik, bekleme):
+    """Uygulama süreci arayüzü kendisi sunarsa macOS simgeyi bir daha açamaz: ayrı süreç sunar, uygulama biter."""
+    from arthur_mask import baslat, kopru
+
+    olay = []
+    monkeypatch.setattr(baslat.sys, "platform", "darwin")
+    monkeypatch.setattr(baslat, "ozel_izinler", lambda: None)
+    monkeypatch.setattr(baslat, "macos_hazirla", lambda: True)
+    monkeypatch.setattr(baslat, "arayuz_calisiyor", lambda: False)
+    monkeypatch.setattr(baslat, "_claude_calisiyor", lambda: claude_acik)
+    monkeypatch.setattr(baslat, "claude_desktop_ac", lambda: olay.append("claude") or True)
+    monkeypatch.setattr(baslat, "_bekle_ve_ac", lambda sure: olay.append(sure) or sure == baslat.ARAYUZ_BEKLEME)
+    monkeypatch.setattr(baslat, "_arayuz_sureci_baslat", lambda: olay.append("surec"))
+    monkeypatch.setattr(kopru, "main", lambda *_: pytest.fail("arayüz uygulama sürecinde sunulmamalı"))
+    assert baslat.main() == 0
+    assert olay == ([] if claude_acik else ["claude"]) + [getattr(baslat, bekleme), "surec", baslat.ARAYUZ_BEKLEME]
 
 
 def test_http_uctan_uca(yerel, islem):

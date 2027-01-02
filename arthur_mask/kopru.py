@@ -180,17 +180,20 @@ def main(argv: Optional[list] = None) -> int:
         logging.info("Süresi dolan %s maskeli ara kopya silindi.", silinen)
 
     yerel = YerelSunucu(islem, port=args.port, kurtarma_kodu=kurtarma_kodu(anahtar), kopru=not args.yalniz_arayuz)
-    yerel.baslat()
     islem.arayuz_adresi = yerel.adres
 
     if args.yalniz_arayuz:
+        if not yerel.baslat():
+            return 0  # arayüzü başka bir süreç sunuyor; boşta bekleyen ikinci bir süreç kalmaz
         print(f"ArthurMask arayüzü: {yerel.adres}  (durdurmak için Ctrl+C)", file=sys.stderr)
         try:
-            threading.Event().wait()
+            yerel.devredildi.wait()  # Claude'un köprüsü isteyince arayüz ona geçer ve bu süreç kapanır
         except KeyboardInterrupt:
-            yerel.durdur()
+            pass
+        yerel.durdur()
         return 0
 
+    yerel.baslat_ya_da_devral()
     sunucu_olustur(islem).run("stdio")
     yerel.durdur()
     return 0
